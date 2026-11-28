@@ -51,3 +51,10 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 
 - The repository is public so GitHub Pages can serve the CSS. Do not upload private data, tokens, passwords or other secrets.
 - The base ClearVision stylesheets are loaded from the official ClearVision V7 GitHub Pages host.
+
+
+## Version 1.2.3 — Performance + Components
+- Removed the remaining perpetual selection/composer/chip animations at their source.
+- Removed live backdrop blur from full-height Discord panes; kept only a subtle blur on compact floating surfaces and the composer.
+- Added a one-shot silver reflection that sweeps left-to-right on hover.
+- Consecutive message Component Action Rows can be visually arranged in a seven-column grid; Discord's API structure is unchanged (up to five buttons per Action Row).

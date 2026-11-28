@@ -51,8 +51,8 @@
 
 /* 2. RESTORE THE CLASSIC OBSIDIAN SILVER COMPONENT ANIMATIONS. */
 @keyframes silver-panel-enter {
-  from { opacity: 0; transform: translateY(9px) scale(.988); filter: blur(3px); }
-  to   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  from { opacity: 0; transform: translateY(9px) scale(.988);  }
+  to   { opacity: 1; transform: translateY(0) scale(1);  }
 }
 
 @keyframes obsidian-button-glint {
@@ -62,9 +62,9 @@
 }
 
 @keyframes obsidian-panel-arrive {
-  0%   { opacity: 0; transform: translateY(14px) scale(.975); filter: blur(7px); }
-  70%  { opacity: 1; filter: blur(.4px); }
-  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  0%   { opacity: 0; transform: translateY(14px) scale(.975);  }
+  70%  { opacity: 1;  }
+  100% { opacity: 1; transform: translateY(0) scale(1);  }
 }
 
 @keyframes obsidian-silver-sweep {
@@ -299,9 +299,9 @@
 /* 5A. CLASSIC COMPONENT FEEL — restore the former server/channel/message
        motion without adding a second border or changing Discord's geometry. */
 @keyframes silver-surface-arrive {
-  0%   { opacity: 0; filter: blur(4px) brightness(.82); }
-  55%  { opacity: 1; filter: blur(0) brightness(1.09); }
-  100% { opacity: 1; filter: blur(0) brightness(1); }
+  0%   { opacity: 0;  }
+  55%  { opacity: 1;  }
+  100% { opacity: 1;  }
 }
 
 @keyframes silver-edge-glow {

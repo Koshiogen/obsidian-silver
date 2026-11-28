@@ -161,8 +161,8 @@
 #app-mount [class*="guilds_"] [class*="scroller"],
 #app-mount [class*="sidebar_"] {
   background-color: var(--obsidian-glass-rail) !important;
-  -webkit-backdrop-filter: blur(13px) saturate(128%);
-  backdrop-filter: blur(13px) saturate(128%);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   border-color: rgba(205, 218, 235, .10) !important;
 }
 
@@ -170,8 +170,8 @@
 #app-mount [class*="membersWrap"],
 #app-mount [class*="nowPlayingColumn"] {
   background-color: var(--obsidian-glass-sidebar) !important;
-  -webkit-backdrop-filter: blur(12px) saturate(126%);
-  backdrop-filter: blur(12px) saturate(126%);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 #app-mount [class*="chatContent"],
@@ -181,8 +181,8 @@
 #app-mount [class*="friendsContainer"],
 #app-mount [class*="peopleList"] {
   background-color: rgba(7, 11, 17, .23) !important;
-  -webkit-backdrop-filter: blur(3px) saturate(112%);
-  backdrop-filter: blur(3px) saturate(112%);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 #app-mount [class*="titleBar"],
@@ -191,8 +191,8 @@
 #app-mount [class*="toolbar"] {
   background-color: rgba(8, 12, 19, .38) !important;
   border-bottom: 1px solid rgba(214, 225, 240, .10) !important;
-  -webkit-backdrop-filter: blur(11px) saturate(125%);
-  backdrop-filter: blur(11px) saturate(125%);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 #app-mount [class*="panels_c48ade"],
@@ -201,8 +201,8 @@
   border: 1px solid rgba(213, 225, 240, .17) !important;
   border-radius: 17px !important;
   box-shadow: 0 9px 26px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255,255,255,.09) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(130%);
-  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 /* ------------------------------------------------------------------------
@@ -217,8 +217,8 @@
   border: 1px solid rgba(207, 220, 237, .19) !important;
   border-radius: 15px !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 7px 20px rgba(0,0,0,.16) !important;
-  -webkit-backdrop-filter: blur(12px) saturate(125%);
-  backdrop-filter: blur(12px) saturate(125%);
+  -webkit-backdrop-filter: blur(2px) saturate(108%);
+  backdrop-filter: blur(2px) saturate(108%);
 }
 
 #app-mount input:not([type="checkbox"]):not([type="radio"]),
@@ -393,8 +393,8 @@
   background-color: rgba(7, 11, 18, .28) !important;
   background-image: linear-gradient(145deg, rgba(205,218,236,.075), transparent 45%, rgba(5,8,14,.18)) !important;
   border-radius: 18px !important;
-  -webkit-backdrop-filter: blur(9px) saturate(122%);
-  backdrop-filter: blur(9px) saturate(122%);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 #app-mount [class*="voiceControls"] button,
@@ -433,8 +433,8 @@
   border: 1px solid rgba(218,229,243,.28) !important;
   border-radius: 18px !important;
   box-shadow: 0 18px 48px rgba(0,0,0,.43), inset 0 1px 0 rgba(255,255,255,.10) !important;
-  -webkit-backdrop-filter: blur(15px) saturate(125%);
-  backdrop-filter: blur(15px) saturate(125%);
+  -webkit-backdrop-filter: blur(3px) saturate(110%);
+  backdrop-filter: blur(3px) saturate(110%);
 }
 
 #app-mount .user-profile-modal-v2 .inner_c0bea0,
@@ -515,7 +515,7 @@
   background: linear-gradient(145deg, rgba(18, 25, 36, .28), rgba(5, 9, 15, .22)) !important;
   background-color: rgba(7, 11, 18, .24) !important;
   border-right-color: rgba(214, 226, 242, .14) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(132%) !important;
+  -webkit-backdrop-filter: none !important;
   backdrop-filter: blur(16px) saturate(132%) !important;
 }
 
@@ -526,7 +526,7 @@
 #app-mount [class*="privateChannels"] [class*="searchBar"] {
   background-color: rgba(7, 11, 18, .16) !important;
   background-image: none !important;
-  -webkit-backdrop-filter: blur(13px) saturate(126%) !important;
+  -webkit-backdrop-filter: none !important;
   backdrop-filter: blur(13px) saturate(126%) !important;
 }
 
@@ -624,7 +624,7 @@
 #app-mount button[class*="lookFilled"]:hover,
 #app-mount [role="button"][class*="lookFilled"]:hover,
 #app-mount a[class*="lookFilled"]:hover {
-  animation: obsidian-button-glint .72s ease-out both !important;
+  animation: none !important;
 }
 
 /* 3. COMPONENTS THAT WERE MISSING MOTION: selects, tabs, choices, toggles,
@@ -693,7 +693,7 @@
 #app-mount [class*="pill"],
 #app-mount [class*="chip"],
 #app-mount [class*="badge"] {
-  animation: obsidian-chip-rise 240ms cubic-bezier(.18,.82,.24,1) both;
+  animation: none !important;
 }
 
 /* Selected navigation uses the original slow silver sweep. */
@@ -702,7 +702,7 @@
   background-image: linear-gradient(105deg, transparent 24%, rgba(239,245,252,.10) 48%, transparent 72%),
                     linear-gradient(100deg, rgba(205,219,238,.16), rgba(143,160,184,.045)) !important;
   background-size: 220% 100%, 100% 100% !important;
-  animation: obsidian-silver-sweep 4.8s ease-in-out infinite !important;
+  animation: none !important;
 }
 
 /* 4. PRESERVE THE USER'S WATERMARK AS THE COMPOSER ADD (+) ICON. */
@@ -851,7 +851,7 @@
 }
 
 #app-mount [class*="channelTextArea"]:focus-within {
-  animation: silver-edge-glow 2.4s ease-in-out infinite !important;
+  animation: none !important;
 }
 
 #app-mount [class*="modal"],
@@ -869,7 +869,7 @@
   background-image: linear-gradient(110deg, rgba(237,244,252,.06), rgba(237,244,252,.18), rgba(237,244,252,.06)) !important;
   background-size: 220% 100% !important;
   animation: obsidian-choice-pop 260ms cubic-bezier(.18,.82,.24,1) both,
-             silver-metal-sweep 4.8s ease-in-out infinite !important;
+             none 0ms linear 1 !important;
 }
 
 /* 6. ACCESSIBLE MOTION: obey the system reduced-motion preference. */
@@ -1118,224 +1118,14 @@
   transform: translateX(1px) !important;
 }
 
-/* 2. PERFORMANCE: retain glass, but avoid stacking multiple heavy blurs
-      on nested full-height panels. The visual remains translucent. */
-#app-mount [class*="guilds_"],
-#app-mount [class*="sidebar_"],
-#app-mount [class*="sidebarList"],
-#app-mount [class*="privateChannels"],
-#app-mount [class*="membersWrap"],
-#app-mount [class*="nowPlayingColumn"] {
-  -webkit-backdrop-filter: blur(5px) saturate(116%) !important;
-  backdrop-filter: blur(5px) saturate(116%) !important;
-}
+/* =========================================================================
+   OBSIDIAN SILVER 1.2.3 — PERFORMANCE + INTERACTION
+   Lightweight surfaces, no perpetual animation, and a one-shot silver
+   highlight that travels left-to-right only while an interactive item is
+   hovered. This replaces the earlier stacked performance overrides.
+   ========================================================================= */
 
-/* Nested scrollers inherit the glass surface instead of blurring it again. */
-#app-mount [class*="guilds_"] [class*="scroller"],
-#app-mount [class*="sidebarList"] [class*="scroller"],
-#app-mount [class*="privateChannels"] [class*="scroller"],
-#app-mount [class*="membersWrap"] [class*="scroller"],
-#app-mount [class*="nowPlayingColumn"] [class*="scroller"] {
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
-
-#app-mount [class*="chatContent"],
-#app-mount [class*="homeWrapper"],
-#app-mount [class*="homePage"],
-#app-mount [class*="tabBody"],
-#app-mount [class*="friendsContainer"],
-#app-mount [class*="peopleList"] {
-  -webkit-backdrop-filter: blur(2px) saturate(108%) !important;
-  backdrop-filter: blur(2px) saturate(108%) !important;
-}
-
-#app-mount [class*="titleBar"],
-#app-mount [class*="headerBar"],
-#app-mount [class*="chatHeader"],
-#app-mount [class*="toolbar"],
-#app-mount [class*="panels_"] {
-  -webkit-backdrop-filter: blur(5px) saturate(116%) !important;
-  backdrop-filter: blur(5px) saturate(116%) !important;
-}
-
-#app-mount [class*="channelTextArea"],
-#app-mount [class*="searchBar"],
-#app-mount [class*="searchContainer"],
-#app-mount [class*="accountProfileCard"],
-#app-mount [class*="settingCard"] {
-  -webkit-backdrop-filter: blur(5px) saturate(116%) !important;
-  backdrop-filter: blur(5px) saturate(116%) !important;
-}
-
-#app-mount [class*="callContainer"],
-#app-mount [class*="voiceCallWrapper"],
-#app-mount [class*="voiceCallContainer"] {
-  -webkit-backdrop-filter: blur(5px) saturate(116%) !important;
-  backdrop-filter: blur(5px) saturate(116%) !important;
-}
-
-#app-mount .user-profile-modal-v2,
-#app-mount [class*="userProfileModal"],
-#app-mount [class*="userPopout"] {
-  -webkit-backdrop-filter: blur(7px) saturate(118%) !important;
-  backdrop-filter: blur(7px) saturate(118%) !important;
-}
-
-/* 3. Keep motion and signature animations, but use cheaper properties. */
-@keyframes obsidian-panel-arrive {
-  0%   { opacity: 0; transform: translate3d(0, 10px, 0) scale(.988); }
-  72%  { opacity: 1; transform: translate3d(0, -1px, 0) scale(1.002); }
-  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-}
-
-@keyframes silver-surface-arrive {
-  0%   { opacity: 0; transform: translate3d(0, 7px, 0) scale(.992); }
-  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-}
-
-@keyframes silver-panel-enter {
-  0%   { opacity: 0; transform: translate3d(0, 7px, 0) scale(.992); }
-  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-}
-
-@keyframes obsidian-choice-pop {
-  0%   { transform: scale(.985); }
-  68%  { transform: scale(1.012); }
-  100% { transform: scale(1); }
-}
-
-@keyframes obsidian-button-glint {
-  0%   { background-position: 0% 50%; }
-  100% { background-position: 100% 50%; }
-}
-
-/* Keep the metallic sweep, but slow the perpetual paint work down. */
-#app-mount [class*="sidebar"] [class*="modeSelected"],
-#app-mount [class*="sidebar"] [class*="modeConnected"] {
-  animation-duration: 8s !important;
-}
-
-#app-mount [role="tab"][aria-selected="true"],
-#app-mount [role="option"][aria-selected="true"] {
-  animation-duration: 8s !important;
-}
-
-/* Replace the continuously animated shadow on the composer with an
-   opacity-only silver edge overlay. The glow remains, but is cheaper. */
-@keyframes silver-edge-opacity {
-  0%, 100% { opacity: .28; }
-  50%      { opacity: .72; }
-}
-
-#app-mount [class*="channelTextArea"]:focus-within {
-  animation: none !important;
-  position: relative !important;
-}
-
-#app-mount [class*="channelTextArea"]:focus-within::after {
-  content: "";
-  position: absolute;
-  inset: 1px;
-  border: 1px solid rgba(220,232,247,.46);
-  border-radius: inherit;
-  box-shadow: 0 0 10px rgba(205,220,239,.12);
-  opacity: .28;
-  pointer-events: none;
-  animation: silver-edge-opacity 2.8s ease-in-out infinite;
-}
-
-/* Transition only compositor-friendly properties on frequently repeated
-   controls/rows. Their hover colors and silver edges remain intact. */
-#app-mount button,
-#app-mount [role="button"],
-#app-mount [role="tab"],
-#app-mount [role="menuitem"],
-#app-mount [role="option"],
-#app-mount [role="combobox"],
-#app-mount [role="checkbox"],
-#app-mount [role="radio"],
-#app-mount [role="switch"] {
-  transition-property: color, background-color, border-color, opacity, transform !important;
-  transition-duration: 180ms !important;
-  transition-timing-function: cubic-bezier(.2,.75,.25,1) !important;
-}
-
-#app-mount [class*="guildIcon"],
-#app-mount [class*="containerDefault"],
-#app-mount [class*="messageListItem"],
-#app-mount [class*="membersWrap"] [class*="member"] [class*="layout"] {
-  transition-property: color, background-color, border-color, opacity, transform !important;
-  transition-duration: 180ms !important;
-  transition-timing-function: cubic-bezier(.2,.75,.25,1) !important;
-}
-
-/* Modal entrance is one animation rather than two competing blur/transform
-   animations on the same surface. */
-#app-mount [class*="modal"],
-#app-mount [class*="userPopout"],
-#app-mount [class*="userProfileModal"],
-#app-mount [class*="contextMenu"],
-#app-mount [class*="menuPopout"],
-#app-mount [role="listbox"] {
-  animation: obsidian-panel-arrive 320ms cubic-bezier(.18,.82,.24,1) both !important;
-}
-
-/* Avoid animating shadows/filters on every hover; retain the static silver
-   shadows and the transform/opacity motion used by the theme. */
-#app-mount button[class*="lookFilled"],
-#app-mount [role="button"][class*="lookFilled"],
-#app-mount a[class*="lookFilled"],
-#app-mount [role="tab"],
-#app-mount [role="menuitem"],
-#app-mount [role="option"],
-#app-mount [role="combobox"],
-#app-mount [role="checkbox"],
-#app-mount [role="radio"],
-#app-mount [role="switch"] {
-  transition-property: color, background-color, background-position, border-color, opacity, transform !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #app-mount *,
-  #app-mount *::before,
-  #app-mount *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-
-/* DM performance refinement: use one blurred shell for the whole DM rail.
-   Inner list wrappers stay transparent and do not create extra blur layers. */
-#app-mount [class*="sidebarList"]:has([class*="privateChannels"]),
-#app-mount [class*="privateChannels"] {
-  background-color: rgba(5, 9, 15, .09) !important;
-  background-image: none !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
-
-#app-mount [class*="sidebar"]:has([class*="privateChannels"]) {
-  -webkit-backdrop-filter: blur(5px) saturate(116%) !important;
-  backdrop-filter: blur(5px) saturate(116%) !important;
-}
-
-
-/* ========================================================================
-   OBSIDIAN SILVER — PERFORMANCE PASS 1.2.2
-   Preserve the theme's visual identity and interaction features while
-   reducing full-screen repaint/compositing work:
-   - fixed wallpaper -> scroll-attached wallpaper
-   - large/stacked backdrop filters -> translucent tint, no full-pane blur
-   - infinite selection/composer sweeps -> one-shot hover/focus feedback
-   - automatic animation on every chip/badge -> motion on hover only
-   - keep modal entrance, silver button glint and local hover transitions
-   ======================================================================== */
-
-/* 1. Reduce background repaint cost while preserving the same wallpaper. */
+/* Keep the same wallpaper while avoiding fixed-background repaint work. */
 :root {
   --background-attachment: scroll !important;
   --user-popout-attachment: scroll !important;
@@ -1345,8 +1135,7 @@
   --user-modal-filter: none !important;
 }
 
-/* 2. Full-height panes use translucent silver glass tint, not live blur.
-      This is the largest performance win; the wallpaper remains visible. */
+/* Large app panes use tinted glass rather than live backdrop blur. */
 #app-mount [class*="guilds_"],
 #app-mount [class*="sidebar_"],
 #app-mount [class*="sidebarList"],
@@ -1371,7 +1160,7 @@
   backdrop-filter: none !important;
 }
 
-/* Keep a small blur only on compact floating surfaces and the composer. */
+/* Keep only a very light blur on small floating surfaces and the composer. */
 #app-mount [class*="userPopout"],
 #app-mount [class*="userProfileModal"],
 #app-mount [class*="modal"],
@@ -1380,105 +1169,160 @@
 #app-mount [class*="channelTextArea"],
 #app-mount [class*="searchBar"],
 #app-mount [class*="searchContainer"] {
-  -webkit-backdrop-filter: blur(3px) !important;
-  backdrop-filter: blur(3px) !important;
+  -webkit-backdrop-filter: blur(2px) !important;
+  backdrop-filter: blur(2px) !important;
 }
 
-/* Do not blur descendants of a glass surface a second time. */
-#app-mount [class*="guilds_"] *,
-#app-mount [class*="sidebar_"] *,
-#app-mount [class*="sidebarList"] *,
-#app-mount [class*="privateChannels"] *,
-#app-mount [class*="membersWrap"] *,
-#app-mount [class*="nowPlayingColumn"] * {
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
-
-/* 3. Remove perpetual sweeps on selected rows/tabs. Keep the silver sheen
-      as a short one-shot when the user hovers or changes the selection. */
+/* Motion is event-driven: no constantly moving selected rows, chips or glow. */
 #app-mount [class*="sidebar"] [class*="modeSelected"],
-#app-mount [class*="sidebar"] [class*="modeConnected"] {
-  animation: none !important;
-  background-image: linear-gradient(100deg, rgba(205,219,238,.16), rgba(143,160,184,.045)) !important;
-}
-
-#app-mount [class*="sidebar"] [class*="modeSelected"]:hover,
-#app-mount [class*="sidebar"] [class*="modeConnected"]:hover {
-  animation: obsidian-silver-sweep .72s ease-out 1 !important;
-}
-
-#app-mount [role="tab"][aria-selected="true"],
-#app-mount [role="option"][aria-selected="true"] {
-  animation: obsidian-choice-pop 240ms cubic-bezier(.18,.82,.24,1) 1 !important;
-  background-image: linear-gradient(110deg, rgba(237,244,252,.06), rgba(237,244,252,.18), rgba(237,244,252,.06)) !important;
-  background-size: 220% 100% !important;
-}
-
-#app-mount [role="tab"][aria-selected="true"]:hover,
-#app-mount [role="option"][aria-selected="true"]:hover {
-  animation: obsidian-choice-pop 240ms cubic-bezier(.18,.82,.24,1) 1,
-             silver-metal-sweep .68s ease-out 1 !important;
-}
-
-/* 4. Chips/badges no longer animate automatically on every React render.
-      They retain a small, quick lift on hover. */
+#app-mount [class*="sidebar"] [class*="modeConnected"],
+#app-mount [class*="channelTextArea"]:focus-within,
 #app-mount [class*="pill"],
 #app-mount [class*="chip"],
 #app-mount [class*="badge"] {
   animation: none !important;
-  transition: color 160ms ease, background-color 160ms ease,
-              border-color 160ms ease, opacity 160ms ease,
-              transform 160ms ease !important;
 }
 
-#app-mount [class*="pill"]:hover,
-#app-mount [class*="chip"]:hover,
-#app-mount [class*="badge"]:hover {
-  animation: obsidian-choice-pop 180ms ease-out 1 !important;
+#app-mount [role="tab"][aria-selected="true"],
+#app-mount [role="option"][aria-selected="true"] {
+  animation: obsidian-choice-pop 220ms cubic-bezier(.18,.82,.24,1) 1 !important;
 }
 
-/* 5. The composer keeps its silver focus edge, but it no longer pulses
-      forever. The static edge remains visible while the composer is focused. */
 #app-mount [class*="channelTextArea"]:focus-within::after {
   animation: none !important;
-  opacity: .58 !important;
-  box-shadow: 0 0 7px rgba(205,220,239,.10) !important;
+  opacity: .5 !important;
+  box-shadow: 0 0 6px rgba(205,220,239,.09) !important;
 }
 
-/* 6. Keep button glint only for the actual hover interaction. Avoid animated
-      filters/shadows; transform and background-position are retained. */
-#app-mount button[class*="lookFilled"],
-#app-mount [role="button"][class*="lookFilled"],
-#app-mount a[class*="lookFilled"] {
-  transition-property: color, background-color, background-position,
-                       border-color, opacity, transform !important;
-  transition-duration: 180ms, 180ms, 360ms, 180ms, 180ms, 180ms !important;
+/* One inexpensive entrance motion; unlike the legacy version it does not
+   animate blur or filters across a large surface. */
+@keyframes obsidian-panel-arrive-light {
+  from { opacity: 0; transform: translate3d(0, 7px, 0) scale(.992); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 
-#app-mount button[class*="lookFilled"]:hover,
-#app-mount [role="button"][class*="lookFilled"]:hover,
-#app-mount a[class*="lookFilled"]:hover {
-  animation: obsidian-button-glint .48s ease-out 1 !important;
-}
-
-/* 7. Keep animation for panels entering once; never re-run blur filters
-      through the animation frames. */
 #app-mount [class*="modal"],
 #app-mount [class*="userPopout"],
 #app-mount [class*="userProfileModal"],
 #app-mount [class*="contextMenu"],
 #app-mount [class*="menuPopout"],
 #app-mount [role="listbox"] {
-  animation: obsidian-panel-arrive 260ms cubic-bezier(.18,.82,.24,1) 1 both !important;
-  will-change: auto !important;
+  animation: obsidian-panel-arrive-light 220ms cubic-bezier(.18,.82,.24,1) 1 both !important;
 }
 
-/* 8. Respect reduced motion and avoid leaving compositor layers promoted. */
-#app-mount *,
-#app-mount *::before,
-#app-mount *::after {
-  will-change: auto !important;
+/* Fast, predictable transitions on frequently repeated controls. */
+#app-mount button,
+#app-mount [role="button"],
+#app-mount [role="tab"],
+#app-mount [role="menuitem"],
+#app-mount [role="option"],
+#app-mount [role="combobox"],
+#app-mount [role="checkbox"],
+#app-mount [role="radio"],
+#app-mount [role="switch"],
+#app-mount [class*="segmentedControl"],
+#app-mount [class*="containerDefault"],
+#app-mount [class*="messageListItem"] {
+  transition-property: color, background-color, border-color, opacity, transform !important;
+  transition-duration: 150ms !important;
+  transition-timing-function: cubic-bezier(.2,.75,.25,1) !important;
+}
+
+/* Disable the older filter/background-position animation on filled buttons;
+   the new hover-only sheen below supplies the silver highlight instead. */
+#app-mount button[class*="lookFilled"]:hover,
+#app-mount [role="button"][class*="lookFilled"]:hover,
+#app-mount a[class*="lookFilled"]:hover {
+  animation: none !important;
+}
+
+/* A narrow silver reflection sweeps from left to right on hover. */
+@keyframes obsidian-component-sheen {
+  0%   { transform: translateX(-115%); opacity: 0; }
+  16%  { opacity: .76; }
+  100% { transform: translateX(115%); opacity: 0; }
+}
+
+#app-mount button:not([class*="attachButton"]),
+#app-mount [role="button"]:not([aria-label*="Attach" i]):not([aria-label*="Upload" i]),
+#app-mount [role="tab"],
+#app-mount [role="menuitem"],
+#app-mount [role="option"],
+#app-mount [role="checkbox"],
+#app-mount [role="radio"],
+#app-mount [role="switch"],
+#app-mount [class*="segmentedControl"],
+#app-mount [class*="pill"],
+#app-mount [class*="chip"] {
+  position: relative !important;
+  isolation: isolate !important;
+}
+
+#app-mount button:not([class*="attachButton"])::after,
+#app-mount [role="button"]:not([aria-label*="Attach" i]):not([aria-label*="Upload" i])::after,
+#app-mount [role="tab"]::after,
+#app-mount [role="menuitem"]::after,
+#app-mount [role="option"]::after,
+#app-mount [role="checkbox"]::after,
+#app-mount [role="radio"]::after,
+#app-mount [role="switch"]::after,
+#app-mount [class*="segmentedControl"]::after,
+#app-mount [class*="pill"]::after,
+#app-mount [class*="chip"]::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  border-radius: inherit !important;
+  background: linear-gradient(108deg,
+    transparent 39%,
+    rgba(236, 244, 253, .04) 45%,
+    rgba(245, 249, 255, .48) 50%,
+    rgba(208, 222, 240, .18) 54%,
+    transparent 62%) !important;
+  transform: translateX(-115%) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #app-mount button:not([class*="attachButton"]):hover::after,
+  #app-mount [role="button"]:not([aria-label*="Attach" i]):not([aria-label*="Upload" i]):hover::after,
+  #app-mount [role="tab"]:hover::after,
+  #app-mount [role="menuitem"]:hover::after,
+  #app-mount [role="option"]:hover::after,
+  #app-mount [role="checkbox"]:hover::after,
+  #app-mount [role="radio"]:hover::after,
+  #app-mount [role="switch"]:hover::after,
+  #app-mount [class*="segmentedControl"]:hover::after,
+  #app-mount [class*="pill"]:hover::after,
+  #app-mount [class*="chip"]:hover::after {
+    animation: obsidian-component-sheen 620ms cubic-bezier(.2,.72,.25,1) 1 !important;
+  }
+}
+
+/* Components V2: flatten consecutive visual Action Rows into a seven-column
+   grid. Discord still receives valid Action Rows (max five buttons each);
+   this only changes how multiple rows are displayed in the client. */
+#app-mount [class*="components"]:has(> [class*="actionRow"] + [class*="actionRow"]):has(> [class*="actionRow"] > button) {
+  display: grid !important;
+  grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  gap: 6px !important;
+}
+
+#app-mount [class*="components"]:has(> [class*="actionRow"] + [class*="actionRow"]):has(> [class*="actionRow"] > button) > [class*="actionRow"] {
+  display: contents !important;
+}
+
+#app-mount [class*="components"]:has(> [class*="actionRow"] + [class*="actionRow"]):has(> [class*="actionRow"] > button) > [class*="actionRow"] > button {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  flex: initial !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

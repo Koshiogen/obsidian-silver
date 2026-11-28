@@ -1,0 +1,224 @@
+
+/* A. Mentions / pings: light silver chip, dark readable text. */
+:root {
+  --mention-foreground: #151b24;
+  --mention-background: rgba(211, 222, 236, .94);
+  --mention-color: #151b24;
+}
+
+#app-mount [class*="messageContent"] [class*="mention"]:not([class*="mentioned"]),
+#app-mount [class*="markup"] [class*="mention"]:not([class*="mentioned"]),
+#app-mount [class*="messageContent"] a[href^="/channels/"][class*="mention"],
+#app-mount [class*="markup"] a[href^="/channels/"][class*="mention"] {
+  color: #151b24 !important;
+  -webkit-text-fill-color: #151b24 !important;
+  background: linear-gradient(135deg, #eef3f9 0%, #c7d2e0 100%) !important;
+  border: 1px solid rgba(255, 255, 255, .42) !important;
+  border-radius: 5px !important;
+  padding: 0 .22em !important;
+  font-weight: 650 !important;
+  text-decoration: none !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 1px 3px rgba(0,0,0,.18) !important;
+}
+
+#app-mount [class*="messageContent"] [class*="mention"]:not([class*="mentioned"]):hover,
+#app-mount [class*="markup"] [class*="mention"]:not([class*="mentioned"]):hover,
+#app-mount [class*="messageContent"] a[href^="/channels/"][class*="mention"]:hover,
+#app-mount [class*="markup"] a[href^="/channels/"][class*="mention"]:hover {
+  color: #0d131b !important;
+  -webkit-text-fill-color: #0d131b !important;
+  background: linear-gradient(135deg, #f7f9fc 0%, #d7e0eb 100%) !important;
+  border-color: rgba(255,255,255,.72) !important;
+  box-shadow: 0 0 0 2px rgba(202,216,235,.13), 0 2px 8px rgba(0,0,0,.22) !important;
+}
+
+/* Mentioned-message rows are not chips; keep their full-row treatment dark. */
+#app-mount [class*="messageListItem"] [class*="mentioned"],
+#app-mount [class*="message"] [class*="mentioned"] {
+  color: inherit;
+}
+
+/* B. Server unread / notification number badges: silver fill, dark digits. */
+#app-mount [data-list-id="guildsnav"] [class*="numberBadge"],
+#app-mount [aria-label^="Servers"] [class*="numberBadge"],
+#app-mount [class*="guilds"] [class*="numberBadge"],
+#app-mount [class*="guilds"] [class*="unreadBadge"] {
+  color: #121923 !important;
+  -webkit-text-fill-color: #121923 !important;
+  background: linear-gradient(145deg, #f1f5fa 0%, #d1dae6 48%, #aebccc 100%) !important;
+  border: 1px solid rgba(248,251,255,.78) !important;
+  font-weight: 800 !important;
+  text-shadow: none !important;
+  box-shadow: 0 2px 7px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.76) !important;
+}
+
+#app-mount [data-list-id="guildsnav"] [class*="numberBadge"] *,
+#app-mount [aria-label^="Servers"] [class*="numberBadge"] *,
+#app-mount [class*="guilds"] [class*="numberBadge"] *,
+#app-mount [class*="guilds"] [class*="unreadBadge"] * {
+  color: #121923 !important;
+  -webkit-text-fill-color: #121923 !important;
+  text-shadow: none !important;
+}
+
+/* Keep the badge wrapper from painting an extra pale square behind the pill. */
+#app-mount [data-list-id="guildsnav"] [class*="lowerBadge"],
+#app-mount [aria-label^="Servers"] [class*="lowerBadge"],
+#app-mount [class*="guilds"] [class*="lowerBadge"] {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* C. Direct Messages: target the actual sidebarList shell as well as the
+      privateChannels list. The previous patch only softened inner content,
+      leaving ClearVision's opaque sidebarList surface visible above it. */
+#app-mount [class*="sidebar"]:has([class*="privateChannels"]),
+#app-mount [class*="sidebarList"]:has([class*="privateChannels"]),
+#app-mount [class*="privateChannels"] {
+  --background-primary: rgba(5, 9, 15, .07) !important;
+  --background-secondary: rgba(5, 9, 15, .10) !important;
+  --background-secondary-alt: rgba(9, 14, 22, .13) !important;
+  --background-tertiary: rgba(5, 9, 15, .05) !important;
+  --background-modifier-hover: rgba(210, 224, 242, .12) !important;
+  --background-modifier-selected: rgba(210, 224, 242, .17) !important;
+  background: rgba(5, 9, 15, .08) !important;
+  background-color: rgba(5, 9, 15, .08) !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: blur(9px) saturate(125%) !important;
+  backdrop-filter: blur(9px) saturate(125%) !important;
+}
+
+#app-mount [class*="sidebarList"]:has([class*="privateChannels"]) > div,
+#app-mount [class*="sidebarList"]:has([class*="privateChannels"]) nav,
+#app-mount [class*="sidebarList"]:has([class*="privateChannels"]) [class*="privateChannels"],
+#app-mount [class*="sidebarList"]:has([class*="privateChannels"]) [class*="scroller"],
+#app-mount [class*="sidebarList"]:has([class*="privateChannels"]) [class*="searchBar"],
+#app-mount [class*="sidebar"]:has([class*="privateChannels"]) [class*="privateChannels"],
+#app-mount [class*="privateChannels"] > div,
+#app-mount [class*="privateChannels"] [class*="scroller"],
+#app-mount [class*="privateChannels"] [class*="privateChannelsHeader"],
+#app-mount [class*="privateChannels"] [class*="searchBar"] {
+  background-color: rgba(5, 9, 15, .035) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Search bar keeps a small glass surface so its field remains distinct. */
+#app-mount [class*="sidebarList"]:has([class*="privateChannels"]) [class*="searchBar"],
+#app-mount [class*="sidebar"]:has([class*="privateChannels"]) [class*="searchBar"] {
+  background: rgba(11, 17, 26, .22) !important;
+  border: 1px solid rgba(210, 224, 242, .12) !important;
+  border-radius: 14px !important;
+  -webkit-backdrop-filter: blur(8px) saturate(125%) !important;
+  backdrop-filter: blur(8px) saturate(125%) !important;
+}
+
+/* DM rows remain transparent until hover/selection, rather than becoming
+   opaque pills that hide the wallpaper. */
+#app-mount [class*="privateChannels"] [class*="channel"],
+#app-mount [class*="privateChannels"] [class*="interactive"] {
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+#app-mount [class*="privateChannels"] [class*="channel"]:hover,
+#app-mount [class*="privateChannels"] [class*="interactive"]:hover {
+  background: linear-gradient(100deg, rgba(211,224,241,.14), rgba(120,139,164,.035)) !important;
+  box-shadow: inset 2px 0 0 rgba(226,237,250,.46) !important;
+}
+
+#app-mount [class*="privateChannels"] [class*="selected"],
+#app-mount [class*="privateChannels"] [aria-selected="true"] {
+  background: linear-gradient(100deg, rgba(213,226,243,.18), rgba(126,145,170,.055)) !important;
+  box-shadow: inset 2px 0 0 rgba(238,245,253,.68) !important;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  #app-mount [class*="sidebar"]:has([class*="privateChannels"]),
+  #app-mount [class*="sidebarList"]:has([class*="privateChannels"]),
+  #app-mount [class*="privateChannels"] {
+    background-color: rgba(8, 12, 18, .72) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+/* ========================================================================
+   OBSIDIAN SILVER — CLEARVISION 1.1.3
+   - Selected DM rows use a silver surface with dark, readable text/icons.
+   - Keep every existing feature/animation; reduce their rendering cost.
+   - Lower large-area backdrop blur and replace animated filters/shadows
+     with compositor-friendly opacity/transform where possible.
+   ======================================================================== */
+
+/* 1. SELECTED DM: silver selection, dark typography and dark UI icons. */
+#app-mount [class*="privateChannels"] :is(
+  [class*="channel"], [class*="interactive"]
+):is([class*="selected"], [aria-selected="true"], [aria-current="page"]),
+#app-mount [class*="privateChannels"] :is(
+  [class*="selected"], [aria-selected="true"], [aria-current="page"]
+) {
+  color: #151c26 !important;
+  --text-normal: #151c26 !important;
+  --text-muted: #465160 !important;
+  --interactive-text-default: #202a37 !important;
+  --interactive-text-active: #111923 !important;
+  --interactive-normal: #202a37 !important;
+  --interactive-active: #111923 !important;
+  background: linear-gradient(135deg, rgba(239,244,250,.97), rgba(184,197,213,.94)) !important;
+  background-color: rgba(212,222,235,.96) !important;
+  border: 1px solid rgba(248,251,255,.66) !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.62), 0 2px 7px rgba(0,0,0,.20) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+#app-mount [class*="privateChannels"] :is(
+  [class*="channel"], [class*="interactive"]
+):is([class*="selected"], [aria-selected="true"], [aria-current="page"]) :is(
+  span, strong, b, em, a, small,
+  [class*="name"], [class*="username"], [class*="overflow"],
+  [class*="activity"], [class*="subtext"], [class*="muted"]
+),
+#app-mount [class*="privateChannels"] :is(
+  [class*="selected"], [aria-selected="true"], [aria-current="page"]
+) :is(
+  span, strong, b, em, a, small,
+  [class*="name"], [class*="username"], [class*="overflow"],
+  [class*="activity"], [class*="subtext"], [class*="muted"]
+) {
+  color: #151c26 !important;
+  -webkit-text-fill-color: #151c26 !important;
+  text-shadow: none !important;
+}
+
+#app-mount [class*="privateChannels"] :is(
+  [class*="channel"], [class*="interactive"]
+):is([class*="selected"], [aria-selected="true"], [aria-current="page"]) svg:not([class*="status"]):not([class*="avatar"]),
+#app-mount [class*="privateChannels"] :is(
+  [class*="selected"], [aria-selected="true"], [aria-current="page"]
+) svg:not([class*="status"]):not([class*="avatar"]) {
+  color: #263241 !important;
+  fill: currentColor !important;
+}
+
+/* Keep avatars, presence dots, and server/status colors unchanged. */
+#app-mount [class*="privateChannels"] :is(
+  [class*="channel"], [class*="interactive"]
+):is([class*="selected"], [aria-selected="true"], [aria-current="page"])
+:is([class*="avatar"], [class*="status"], [class*="badge"]) {
+  filter: none !important;
+}
+
+#app-mount [class*="privateChannels"] :is(
+  [class*="channel"], [class*="interactive"]
+):is([class*="selected"], [aria-selected="true"], [aria-current="page"]):hover {
+  background: linear-gradient(135deg, rgba(246,249,253,.99), rgba(194,207,222,.97)) !important;
+  border-color: rgba(255,255,255,.82) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.76), 0 3px 9px rgba(0,0,0,.23) !important;
+  transform: translateX(1px) !important;
+}

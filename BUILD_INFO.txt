@@ -1,12 +1,12 @@
 Obsidian Silver — ClearVision Edition
-Version: 1.2.5
+Version: 1.2.6
 Repository: https://github.com/Koshiogen/obsidian-silver
 GitHub Pages: https://koshiogen.github.io/obsidian-silver/
 Theme loader: Obsidian_Silver.theme.css
 Production stylesheet: dist/obsidian-silver.css (compiled single CSS)
 Source modules: src/00 through src/04
 Build command: build.bat or py -3 build.py
-Performance: no backdrop blur, no fixed wallpaper repainting, no global
-button overflow clipping or generic hover transforms.
-GIF Picker: native controls/tiles preserved and excluded from sheen effects.
-Silver sheen: limited to filled buttons and message Components.
+Performance: no backdrop blur, no fixed wallpaper repainting, no generic
+button overflow clipping, pseudo-element sheen or outer hover glow.
+Interaction: inset silver surface illumination on hover, scoped to filled
+buttons and message Components; GIF Picker excluded.

@@ -1,6 +1,8 @@
-Source file: Obsidian_Silver_ClearVision_1.1.3.theme.css
-Source bytes: 59765
-Source lines: 1349
-Source SHA-256: c24f800c514b44aa68e8ffc404d91186c39e4d3dce393a5df11e10902f3cb4b0
-Compiled CSS bytes: 59312
-Compiled CSS SHA-256: 8b58cb9723b35a14c33302f2885b0cd08875f955497933891e67b2208f1a6226
+Obsidian Silver — ClearVision Edition
+Repository: https://github.com/Koshiogen/obsidian-silver
+GitHub Pages: https://koshiogen.github.io/obsidian-silver/
+Theme loader: Obsidian_Silver.theme.css
+Live CSS entrypoint: dist/obsidian-silver.css
+Source modules: src/00 through src/04
+Current dist entrypoint: imports the five source modules in cascade order.
+Optional build: run build.bat or py -3 build.py to concatenate src modules into dist.

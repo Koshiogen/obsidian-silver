@@ -1,13 +1,12 @@
 Obsidian Silver — ClearVision Edition
-Version: 1.2.8
+Version: 1.2.9
 Repository: https://github.com/Koshiogen/obsidian-silver
 GitHub Pages: https://koshiogen.github.io/obsidian-silver/
 Theme loader: Obsidian_Silver.theme.css
 Production stylesheet: dist/obsidian-silver.css (compiled single CSS)
 Source modules: src/00 through src/04
 Build command: build.bat or py -3 build.py
-Performance: no live backdrop blur, no fixed wallpaper repainting,
-no generic button overflow clipping, no moving gradient or animated filter.
-Hover: component lift + contained silver sparkle using opacity-only animation,
-running only while the pointer is over a supported component.
-GIF / emoji / sticker pickers: native controls and tile layouts preserved.
+Hover fix: sparkle layer is z-index 0 inside an isolated component;
+button labels/icons are z-index 1 above it.
+Animation: hover-only opacity pulse, no movement/filter/shadow animation.
+Reduced motion: steady silver overlay; GIF/emoji/sticker pickers excluded.

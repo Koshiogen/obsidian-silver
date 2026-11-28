@@ -52,9 +52,8 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 - The repository is public so GitHub Pages can serve the CSS. Do not upload private data, tokens, passwords or other secrets.
 - The base ClearVision stylesheets are loaded from the official ClearVision V7 GitHub Pages host.
 
-## Version 1.3.1 — High-brightness silver glitter
-- Fixes the sparkle layer's hidden-state declaration so the hover animation can actually control opacity.
-- Makes eight fixed silver highlights brighter, with larger crisp white cores and a stronger silver surface tint.
-- Uses one hover-only opacity animation (1.65s); no moving streaks, animated blur, filters or animated shadows.
-- The sparkle layer stays hidden when not hovered and stops immediately when the pointer leaves.
-- Keeps GIF, emoji and sticker picker controls excluded.
+## Version 1.3.2 — Four-point star twinkle
+- Replaces round sparkle spots with three slim four-point silver-white stars.
+- Keeps the stars fixed in place while a simple two-second opacity animation makes them blink softly.
+- Removes the broad hover glow that made buttons look like lamps.
+- The stars appear only while hovered; GIF, emoji and sticker picker controls remain excluded.

@@ -55,21 +55,10 @@
   to   { opacity: 1; transform: translateY(0) scale(1);  }
 }
 
-@keyframes obsidian-button-glint {
-  0%   { background-position: 0% 50%; filter: brightness(1); }
-  45%  { filter: brightness(1.12); }
-  100% { background-position: 100% 50%; filter: brightness(1.02); }
-}
-
 @keyframes obsidian-panel-arrive {
   0%   { opacity: 0; transform: translateY(14px) scale(.975);  }
   70%  { opacity: 1;  }
   100% { opacity: 1; transform: translateY(0) scale(1);  }
-}
-
-@keyframes obsidian-silver-sweep {
-  0%   { background-position: -180% 0; }
-  100% { background-position: 180% 0; }
 }
 
 @keyframes obsidian-edge-breathe {
@@ -99,23 +88,7 @@
   transform-origin: top center !important;
 }
 
-/* Keep the classic moving metallic sheen on primary silver buttons. */
-#app-mount button[class*="lookFilled"],
-#app-mount [role="button"][class*="lookFilled"],
-#app-mount a[class*="lookFilled"] {
-  background-size: 220% 220% !important;
-  transition: color 180ms ease, background-position 420ms cubic-bezier(.18,.82,.25,1),
-              border-color 220ms ease, box-shadow 260ms ease,
-              transform 220ms cubic-bezier(.18,.82,.25,1), filter 220ms ease !important;
-}
-
-#app-mount button[class*="lookFilled"]:hover,
-#app-mount [role="button"][class*="lookFilled"]:hover,
-#app-mount a[class*="lookFilled"]:hover {
-  animation: none !important;
-}
-
-/* 3. COMPONENTS THAT WERE MISSING MOTION: selects, tabs, choices, toggles,
+ selects, tabs, choices, toggles,
       menu items, pills, checkboxes/radios and focusable inputs. */
 #app-mount [role="tab"],
 #app-mount [role="menuitem"],
@@ -184,16 +157,7 @@
   animation: none !important;
 }
 
-/* Selected navigation uses the original slow silver sweep. */
-#app-mount [class*="sidebar"] [class*="modeSelected"],
-#app-mount [class*="sidebar"] [class*="modeConnected"] {
-  background-image: linear-gradient(105deg, transparent 24%, rgba(239,245,252,.10) 48%, transparent 72%),
-                    linear-gradient(100deg, rgba(205,219,238,.16), rgba(143,160,184,.045)) !important;
-  background-size: 220% 100%, 100% 100% !important;
-  animation: none !important;
-}
 
-/* 4. PRESERVE THE USER'S WATERMARK AS THE COMPOSER ADD (+) ICON. */
 #app-mount [class*="channelTextArea"] [class*="attachButton"]:not([class*="attachButtonInner"]),
 #app-mount [class*="channelTextArea"] button[aria-label*="Attach" i],
 #app-mount [class*="channelTextArea"] button[aria-label*="Upload" i],
@@ -354,8 +318,9 @@
 
 #app-mount [role="tab"][aria-selected="true"],
 #app-mount [role="option"][aria-selected="true"] {
-  background-image: linear-gradient(110deg, rgba(237,244,252,.06), rgba(237,244,252,.18), rgba(237,244,252,.06)) !important;
-  background-size: 220% 100% !important;
+  background-image: linear-gradient(135deg, rgba(237,244,252,.11), rgba(237,244,252,.04)) !important;
+  background-size: 100% 100% !important;
+  background-position: 50% 50% !important;
   animation: obsidian-choice-pop 260ms cubic-bezier(.18,.82,.24,1) both,
              none 0ms linear 1 !important;
 }

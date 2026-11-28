@@ -1,11 +1,11 @@
 /**
  * @name Obsidian Silver — ClearVision Edition
- * @author Obsidian Silver
- * @version 1.2.0
+ * @author Koshiogen
+ * @version 1.2.1
  * @description Obsidian black and polished silver theme, powered by ClearVision V7.
- * @source https://github.com/YOUR_GITHUB_USERNAME/obsidian-silver
- * @website https://YOUR_GITHUB_USERNAME.github.io/obsidian-silver/
+ * @source https://github.com/Koshiogen/obsidian-silver
+ * @website https://koshiogen.github.io/obsidian-silver/
  */
 
-/* Replace YOUR_GITHUB_USERNAME with your GitHub username. Keep this import after the metadata. */
-@import url("https://YOUR_GITHUB_USERNAME.github.io/obsidian-silver/dist/obsidian-silver.css");
+/* Production stylesheet hosted by GitHub Pages. */
+@import url("https://koshiogen.github.io/obsidian-silver/dist/obsidian-silver.css");

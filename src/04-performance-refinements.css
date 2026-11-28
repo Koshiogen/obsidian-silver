@@ -116,6 +116,27 @@
   animation: none !important;
 }
 
+/* HARD STOP: never slide a component's background on hover.
+   This cancels legacy ClearVision/Obsidian background-position glides. */
+#app-mount button[class*="lookFilled"],
+#app-mount [role="button"][class*="lookFilled"],
+#app-mount [class*="message"] [class*="components"] button,
+#app-mount [class*="message"] [class*="components"] [role="button"] {
+  background-size: 100% 100% !important;
+  background-position: 50% 50% !important;
+  animation: none !important;
+  transition: background-color 160ms ease, border-color 160ms ease,
+              box-shadow 160ms ease, color 160ms ease !important;
+}
+
+#app-mount button[class*="lookFilled"]:hover,
+#app-mount [role="button"][class*="lookFilled"]:hover,
+#app-mount [class*="message"] [class*="components"] button:hover,
+#app-mount [class*="message"] [class*="components"] [role="button"]:hover {
+  background-position: 50% 50% !important;
+  animation: none !important;
+}
+
 /* Respect reduced-motion settings without disabling the silver hover tint. */
 @media (prefers-reduced-motion: reduce) {
   #app-mount button[class*="lookFilled"],

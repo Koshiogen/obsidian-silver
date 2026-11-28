@@ -202,3 +202,171 @@
   -webkit-backdrop-filter: blur(5px) saturate(116%) !important;
   backdrop-filter: blur(5px) saturate(116%) !important;
 }
+
+
+/* ========================================================================
+   OBSIDIAN SILVER — PERFORMANCE PASS 1.2.2
+   Preserve the theme's visual identity and interaction features while
+   reducing full-screen repaint/compositing work:
+   - fixed wallpaper -> scroll-attached wallpaper
+   - large/stacked backdrop filters -> translucent tint, no full-pane blur
+   - infinite selection/composer sweeps -> one-shot hover/focus feedback
+   - automatic animation on every chip/badge -> motion on hover only
+   - keep modal entrance, silver button glint and local hover transitions
+   ======================================================================== */
+
+/* 1. Reduce background repaint cost while preserving the same wallpaper. */
+:root {
+  --background-attachment: scroll !important;
+  --user-popout-attachment: scroll !important;
+  --user-modal-attachment: scroll !important;
+  --background-filter: none !important;
+  --user-popout-filter: none !important;
+  --user-modal-filter: none !important;
+}
+
+/* 2. Full-height panes use translucent silver glass tint, not live blur.
+      This is the largest performance win; the wallpaper remains visible. */
+#app-mount [class*="guilds_"],
+#app-mount [class*="sidebar_"],
+#app-mount [class*="sidebarList"],
+#app-mount [class*="privateChannels"],
+#app-mount [class*="membersWrap"],
+#app-mount [class*="nowPlayingColumn"],
+#app-mount [class*="chatContent"],
+#app-mount [class*="homeWrapper"],
+#app-mount [class*="homePage"],
+#app-mount [class*="tabBody"],
+#app-mount [class*="friendsContainer"],
+#app-mount [class*="peopleList"],
+#app-mount [class*="titleBar"],
+#app-mount [class*="headerBar"],
+#app-mount [class*="chatHeader"],
+#app-mount [class*="toolbar"],
+#app-mount [class*="panels_"],
+#app-mount [class*="callContainer"],
+#app-mount [class*="voiceCallWrapper"],
+#app-mount [class*="voiceCallContainer"] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Keep a small blur only on compact floating surfaces and the composer. */
+#app-mount [class*="userPopout"],
+#app-mount [class*="userProfileModal"],
+#app-mount [class*="modal"],
+#app-mount [class*="contextMenu"],
+#app-mount [class*="menuPopout"],
+#app-mount [class*="channelTextArea"],
+#app-mount [class*="searchBar"],
+#app-mount [class*="searchContainer"] {
+  -webkit-backdrop-filter: blur(3px) !important;
+  backdrop-filter: blur(3px) !important;
+}
+
+/* Do not blur descendants of a glass surface a second time. */
+#app-mount [class*="guilds_"] *,
+#app-mount [class*="sidebar_"] *,
+#app-mount [class*="sidebarList"] *,
+#app-mount [class*="privateChannels"] *,
+#app-mount [class*="membersWrap"] *,
+#app-mount [class*="nowPlayingColumn"] * {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* 3. Remove perpetual sweeps on selected rows/tabs. Keep the silver sheen
+      as a short one-shot when the user hovers or changes the selection. */
+#app-mount [class*="sidebar"] [class*="modeSelected"],
+#app-mount [class*="sidebar"] [class*="modeConnected"] {
+  animation: none !important;
+  background-image: linear-gradient(100deg, rgba(205,219,238,.16), rgba(143,160,184,.045)) !important;
+}
+
+#app-mount [class*="sidebar"] [class*="modeSelected"]:hover,
+#app-mount [class*="sidebar"] [class*="modeConnected"]:hover {
+  animation: obsidian-silver-sweep .72s ease-out 1 !important;
+}
+
+#app-mount [role="tab"][aria-selected="true"],
+#app-mount [role="option"][aria-selected="true"] {
+  animation: obsidian-choice-pop 240ms cubic-bezier(.18,.82,.24,1) 1 !important;
+  background-image: linear-gradient(110deg, rgba(237,244,252,.06), rgba(237,244,252,.18), rgba(237,244,252,.06)) !important;
+  background-size: 220% 100% !important;
+}
+
+#app-mount [role="tab"][aria-selected="true"]:hover,
+#app-mount [role="option"][aria-selected="true"]:hover {
+  animation: obsidian-choice-pop 240ms cubic-bezier(.18,.82,.24,1) 1,
+             silver-metal-sweep .68s ease-out 1 !important;
+}
+
+/* 4. Chips/badges no longer animate automatically on every React render.
+      They retain a small, quick lift on hover. */
+#app-mount [class*="pill"],
+#app-mount [class*="chip"],
+#app-mount [class*="badge"] {
+  animation: none !important;
+  transition: color 160ms ease, background-color 160ms ease,
+              border-color 160ms ease, opacity 160ms ease,
+              transform 160ms ease !important;
+}
+
+#app-mount [class*="pill"]:hover,
+#app-mount [class*="chip"]:hover,
+#app-mount [class*="badge"]:hover {
+  animation: obsidian-choice-pop 180ms ease-out 1 !important;
+}
+
+/* 5. The composer keeps its silver focus edge, but it no longer pulses
+      forever. The static edge remains visible while the composer is focused. */
+#app-mount [class*="channelTextArea"]:focus-within::after {
+  animation: none !important;
+  opacity: .58 !important;
+  box-shadow: 0 0 7px rgba(205,220,239,.10) !important;
+}
+
+/* 6. Keep button glint only for the actual hover interaction. Avoid animated
+      filters/shadows; transform and background-position are retained. */
+#app-mount button[class*="lookFilled"],
+#app-mount [role="button"][class*="lookFilled"],
+#app-mount a[class*="lookFilled"] {
+  transition-property: color, background-color, background-position,
+                       border-color, opacity, transform !important;
+  transition-duration: 180ms, 180ms, 360ms, 180ms, 180ms, 180ms !important;
+}
+
+#app-mount button[class*="lookFilled"]:hover,
+#app-mount [role="button"][class*="lookFilled"]:hover,
+#app-mount a[class*="lookFilled"]:hover {
+  animation: obsidian-button-glint .48s ease-out 1 !important;
+}
+
+/* 7. Keep animation for panels entering once; never re-run blur filters
+      through the animation frames. */
+#app-mount [class*="modal"],
+#app-mount [class*="userPopout"],
+#app-mount [class*="userProfileModal"],
+#app-mount [class*="contextMenu"],
+#app-mount [class*="menuPopout"],
+#app-mount [role="listbox"] {
+  animation: obsidian-panel-arrive 260ms cubic-bezier(.18,.82,.24,1) 1 both !important;
+  will-change: auto !important;
+}
+
+/* 8. Respect reduced motion and avoid leaving compositor layers promoted. */
+#app-mount *,
+#app-mount *::before,
+#app-mount *::after {
+  will-change: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #app-mount *,
+  #app-mount *::before,
+  #app-mount *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

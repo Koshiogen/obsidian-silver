@@ -1082,7 +1082,7 @@
 }
 
 /* =========================================================================
-   OBSIDIAN SILVER 1.3.0 — VISIBLE SILVER GLITTER ON HOVER
+   OBSIDIAN SILVER 1.3.1 — HIGH-BRIGHTNESS SILVER GLITTER ON HOVER
    - Shows a contained silver glow when a component is hovered.
    - Fine silver sparkles pulse continuously only while the pointer stays on it.
    - Animates opacity only; no moving gradients, filters or animated shadows.
@@ -1171,16 +1171,16 @@
   border-color: rgba(238, 246, 255, .78) !important;
 }
 
-/* Brighter silver sparkle layer: fixed inside the control; opacity only pulses. */
-@keyframes obsidian-silver-glitter-130 {
-  0%, 100% { opacity: .48; }
-  10%      { opacity: .92; }
-  21%      { opacity: .60; }
-  34%      { opacity: 1; }
-  47%      { opacity: .68; }
-  61%      { opacity: .96; }
-  73%      { opacity: .54; }
-  87%      { opacity: 1; }
+/* High-brightness silver sparkle layer: fixed in place; opacity only pulses. */
+@keyframes obsidian-silver-glitter-131 {
+  0%, 100% { opacity: .76; }
+  12%      { opacity: .98; }
+  25%      { opacity: .82; }
+  38%      { opacity: 1; }
+  51%      { opacity: .88; }
+  64%      { opacity: 1; }
+  77%      { opacity: .78; }
+  90%      { opacity: 1; }
 }
 
 #app-mount button[class*="lookFilled"]:not([class*="attachButton"])::before,
@@ -1193,36 +1193,40 @@
   border-radius: inherit !important;
   pointer-events: none !important;
   z-index: 0 !important;
-  opacity: 0 !important;
+  /* Deliberately not !important: the hover animation must be allowed to control opacity. */
+  opacity: 0;
   background:
-    radial-gradient(circle at 12% 26%, #ffffff 0 1.35px, rgba(255,255,255,.78) 2.4px, rgba(225,239,255,.30) 5.5px, transparent 9px),
-    radial-gradient(circle at 29% 72%, #ffffff 0 1.15px, rgba(244,250,255,.76) 2.2px, rgba(220,235,253,.28) 5px, transparent 8px),
-    radial-gradient(circle at 47% 19%, #ffffff 0 1.3px, rgba(255,255,255,.80) 2.3px, rgba(225,239,255,.28) 5.5px, transparent 9px),
-    radial-gradient(circle at 65% 74%, #ffffff 0 1.25px, rgba(248,252,255,.78) 2.3px, rgba(220,235,253,.30) 5.5px, transparent 9px),
-    radial-gradient(circle at 82% 31%, #ffffff 0 1.35px, rgba(255,255,255,.82) 2.4px, rgba(225,239,255,.30) 6px, transparent 10px),
-    radial-gradient(circle at 91% 79%, #ffffff 0 1.1px, rgba(245,250,255,.75) 2px, rgba(220,235,253,.28) 5px, transparent 8px),
-    linear-gradient(135deg, rgba(255,255,255,.24), rgba(214,228,245,.08) 52%, rgba(255,255,255,.22)) !important;
+    radial-gradient(circle at 12% 26%, #ffffff 0 1.7px, rgba(255,255,255,.98) 2.8px, rgba(235,246,255,.58) 6px, transparent 11px),
+    radial-gradient(circle at 29% 72%, #ffffff 0 1.5px, rgba(255,255,255,.94) 2.6px, rgba(225,240,255,.54) 5.5px, transparent 10px),
+    radial-gradient(circle at 47% 19%, #ffffff 0 1.7px, rgba(255,255,255,.98) 2.8px, rgba(235,246,255,.58) 6px, transparent 11px),
+    radial-gradient(circle at 65% 74%, #ffffff 0 1.6px, rgba(255,255,255,.96) 2.7px, rgba(225,240,255,.58) 6px, transparent 11px),
+    radial-gradient(circle at 82% 31%, #ffffff 0 1.8px, rgba(255,255,255,.99) 2.9px, rgba(235,246,255,.60) 6.5px, transparent 12px),
+    radial-gradient(circle at 91% 79%, #ffffff 0 1.45px, rgba(255,255,255,.94) 2.5px, rgba(225,240,255,.54) 5.5px, transparent 10px),
+    radial-gradient(circle at 21% 48%, rgba(255,255,255,.98) 0 1px, rgba(230,242,255,.46) 2px, transparent 4.5px),
+    radial-gradient(circle at 74% 48%, rgba(255,255,255,.98) 0 1px, rgba(230,242,255,.46) 2px, transparent 4.5px),
+    linear-gradient(135deg, rgba(255,255,255,.44), rgba(225,238,255,.18) 48%, rgba(255,255,255,.42)) !important;
 }
 
-/* Sparkles continue only while hovered; the animation changes opacity only. */
+/* Sparkles run only while hovered; one overlay animates opacity and nothing else. */
 @media (hover: hover) {
   #app-mount button[class*="lookFilled"]:not([class*="attachButton"]):not(:disabled):hover::before,
   #app-mount [role="button"][class*="lookFilled"]:not([aria-disabled="true"]):hover::before,
   #app-mount [class*="message"] [class*="components"] button:not(:disabled):hover::before,
   #app-mount [class*="message"] [class*="components"] [role="button"]:not([aria-disabled="true"]):hover::before {
-    animation: obsidian-silver-glitter-130 1.95s ease-in-out infinite !important;
+    animation: obsidian-silver-glitter-131 1.65s ease-in-out infinite !important;
   }
 }
 
-/* The hover surface also gets a stronger, static inset silver sheen. */
+/* A brighter polished-silver surface while the pointer is over the control. */
 #app-mount button[class*="lookFilled"]:not([class*="attachButton"]):hover,
 #app-mount [role="button"][class*="lookFilled"]:hover,
 #app-mount [class*="message"] [class*="components"] button:hover,
 #app-mount [class*="message"] [class*="components"] [role="button"]:hover {
-  border-color: rgba(250, 253, 255, .96) !important;
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.40),
-              inset 0 0 22px rgba(235,244,255,.30),
-              inset 0 1px 0 rgba(255,255,255,.62) !important;
+  border-color: rgba(255, 255, 255, 1) !important;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.66),
+              inset 0 0 28px rgba(235,244,255,.46),
+              inset 0 1px 0 rgba(255,255,255,.88),
+              0 0 8px rgba(225,239,255,.14) !important;
 }
 
 /* Keep the button label and icon above the sparkle layer. */

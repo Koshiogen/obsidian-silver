@@ -1,12 +1,12 @@
 Obsidian Silver — ClearVision Edition
-Version: 1.3.0
+Version: 1.3.1
 Repository: https://github.com/Koshiogen/obsidian-silver
 GitHub Pages: https://koshiogen.github.io/obsidian-silver/
 Theme loader: Obsidian_Silver.theme.css
 Production stylesheet: dist/obsidian-silver.css (compiled single CSS)
 Source modules: src/00 through src/04
 Build command: build.bat or py -3 build.py
-Hover: brighter six-point silver sparkle with a stronger inset surface sheen.
-Animation: one hover-only opacity pulse (1.95s); no position, filter, blur,
-or shadow animation. Animation stops on pointer leave.
+Hover: high-brightness eight-point silver sparkle, brighter white cores and a stronger polished-silver inset sheen.
+Animation: one hover-only opacity pulse (1.65s); no position, filter, blur,
+or shadow animation. The sparkle overlay is hidden at rest and visibly pulses on hover.
 GIF / emoji / sticker pickers: native controls remain excluded.

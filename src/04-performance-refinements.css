@@ -1,9 +1,9 @@
 /* =========================================================================
-   OBSIDIAN SILVER 1.2.6 — CONTAINED SILVER HOVER
-   - Replaces the travelling light streak with a soft silver surface glow.
-   - All hover light is inset inside the component; no pseudo-element sweep.
-   - No outer glow, overflow clipping, transform or filter on message controls.
-   - Discord's GIF Picker keeps native layout and interaction.
+   OBSIDIAN SILVER 1.2.8 — SILVER GLITTER ON HOVER
+   - Shows a contained silver glow when a component is hovered.
+   - Fine silver sparkles pulse continuously only while the pointer stays on it.
+   - Animates opacity only; no moving gradients, filters or animated shadows.
+   - GIF picker, emoji picker and sticker picker remain native.
    ========================================================================= */
 
 /* Wallpaper: keep the selected image without fixed repainting or filters. */
@@ -51,8 +51,8 @@
   backdrop-filter: none !important;
 }
 
-/* Keep small entrance motion on floating panels only. */
-@keyframes obsidian-panel-arrive-126 {
+/* Restrained one-shot entrance for floating panels. */
+@keyframes obsidian-panel-arrive-128 {
   from { opacity: 0; transform: translate3d(0, 4px, 0); }
   to   { opacity: 1; transform: translate3d(0, 0, 0); }
 }
@@ -62,95 +62,108 @@
 #app-mount [class*="contextMenu"],
 #app-mount [class*="menuPopout"],
 #app-mount [role="listbox"] {
-  animation: obsidian-panel-arrive-126 140ms ease-out 1 both !important;
+  animation: obsidian-panel-arrive-128 140ms ease-out 1 both !important;
 }
 
 /* -------------------------------------------------------------------------
-   CONTAINED SILVER HOVER
-   The highlight is made only from inset shadows and an inset surface tint.
-   It cannot travel outside the button or spill into a neighboring tile.
+   TARGETS
+   Filled theme buttons and buttons inside message Components only.
+   GIF / emoji / sticker picker descendants are deliberately excluded below.
    ------------------------------------------------------------------------- */
-#app-mount button[class*="lookFilled"],
+#app-mount button[class*="lookFilled"]:not([class*="attachButton"]),
 #app-mount [role="button"][class*="lookFilled"],
 #app-mount [class*="message"] [class*="components"] button,
 #app-mount [class*="message"] [class*="components"] [role="button"] {
-  transition: border-color 160ms ease, box-shadow 160ms ease,
-              background-color 160ms ease !important;
+  position: relative !important;
+  isolation: isolate !important;
+  transition: transform 140ms ease-out, border-color 140ms ease-out !important;
 }
 
-#app-mount button[class*="lookFilled"]:hover,
+/* A small lift makes the control feel responsive when it appears. */
+#app-mount button[class*="lookFilled"]:not([class*="attachButton"]):hover,
 #app-mount [role="button"][class*="lookFilled"]:hover,
 #app-mount [class*="message"] [class*="components"] button:hover,
 #app-mount [class*="message"] [class*="components"] [role="button"]:hover {
-  border-color: rgba(245, 250, 255, .86) !important;
-  filter: none !important;
-  transform: none !important;
-  background-image: linear-gradient(135deg,
-    rgba(255,255,255,.16),
-    rgba(220,232,246,.06) 55%,
-    rgba(255,255,255,.11)) !important;
-  box-shadow: inset 0 0 0 1px rgba(250,252,255,.30),
-              inset 0 0 16px rgba(232,241,252,.22),
-              inset 0 1px 0 rgba(255,255,255,.48) !important;
+  transform: translateY(-1px) !important;
+  border-color: rgba(238, 246, 255, .78) !important;
 }
 
-/* Explicitly preserve native GIF Picker controls and tile rendering. */
+/* Silver spark layer: fixed in place and inset from the component edge.
+   Only opacity changes during the animation, so no streak can travel outside. */
+@keyframes obsidian-silver-glitter-128 {
+  0%, 100% { opacity: .20; }
+  13%      { opacity: .66; }
+  24%      { opacity: .34; }
+  39%      { opacity: .82; }
+  52%      { opacity: .38; }
+  68%      { opacity: .74; }
+  81%      { opacity: .30; }
+  91%      { opacity: .88; }
+}
+
+#app-mount button[class*="lookFilled"]:not([class*="attachButton"])::before,
+#app-mount [role="button"][class*="lookFilled"]::before,
+#app-mount [class*="message"] [class*="components"] button::before,
+#app-mount [class*="message"] [class*="components"] [role="button"]::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 1px !important;
+  border-radius: inherit !important;
+  pointer-events: none !important;
+  z-index: -1 !important;
+  opacity: 0 !important;
+  background:
+    radial-gradient(circle at 15% 28%, rgba(255,255,255,.96) 0 1px, rgba(230,240,252,.32) 2px, transparent 6px),
+    radial-gradient(circle at 38% 72%, rgba(245,250,255,.86) 0 1px, rgba(220,233,248,.24) 2px, transparent 7px),
+    radial-gradient(circle at 68% 24%, rgba(255,255,255,.92) 0 1px, rgba(229,239,251,.28) 2px, transparent 6px),
+    radial-gradient(circle at 84% 68%, rgba(255,255,255,.90) 0 1px, rgba(220,233,248,.26) 2px, transparent 7px),
+    linear-gradient(135deg, rgba(255,255,255,.12), rgba(214,228,245,.035) 52%, rgba(255,255,255,.10)) !important;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #app-mount button[class*="lookFilled"]:not([class*="attachButton"]):hover::before,
+  #app-mount [role="button"][class*="lookFilled"]:hover::before,
+  #app-mount [class*="message"] [class*="components"] button:hover::before,
+  #app-mount [class*="message"] [class*="components"] [role="button"]:hover::before {
+    animation: obsidian-silver-glitter-128 2.7s ease-in-out infinite !important;
+  }
+}
+
+/* When motion is reduced, retain a steady silver highlight without animation. */
+@media (prefers-reduced-motion: reduce) {
+  #app-mount button[class*="lookFilled"]:not([class*="attachButton"]):hover::before,
+  #app-mount [role="button"][class*="lookFilled"]:hover::before,
+  #app-mount [class*="message"] [class*="components"] button:hover::before,
+  #app-mount [class*="message"] [class*="components"] [role="button"]:hover::before {
+    opacity: .58 !important;
+    animation: none !important;
+  }
+}
+
+/* Preserve native GIF, emoji and sticker picker controls and tile layout. */
 #app-mount [class*="gif" i] button,
 #app-mount [class*="gif" i] [role="button"],
 #app-mount [class*="gif" i] [role="tab"],
 #app-mount [class*="gif" i] [role="option"],
-#app-mount [class*="gif" i] [role="menuitem"] {
-  transition: none !important;
+#app-mount [class*="gif" i] [role="menuitem"],
+#app-mount [class*="emoji" i] button,
+#app-mount [class*="emoji" i] [role="button"],
+#app-mount [class*="sticker" i] button,
+#app-mount [class*="sticker" i] [role="button"] {
   transform: none !important;
   filter: none !important;
   animation: none !important;
-  box-shadow: none !important;
 }
 #app-mount [class*="gif" i] button::before,
 #app-mount [class*="gif" i] [role="button"]::before,
 #app-mount [class*="gif" i] [role="tab"]::before,
 #app-mount [class*="gif" i] [role="option"]::before,
-#app-mount [class*="gif" i] [role="menuitem"]::before {
+#app-mount [class*="gif" i] [role="menuitem"]::before,
+#app-mount [class*="emoji" i] button::before,
+#app-mount [class*="emoji" i] [role="button"]::before,
+#app-mount [class*="sticker" i] button::before,
+#app-mount [class*="sticker" i] [role="button"]::before {
   content: none !important;
   display: none !important;
   animation: none !important;
-}
-
-/* HARD STOP: never slide a component's background on hover.
-   This cancels legacy ClearVision/Obsidian background-position glides. */
-#app-mount button[class*="lookFilled"],
-#app-mount [role="button"][class*="lookFilled"],
-#app-mount [class*="message"] [class*="components"] button,
-#app-mount [class*="message"] [class*="components"] [role="button"] {
-  background-size: 100% 100% !important;
-  background-position: 50% 50% !important;
-  animation: none !important;
-  transition: background-color 160ms ease, border-color 160ms ease,
-              box-shadow 160ms ease, color 160ms ease !important;
-}
-
-#app-mount button[class*="lookFilled"]:hover,
-#app-mount [role="button"][class*="lookFilled"]:hover,
-#app-mount [class*="message"] [class*="components"] button:hover,
-#app-mount [class*="message"] [class*="components"] [role="button"]:hover {
-  background-position: 50% 50% !important;
-  animation: none !important;
-}
-
-/* Respect reduced-motion settings without disabling the silver hover tint. */
-@media (prefers-reduced-motion: reduce) {
-  #app-mount button[class*="lookFilled"],
-  #app-mount [role="button"][class*="lookFilled"],
-  #app-mount [class*="message"] [class*="components"] button,
-  #app-mount [class*="message"] [class*="components"] [role="button"] {
-    transition: none !important;
-  }
-  #app-mount [class*="modal"],
-  #app-mount [class*="userPopout"],
-  #app-mount [class*="userProfileModal"],
-  #app-mount [class*="contextMenu"],
-  #app-mount [class*="menuPopout"],
-  #app-mount [role="listbox"] {
-    animation: none !important;
-  }
 }

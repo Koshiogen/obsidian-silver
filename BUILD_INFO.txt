@@ -1,8 +1,10 @@
 Obsidian Silver — ClearVision Edition
+Version: 1.2.2
 Repository: https://github.com/Koshiogen/obsidian-silver
 GitHub Pages: https://koshiogen.github.io/obsidian-silver/
 Theme loader: Obsidian_Silver.theme.css
-Live CSS entrypoint: dist/obsidian-silver.css
+Production stylesheet: dist/obsidian-silver.css (compiled single CSS)
 Source modules: src/00 through src/04
-Current dist entrypoint: imports the five source modules in cascade order.
-Optional build: run build.bat or py -3 build.py to concatenate src modules into dist.
+Build command: build.bat or py -3 build.py
+Performance pass: reduce full-pane backdrop blur, fixed wallpaper repainting,
+perpetual sweeps and auto-animated badges while keeping hover/entry effects.

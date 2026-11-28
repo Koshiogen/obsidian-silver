@@ -1082,10 +1082,10 @@
 }
 
 /* =========================================================================
-   OBSIDIAN SILVER 1.3.2 — FOUR-POINT STAR TWINKLE
+   OBSIDIAN SILVER 1.3.3 — VISIBLE STAR TWINKLE
    - Shows a contained silver glow when a component is hovered.
-   - Fine silver sparkles pulse continuously only while the pointer stays on it.
-   - Animates opacity only; no moving gradients, filters or animated shadows.
+   - One outlined four-point star and a small companion blink only on hover.
+   - Only opacity animates; the static star outline stays crisp on silver and dark buttons.
    - GIF picker, emoji picker and sticker picker remain native.
    ========================================================================= */
 
@@ -1154,7 +1154,7 @@
    GIF / emoji / sticker picker descendants are deliberately excluded below.
    ------------------------------------------------------------------------- */
 #app-mount button[class*="lookFilled"]:not([class*="attachButton"]),
-#app-mount [role="button"][class*="lookFilled"],
+#app-mount [role="button"][class*="lookFilled"]:not([class*="attachButton"]),
 #app-mount [class*="message"] [class*="components"] button,
 #app-mount [class*="message"] [class*="components"] [role="button"] {
   position: relative !important;
@@ -1162,63 +1162,73 @@
   transition: transform 140ms ease-out, border-color 140ms ease-out !important;
 }
 
-/* A small lift makes the control feel responsive when it appears. */
-#app-mount button[class*="lookFilled"]:not([class*="attachButton"]):hover,
-#app-mount [role="button"][class*="lookFilled"]:hover,
-#app-mount [class*="message"] [class*="components"] button:hover,
-#app-mount [class*="message"] [class*="components"] [role="button"]:hover {
+#app-mount button[class*="lookFilled"]:not([class*="attachButton"]):not(:disabled):hover,
+#app-mount [role="button"][class*="lookFilled"]:not([class*="attachButton"]):not([aria-disabled="true"]):hover,
+#app-mount [class*="message"] [class*="components"] button:not(:disabled):hover,
+#app-mount [class*="message"] [class*="components"] [role="button"]:not([aria-disabled="true"]):hover {
   transform: translateY(-1px) !important;
-  border-color: rgba(238, 246, 255, .78) !important;
-}
-
-/* Three fixed four-point stars; only the brightness gently pulses. */
-@keyframes obsidian-star-twinkle-132 {
-  0%, 100% { opacity: .14; }
-  50%      { opacity: 1; }
-}
-
-#app-mount button[class*="lookFilled"]:not([class*="attachButton"])::before,
-#app-mount [role="button"][class*="lookFilled"]::before,
-#app-mount [class*="message"] [class*="components"] button::before,
-#app-mount [class*="message"] [class*="components"] [role="button"]::before {
-  content: "" !important;
-  position: absolute !important;
-  inset: 1px !important;
-  border-radius: inherit !important;
-  pointer-events: none !important;
-  z-index: 0 !important;
-  /* Hidden at rest; animation controls opacity while hovered. */
-  opacity: 0;
-  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%20100%22%3E%3Cg%20fill%3D%22%23ffffff%22%3E%3Cpath%20d%3D%22M112%202%20C109%2031%2099%2043%2070%2050%20C99%2057%20109%2069%20112%2098%20C115%2069%20125%2057%20154%2050%20C125%2043%20115%2031%20112%202%20Z%22%2F%3E%3Cpath%20d%3D%22M500%2021%20C498%2039%20492%2045%20474%2050%20C492%2055%20498%2061%20500%2079%20C502%2061%20508%2055%20526%2050%20C508%2045%20502%2039%20500%2021%20Z%22%2F%3E%3Cpath%20d%3D%22M870%207%20C867%2032%20858%2042%20831%2050%20C858%2058%20867%2068%20870%2093%20C873%2068%20882%2058%20909%2050%20C882%2042%20873%2032%20870%207%20Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat !important;
-}
-
-/* The stars blink softly in place only while hovered. */
-@media (hover: hover) {
-  #app-mount button[class*="lookFilled"]:not([class*="attachButton"]):not(:disabled):hover::before,
-  #app-mount [role="button"][class*="lookFilled"]:not([aria-disabled="true"]):hover::before,
-  #app-mount [class*="message"] [class*="components"] button:not(:disabled):hover::before,
-  #app-mount [class*="message"] [class*="components"] [role="button"]:not([aria-disabled="true"]):hover::before {
-    animation: obsidian-star-twinkle-132 2s ease-in-out infinite !important;
-  }
-}
-
-/* Keep the silver edge crisp; avoid a broad lamp-like glow over the whole button. */
-#app-mount button[class*="lookFilled"]:not([class*="attachButton"]):hover,
-#app-mount [role="button"][class*="lookFilled"]:hover,
-#app-mount [class*="message"] [class*="components"] button:hover,
-#app-mount [class*="message"] [class*="components"] [role="button"]:hover {
   border-color: rgba(250, 253, 255, .96) !important;
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.44),
               inset 0 1px 0 rgba(255,255,255,.62) !important;
 }
 
-/* Keep the button label and icon above the sparkle layer. */
-#app-mount button[class*="lookFilled"] > *,
-#app-mount [role="button"][class*="lookFilled"] > *,
+/* A separate AFTER layer avoids Discord's own ::before button treatment. */
+@keyframes obsidian-star-twinkle-133 {
+  0%, 100% { opacity: .28; }
+  48%      { opacity: 1; }
+  72%      { opacity: .58; }
+}
+
+#app-mount button[class*="lookFilled"]:not([class*="attachButton"])::after,
+#app-mount [role="button"][class*="lookFilled"]:not([class*="attachButton"])::after,
+#app-mount [class*="message"] [class*="components"] button::after,
+#app-mount [class*="message"] [class*="components"] [role="button"]::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 50% !important;
+  right: 3px !important;
+  width: 58px !important;
+  height: 32px !important;
+  transform: translateY(-50%) !important;
+  display: block !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2072%2040%22%3E%3Cpath%20d%3D%22M18%201%20C19.4%2012.4%2023.6%2016.6%2035%2018%20C23.6%2019.4%2019.4%2023.6%2018%2039%20C16.6%2023.6%2012.4%2019.4%201%2018%20C12.4%2016.6%2016.6%2012.4%2018%201%20Z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23526174%22%20stroke-width%3D%221.2%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M53%202%20C53.8%207.3%2055.7%209.2%2062%2010%20C55.7%2010.8%2053.8%2012.7%2053%2020%20C52.2%2012.7%2050.3%2010.8%2044%2010%20C50.3%209.2%2052.2%207.3%2053%202%20Z%22%20fill%3D%22%23f8fbff%22%20stroke%3D%22%23607086%22%20stroke-width%3D%22.8%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") right center / 58px 32px no-repeat !important;
+  filter: drop-shadow(0 0 1px rgba(29,38,51,.95))
+          drop-shadow(0 0 3px rgba(236,245,255,.98))
+          drop-shadow(0 0 7px rgba(173,199,235,.78)) !important;
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  #app-mount button[class*="lookFilled"]:not([class*="attachButton"]):not(:disabled):hover::after,
+#app-mount [role="button"][class*="lookFilled"]:not([class*="attachButton"]):not([aria-disabled="true"]):hover::after,
+#app-mount [class*="message"] [class*="components"] button:not(:disabled):hover::after,
+#app-mount [class*="message"] [class*="components"] [role="button"]:not([aria-disabled="true"]):hover::after {
+    animation: obsidian-star-twinkle-133 1.65s ease-in-out infinite !important;
+  }
+}
+
+/* Keep text and icons crisp above the decorative sparkle. */
+#app-mount button[class*="lookFilled"]:not([class*="attachButton"]) > *,
+#app-mount [role="button"][class*="lookFilled"]:not([class*="attachButton"]) > *,
 #app-mount [class*="message"] [class*="components"] button > *,
 #app-mount [class*="message"] [class*="components"] [role="button"] > * {
   position: relative !important;
-  z-index: 1 !important;
+  z-index: 3 !important;
+}
+
+/* Reduced-motion users get one steady star instead of a blink animation. */
+@media (prefers-reduced-motion: reduce) {
+  #app-mount button[class*="lookFilled"]:not([class*="attachButton"]):not(:disabled):hover::after,
+#app-mount [role="button"][class*="lookFilled"]:not([class*="attachButton"]):not([aria-disabled="true"]):hover::after,
+#app-mount [class*="message"] [class*="components"] button:not(:disabled):hover::after,
+#app-mount [class*="message"] [class*="components"] [role="button"]:not([aria-disabled="true"]):hover::after {
+    opacity: .92 !important;
+    animation: none !important;
+  }
 }
 
 /* Preserve native GIF, emoji and sticker picker controls and tile layout. */
@@ -1235,16 +1245,17 @@
   filter: none !important;
   animation: none !important;
 }
-#app-mount [class*="gif" i] button::before,
-#app-mount [class*="gif" i] [role="button"]::before,
-#app-mount [class*="gif" i] [role="tab"]::before,
-#app-mount [class*="gif" i] [role="option"]::before,
-#app-mount [class*="gif" i] [role="menuitem"]::before,
-#app-mount [class*="emoji" i] button::before,
-#app-mount [class*="emoji" i] [role="button"]::before,
-#app-mount [class*="sticker" i] button::before,
-#app-mount [class*="sticker" i] [role="button"]::before {
+#app-mount [class*="gif" i] button::after,
+#app-mount [class*="gif" i] [role="button"]::after,
+#app-mount [class*="gif" i] [role="tab"]::after,
+#app-mount [class*="gif" i] [role="option"]::after,
+#app-mount [class*="gif" i] [role="menuitem"]::after,
+#app-mount [class*="emoji" i] button::after,
+#app-mount [class*="emoji" i] [role="button"]::after,
+#app-mount [class*="sticker" i] button::after,
+#app-mount [class*="sticker" i] [role="button"]::after {
   content: none !important;
   display: none !important;
   animation: none !important;
+  filter: none !important;
 }

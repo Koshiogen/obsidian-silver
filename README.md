@@ -1,42 +1,39 @@
-# Obsidian Silver — ClearVision Edition (GitHub package)
+# Obsidian Silver — ClearVision Edition
 
-This package separates the editable CSS source into modules and publishes one compiled CSS file for BetterDiscord. The shipped `.theme.css` imports **one** production CSS file from GitHub Pages.
+A BetterDiscord theme built on ClearVision V7 and customized with an Obsidian black / polished silver palette.
 
-## Files
+## Repository layout
 
-- `Obsidian_Silver.theme.css` — BetterDiscord loader file. Replace `YOUR_GITHUB_USERNAME` in its URL before installing.
-- `dist/obsidian-silver.css` — compiled stylesheet served by GitHub Pages. BetterDiscord downloads this single file.
-- `src/` — editable source modules, kept in cascade order.
-- `build.py` / `build.bat` — rebuild `dist/obsidian-silver.css` after editing source modules.
+- `Obsidian_Silver.theme.css` — small BetterDiscord loader. It imports the production entrypoint from GitHub Pages.
+- `dist/obsidian-silver.css` — GitHub Pages entrypoint. It imports the source modules in their cascade order. Running `build.py` replaces it with a concatenated production CSS file.
+- `src/00-clearvision-imports-and-settings.css` — ClearVision imports, theme variables, wallpaper, home icon and watermark URL.
+- `src/01-background-and-foundation.css` — app surfaces, silver buttons, voice/profile surfaces and layout foundation.
+- `src/02-dm-glass-and-component-motion.css` — DM transparency, component interactions and signature animations.
+- `src/03-mentions-badges-and-dm-contrast.css` — mention chips, server notification counters and selected-DM contrast.
+- `src/04-performance-refinements.css` — blur layering and animation/performance refinements.
+- `build.py` / `build.bat` — optional local build tools.
 
-## Publish to GitHub Pages
+## GitHub Pages
 
-1. Sign in at https://github.com/ and create a **Public** repository named `obsidian-silver`.
-2. Upload the contents of this folder to the repository root. The root should contain `Obsidian_Silver.theme.css`, `build.py`, `build.bat`, `src/`, and `dist/`.
-3. Open the repository's **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Choose branch `main` and folder `/(root)`, then save.
-6. Wait for GitHub Pages to finish publishing. Your site URL will be:
-   `https://YOUR_GITHUB_USERNAME.github.io/obsidian-silver/`
-7. Test this exact CSS URL in a browser:
-   `https://YOUR_GITHUB_USERNAME.github.io/obsidian-silver/dist/obsidian-silver.css`
-   It should display CSS text, not a 404 page or an HTML error page.
-8. Open `Obsidian_Silver.theme.css`, replace both occurrences of `YOUR_GITHUB_USERNAME` with your actual GitHub username, save, and put that one `.theme.css` file into BetterDiscord's Themes folder.
-9. In Discord, disable older Obsidian Silver versions and enable this one.
+Repository: https://github.com/Koshiogen/obsidian-silver  
+Site: https://koshiogen.github.io/obsidian-silver/  
+Production CSS: https://koshiogen.github.io/obsidian-silver/dist/obsidian-silver.css
 
-## Editing later
+GitHub Pages should be configured as **Deploy from a branch**, branch `main`, folder `/(root)`.
 
-1. Edit one or more files in `src/`.
-2. On Windows, double-click `build.bat` (Python 3 must be installed), or run `py -3 build.py` in this folder.
-3. The script rebuilds `dist/obsidian-silver.css`.
-4. Upload/commit the updated `dist/obsidian-silver.css` to GitHub. GitHub Pages will serve the new version at the same URL.
-5. Reload Discord with `Ctrl + R`.
+## Install
 
-You can edit files directly in GitHub's web interface too, but remember to rebuild `dist/obsidian-silver.css` after changing anything under `src/`.
+1. Download `Obsidian_Silver.theme.css`.
+2. Put it in BetterDiscord's Themes folder.
+3. In Discord, disable older Obsidian Silver and ClearVision theme files, then enable this loader.
+4. Reload Discord with `Ctrl + R`.
 
-## Important notes
+## Editing
 
-- The repository needs to be public for the simplest free GitHub Pages setup. This theme's CSS and image URLs will therefore be publicly readable. Do not upload passwords, tokens, private files, or personal data.
-- The CSS is split into modules for maintenance, but the browser still receives one compiled CSS file. Splitting the source alone does **not** make Discord faster.
-- Performance improvements require changing expensive CSS rules (for example repeated `backdrop-filter`, animated shadows/filters, or infinite repaint-heavy animations). Those changes should be measured and tested separately so visual features are not silently removed.
-- The production CSS retains the ClearVision remote imports at its top, so the ClearVision V7 stylesheets are also loaded.
+Edit the appropriate module in `src/`. The live Pages entrypoint imports modules directly, so committed changes are picked up by Pages after deployment. To produce one concatenated stylesheet locally, run `build.bat` or `py -3 build.py`, then commit the generated `dist/obsidian-silver.css`.
+
+## Notes
+
+- The repository is public so GitHub Pages can serve the CSS. Do not upload private data, tokens, passwords or other secrets.
+- Modular files make the theme easier to maintain; they do not automatically improve Discord performance. Performance comes from reducing expensive rendering work such as repeated backdrop filters, animated filters/shadows and repaint-heavy effects.
+- The base ClearVision stylesheets are loaded from the official ClearVision V7 GitHub Pages host.

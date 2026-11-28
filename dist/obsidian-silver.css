@@ -1,0 +1,8 @@
+/* Obsidian Silver — GitHub Pages module entrypoint.
+   Loads the editable source modules in their intended cascade order.
+   Running build.py will replace this file with the concatenated production build. */
+@import url("https://koshiogen.github.io/obsidian-silver/src/00-clearvision-imports-and-settings.css");
+@import url("https://koshiogen.github.io/obsidian-silver/src/01-background-and-foundation.css");
+@import url("https://koshiogen.github.io/obsidian-silver/src/02-dm-glass-and-component-motion.css");
+@import url("https://koshiogen.github.io/obsidian-silver/src/03-mentions-badges-and-dm-contrast.css");
+@import url("https://koshiogen.github.io/obsidian-silver/src/04-performance-refinements.css");

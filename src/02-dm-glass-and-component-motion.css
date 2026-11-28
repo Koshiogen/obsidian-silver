@@ -1,5 +1,5 @@
 /* 1. DIRECT MESSAGES — transparent glass, not an opaque sidebar slab. */
-#app-mount [class*="sidebar"]:has([class*="privateChannels"]) {
+#app-mount [class*="sidebarList"] {
   background: linear-gradient(145deg, rgba(18, 25, 36, .28), rgba(5, 9, 15, .22)) !important;
   background-color: rgba(7, 11, 18, .24) !important;
   border-right-color: rgba(214, 226, 242, .14) !important;

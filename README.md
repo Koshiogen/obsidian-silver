@@ -52,8 +52,8 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 - The repository is public so GitHub Pages can serve the CSS. Do not upload private data, tokens, passwords or other secrets.
 - The base ClearVision stylesheets are loaded from the official ClearVision V7 GitHub Pages host.
 
-## Version 1.2.8 — Silver glitter on hover
-- Components rise subtly on hover and show a continuously twinkling silver overlay only while hovered.
-- The glitter uses a fixed inset gradient layer and opacity-only animation; no moving streak, animated filter or animated shadow.
-- GIF, emoji and sticker pickers remain excluded from custom control effects.
-- Reduced-motion mode keeps a static silver hover highlight.
+## Version 1.2.9 — Visible glitter hover fix
+- Fixes the sparkle layer stacking order: it now renders above the component surface and below its label/icon.
+- Removes the unnecessary `prefers-reduced-motion: no-preference` gate from hover detection.
+- Keeps a continuous opacity-only sparkle while hovered; reduced-motion users receive a steady silver highlight.
+- Does not animate gradients, filters or shadows; GIF, emoji and sticker pickers remain excluded.

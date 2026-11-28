@@ -1,8 +1,9 @@
 /* =========================================================================
-   OBSIDIAN SILVER 1.2.5 — GIF PICKER SAFE INTERACTIONS
-   - Preserve Discord's native GIF Picker, GIF grid and category navigation.
-   - Scope the silver sheen to theme-style buttons and message Components.
-   - No global overflow clipping, generic button transforms or tab overlays.
+   OBSIDIAN SILVER 1.2.6 — CONTAINED SILVER HOVER
+   - Replaces the travelling light streak with a soft silver surface glow.
+   - All hover light is inset inside the component; no pseudo-element sweep.
+   - No outer glow, overflow clipping, transform or filter on message controls.
+   - Discord's GIF Picker keeps native layout and interaction.
    ========================================================================= */
 
 /* Wallpaper: keep the selected image without fixed repainting or filters. */
@@ -15,7 +16,7 @@
   --user-modal-filter: none !important;
 }
 
-/* No live backdrop blur on Discord panes or floating pickers. */
+/* No live backdrop blur on Discord panes, dialogs or floating pickers. */
 #app-mount [class*="guilds_"],
 #app-mount [class*="sidebar_"],
 #app-mount [class*="sidebarList"],
@@ -50,17 +51,8 @@
   backdrop-filter: none !important;
 }
 
-/* Cheap transitions only on conventional filled buttons; don't animate
-   GIF tiles, menu tabs, list options or message rows. */
-#app-mount button[class*="lookFilled"],
-#app-mount [role="button"][class*="lookFilled"] {
-  transition: color 120ms ease-out, background-color 120ms ease-out,
-              border-color 120ms ease-out, opacity 120ms ease-out,
-              transform 120ms ease-out !important;
-}
-
-/* A small one-shot entrance for popouts. */
-@keyframes obsidian-panel-arrive-125 {
+/* Keep small entrance motion on floating panels only. */
+@keyframes obsidian-panel-arrive-126 {
   from { opacity: 0; transform: translate3d(0, 4px, 0); }
   to   { opacity: 1; transform: translate3d(0, 0, 0); }
 }
@@ -70,61 +62,39 @@
 #app-mount [class*="contextMenu"],
 #app-mount [class*="menuPopout"],
 #app-mount [role="listbox"] {
-  animation: obsidian-panel-arrive-125 140ms ease-out 1 both !important;
+  animation: obsidian-panel-arrive-126 140ms ease-out 1 both !important;
 }
 
 /* -------------------------------------------------------------------------
-   SILVER REFLECTION
-   Only target filled theme buttons and Components attached to messages.
-   GIF buttons, emoji/sticker tabs, list options and all picker tiles are
-   intentionally excluded. The pseudo-layer itself is clipped by its radius;
-   the actual control never receives overflow:hidden.
+   CONTAINED SILVER HOVER
+   The highlight is made only from inset shadows and an inset surface tint.
+   It cannot travel outside the button or spill into a neighboring tile.
    ------------------------------------------------------------------------- */
-@keyframes obsidian-silver-sheen-125 {
-  0%   { transform: translate3d(-125%, 0, 0); opacity: 0; }
-  14%  { opacity: .82; }
-  100% { transform: translate3d(125%, 0, 0); opacity: 0; }
-}
-
 #app-mount button[class*="lookFilled"],
 #app-mount [role="button"][class*="lookFilled"],
 #app-mount [class*="message"] [class*="components"] button,
 #app-mount [class*="message"] [class*="components"] [role="button"] {
-  position: relative !important;
+  transition: border-color 160ms ease, box-shadow 160ms ease,
+              background-color 160ms ease !important;
 }
 
-#app-mount button[class*="lookFilled"]::before,
-#app-mount [role="button"][class*="lookFilled"]::before,
-#app-mount [class*="message"] [class*="components"] button::before,
-#app-mount [class*="message"] [class*="components"] [role="button"]::before {
-  content: "" !important;
-  position: absolute !important;
-  inset: 0 !important;
-  border-radius: inherit !important;
-  pointer-events: none !important;
-  z-index: 1 !important;
-  opacity: 0;
-  transform: translate3d(-125%, 0, 0);
-  background: linear-gradient(108deg,
-    transparent 0%,
-    transparent 38%,
-    rgba(227, 237, 249, .12) 45%,
-    rgba(255, 255, 255, .78) 50%,
-    rgba(209, 224, 242, .26) 55%,
-    transparent 64%,
-    transparent 100%) !important;
+#app-mount button[class*="lookFilled"]:hover,
+#app-mount [role="button"][class*="lookFilled"]:hover,
+#app-mount [class*="message"] [class*="components"] button:hover,
+#app-mount [class*="message"] [class*="components"] [role="button"]:hover {
+  border-color: rgba(245, 250, 255, .86) !important;
+  filter: none !important;
+  transform: none !important;
+  background-image: linear-gradient(135deg,
+    rgba(255,255,255,.16),
+    rgba(220,232,246,.06) 55%,
+    rgba(255,255,255,.11)) !important;
+  box-shadow: inset 0 0 0 1px rgba(250,252,255,.30),
+              inset 0 0 16px rgba(232,241,252,.22),
+              inset 0 1px 0 rgba(255,255,255,.48) !important;
 }
 
-@media (hover: hover) {
-  #app-mount button[class*="lookFilled"]:hover::before,
-  #app-mount [role="button"][class*="lookFilled"]:hover::before,
-  #app-mount [class*="message"] [class*="components"] button:hover::before,
-  #app-mount [class*="message"] [class*="components"] [role="button"]:hover::before {
-    animation: obsidian-silver-sheen-125 680ms cubic-bezier(.2,.72,.25,1) 1 !important;
-  }
-}
-
-/* Explicitly preserve the native GIF Picker surface and its controls. */
+/* Explicitly preserve native GIF Picker controls and tile rendering. */
 #app-mount [class*="gif" i] button,
 #app-mount [class*="gif" i] [role="button"],
 #app-mount [class*="gif" i] [role="tab"],
@@ -134,6 +104,7 @@
   transform: none !important;
   filter: none !important;
   animation: none !important;
+  box-shadow: none !important;
 }
 #app-mount [class*="gif" i] button::before,
 #app-mount [class*="gif" i] [role="button"]::before,
@@ -145,7 +116,7 @@
   animation: none !important;
 }
 
-/* Respect reduced-motion settings. */
+/* Respect reduced-motion settings without disabling the silver hover tint. */
 @media (prefers-reduced-motion: reduce) {
   #app-mount button[class*="lookFilled"],
   #app-mount [role="button"][class*="lookFilled"],
@@ -160,13 +131,5 @@
   #app-mount [class*="menuPopout"],
   #app-mount [role="listbox"] {
     animation: none !important;
-  }
-  #app-mount button[class*="lookFilled"]:hover::before,
-  #app-mount [role="button"][class*="lookFilled"]:hover::before,
-  #app-mount [class*="message"] [class*="components"] button:hover::before,
-  #app-mount [class*="message"] [class*="components"] [role="button"]:hover::before {
-    animation: none !important;
-    opacity: .68 !important;
-    transform: translate3d(0, 0, 0) !important;
   }
 }

@@ -1,0 +1,204 @@
+/* 2. PERFORMANCE: retain glass, but avoid stacking multiple heavy blurs
+      on nested full-height panels. The visual remains translucent. */
+#app-mount [class*="guilds_"],
+#app-mount [class*="sidebar_"],
+#app-mount [class*="sidebarList"],
+#app-mount [class*="privateChannels"],
+#app-mount [class*="membersWrap"],
+#app-mount [class*="nowPlayingColumn"] {
+  -webkit-backdrop-filter: blur(5px) saturate(116%) !important;
+  backdrop-filter: blur(5px) saturate(116%) !important;
+}
+
+/* Nested scrollers inherit the glass surface instead of blurring it again. */
+#app-mount [class*="guilds_"] [class*="scroller"],
+#app-mount [class*="sidebarList"] [class*="scroller"],
+#app-mount [class*="privateChannels"] [class*="scroller"],
+#app-mount [class*="membersWrap"] [class*="scroller"],
+#app-mount [class*="nowPlayingColumn"] [class*="scroller"] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+#app-mount [class*="chatContent"],
+#app-mount [class*="homeWrapper"],
+#app-mount [class*="homePage"],
+#app-mount [class*="tabBody"],
+#app-mount [class*="friendsContainer"],
+#app-mount [class*="peopleList"] {
+  -webkit-backdrop-filter: blur(2px) saturate(108%) !important;
+  backdrop-filter: blur(2px) saturate(108%) !important;
+}
+
+#app-mount [class*="titleBar"],
+#app-mount [class*="headerBar"],
+#app-mount [class*="chatHeader"],
+#app-mount [class*="toolbar"],
+#app-mount [class*="panels_"] {
+  -webkit-backdrop-filter: blur(5px) saturate(116%) !important;
+  backdrop-filter: blur(5px) saturate(116%) !important;
+}
+
+#app-mount [class*="channelTextArea"],
+#app-mount [class*="searchBar"],
+#app-mount [class*="searchContainer"],
+#app-mount [class*="accountProfileCard"],
+#app-mount [class*="settingCard"] {
+  -webkit-backdrop-filter: blur(5px) saturate(116%) !important;
+  backdrop-filter: blur(5px) saturate(116%) !important;
+}
+
+#app-mount [class*="callContainer"],
+#app-mount [class*="voiceCallWrapper"],
+#app-mount [class*="voiceCallContainer"] {
+  -webkit-backdrop-filter: blur(5px) saturate(116%) !important;
+  backdrop-filter: blur(5px) saturate(116%) !important;
+}
+
+#app-mount .user-profile-modal-v2,
+#app-mount [class*="userProfileModal"],
+#app-mount [class*="userPopout"] {
+  -webkit-backdrop-filter: blur(7px) saturate(118%) !important;
+  backdrop-filter: blur(7px) saturate(118%) !important;
+}
+
+/* 3. Keep motion and signature animations, but use cheaper properties. */
+@keyframes obsidian-panel-arrive {
+  0%   { opacity: 0; transform: translate3d(0, 10px, 0) scale(.988); }
+  72%  { opacity: 1; transform: translate3d(0, -1px, 0) scale(1.002); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes silver-surface-arrive {
+  0%   { opacity: 0; transform: translate3d(0, 7px, 0) scale(.992); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes silver-panel-enter {
+  0%   { opacity: 0; transform: translate3d(0, 7px, 0) scale(.992); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes obsidian-choice-pop {
+  0%   { transform: scale(.985); }
+  68%  { transform: scale(1.012); }
+  100% { transform: scale(1); }
+}
+
+@keyframes obsidian-button-glint {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+/* Keep the metallic sweep, but slow the perpetual paint work down. */
+#app-mount [class*="sidebar"] [class*="modeSelected"],
+#app-mount [class*="sidebar"] [class*="modeConnected"] {
+  animation-duration: 8s !important;
+}
+
+#app-mount [role="tab"][aria-selected="true"],
+#app-mount [role="option"][aria-selected="true"] {
+  animation-duration: 8s !important;
+}
+
+/* Replace the continuously animated shadow on the composer with an
+   opacity-only silver edge overlay. The glow remains, but is cheaper. */
+@keyframes silver-edge-opacity {
+  0%, 100% { opacity: .28; }
+  50%      { opacity: .72; }
+}
+
+#app-mount [class*="channelTextArea"]:focus-within {
+  animation: none !important;
+  position: relative !important;
+}
+
+#app-mount [class*="channelTextArea"]:focus-within::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border: 1px solid rgba(220,232,247,.46);
+  border-radius: inherit;
+  box-shadow: 0 0 10px rgba(205,220,239,.12);
+  opacity: .28;
+  pointer-events: none;
+  animation: silver-edge-opacity 2.8s ease-in-out infinite;
+}
+
+/* Transition only compositor-friendly properties on frequently repeated
+   controls/rows. Their hover colors and silver edges remain intact. */
+#app-mount button,
+#app-mount [role="button"],
+#app-mount [role="tab"],
+#app-mount [role="menuitem"],
+#app-mount [role="option"],
+#app-mount [role="combobox"],
+#app-mount [role="checkbox"],
+#app-mount [role="radio"],
+#app-mount [role="switch"] {
+  transition-property: color, background-color, border-color, opacity, transform !important;
+  transition-duration: 180ms !important;
+  transition-timing-function: cubic-bezier(.2,.75,.25,1) !important;
+}
+
+#app-mount [class*="guildIcon"],
+#app-mount [class*="containerDefault"],
+#app-mount [class*="messageListItem"],
+#app-mount [class*="membersWrap"] [class*="member"] [class*="layout"] {
+  transition-property: color, background-color, border-color, opacity, transform !important;
+  transition-duration: 180ms !important;
+  transition-timing-function: cubic-bezier(.2,.75,.25,1) !important;
+}
+
+/* Modal entrance is one animation rather than two competing blur/transform
+   animations on the same surface. */
+#app-mount [class*="modal"],
+#app-mount [class*="userPopout"],
+#app-mount [class*="userProfileModal"],
+#app-mount [class*="contextMenu"],
+#app-mount [class*="menuPopout"],
+#app-mount [role="listbox"] {
+  animation: obsidian-panel-arrive 320ms cubic-bezier(.18,.82,.24,1) both !important;
+}
+
+/* Avoid animating shadows/filters on every hover; retain the static silver
+   shadows and the transform/opacity motion used by the theme. */
+#app-mount button[class*="lookFilled"],
+#app-mount [role="button"][class*="lookFilled"],
+#app-mount a[class*="lookFilled"],
+#app-mount [role="tab"],
+#app-mount [role="menuitem"],
+#app-mount [role="option"],
+#app-mount [role="combobox"],
+#app-mount [role="checkbox"],
+#app-mount [role="radio"],
+#app-mount [role="switch"] {
+  transition-property: color, background-color, background-position, border-color, opacity, transform !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #app-mount *,
+  #app-mount *::before,
+  #app-mount *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* DM performance refinement: use one blurred shell for the whole DM rail.
+   Inner list wrappers stay transparent and do not create extra blur layers. */
+#app-mount [class*="sidebarList"]:has([class*="privateChannels"]),
+#app-mount [class*="privateChannels"] {
+  background-color: rgba(5, 9, 15, .09) !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+#app-mount [class*="sidebar"]:has([class*="privateChannels"]) {
+  -webkit-backdrop-filter: blur(5px) saturate(116%) !important;
+  backdrop-filter: blur(5px) saturate(116%) !important;
+}

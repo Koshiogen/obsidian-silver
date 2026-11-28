@@ -1119,14 +1119,13 @@
 }
 
 /* =========================================================================
-   OBSIDIAN SILVER 1.2.4 — LOW-OVERHEAD INTERACTION LAYER
-   - Removes the seven-column Components layout.
-   - Uses no :has() selectors or full-screen backdrop filters.
-   - Limits transitions to cheap properties and visible controls.
-   - Uses a real hover sheen with a reduced-motion fallback.
+   OBSIDIAN SILVER 1.2.5 — GIF PICKER SAFE INTERACTIONS
+   - Preserve Discord's native GIF Picker, GIF grid and category navigation.
+   - Scope the silver sheen to theme-style buttons and message Components.
+   - No global overflow clipping, generic button transforms or tab overlays.
    ========================================================================= */
 
-/* Wallpaper: keep the selected image, but avoid fixed attachment and filters. */
+/* Wallpaper: keep the selected image without fixed repainting or filters. */
 :root {
   --background-attachment: scroll !important;
   --user-popout-attachment: scroll !important;
@@ -1136,7 +1135,7 @@
   --user-modal-filter: none !important;
 }
 
-/* No live backdrop blur. The tinted surfaces and silver borders remain. */
+/* No live backdrop blur on Discord panes or floating pickers. */
 #app-mount [class*="guilds_"],
 #app-mount [class*="sidebar_"],
 #app-mount [class*="sidebarList"],
@@ -1171,49 +1170,18 @@
   backdrop-filter: none !important;
 }
 
-/* Stop filter-based hover effects on frequently repeated Discord controls. */
-#app-mount button:hover,
-#app-mount [role="button"]:hover,
-#app-mount [role="tab"]:hover,
-#app-mount [role="menuitem"]:hover,
-#app-mount [role="option"]:hover,
-#app-mount [class*="guilds"] [class*="listItem"]:hover [class*="guildIcon"],
-#app-mount [class*="voiceControls"] button:hover,
-#app-mount [class*="voiceControlBar"] button:hover,
-#app-mount [class*="controlButton"]:hover {
-  filter: none !important;
+/* Cheap transitions only on conventional filled buttons; don't animate
+   GIF tiles, menu tabs, list options or message rows. */
+#app-mount button[class*="lookFilled"],
+#app-mount [role="button"][class*="lookFilled"] {
+  transition: color 120ms ease-out, background-color 120ms ease-out,
+              border-color 120ms ease-out, opacity 120ms ease-out,
+              transform 120ms ease-out !important;
 }
 
-/* Avoid animating shadows and filters across large lists. */
-#app-mount button,
-#app-mount [role="button"],
-#app-mount [role="tab"],
-#app-mount [role="menuitem"],
-#app-mount [role="option"],
-#app-mount [role="checkbox"],
-#app-mount [role="radio"],
-#app-mount [role="switch"],
-#app-mount [class*="segmentedControl"],
-#app-mount [class*="containerDefault"],
-#app-mount [class*="messageListItem"],
-#app-mount [class*="guilds"] [class*="guildIcon"] {
-  transition-property: color, background-color, border-color, opacity, transform !important;
-  transition-duration: 120ms !important;
-  transition-timing-function: ease-out !important;
-}
-
-/* Keep hover feedback subtle and cheap. */
-#app-mount button:not([class*="attachButton"]):hover,
-#app-mount [role="button"]:hover,
-#app-mount [role="tab"]:hover,
-#app-mount [role="menuitem"]:hover,
-#app-mount [role="option"]:hover {
-  transform: translateY(-1px) !important;
-}
-
-/* Popouts enter once using opacity/transform only. */
-@keyframes obsidian-panel-arrive-124 {
-  from { opacity: 0; transform: translate3d(0, 5px, 0); }
+/* A small one-shot entrance for popouts. */
+@keyframes obsidian-panel-arrive-125 {
+  from { opacity: 0; transform: translate3d(0, 4px, 0); }
   to   { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 #app-mount [class*="modal"],
@@ -1222,37 +1190,39 @@
 #app-mount [class*="contextMenu"],
 #app-mount [class*="menuPopout"],
 #app-mount [role="listbox"] {
-  animation: obsidian-panel-arrive-124 150ms ease-out 1 both !important;
+  animation: obsidian-panel-arrive-125 140ms ease-out 1 both !important;
 }
 
 /* -------------------------------------------------------------------------
-   SILVER REFLECTION — dedicated ::before layer, clipped to the control.
-   Unlike the previous ::after rule, the layer sits above the surface while
-   keeping labels/icons readable and does not depend on Windows motion prefs.
+   SILVER REFLECTION
+   Only target filled theme buttons and Components attached to messages.
+   GIF buttons, emoji/sticker tabs, list options and all picker tiles are
+   intentionally excluded. The pseudo-layer itself is clipped by its radius;
+   the actual control never receives overflow:hidden.
    ------------------------------------------------------------------------- */
-@keyframes obsidian-silver-sheen-124 {
+@keyframes obsidian-silver-sheen-125 {
   0%   { transform: translate3d(-125%, 0, 0); opacity: 0; }
   14%  { opacity: .82; }
   100% { transform: translate3d(125%, 0, 0); opacity: 0; }
 }
 
-#app-mount button:not([class*="attachButton"]),
-#app-mount [role="button"]:not([aria-label*="Attach" i]):not([aria-label*="Upload" i]),
-#app-mount [role="tab"] {
+#app-mount button[class*="lookFilled"],
+#app-mount [role="button"][class*="lookFilled"],
+#app-mount [class*="message"] [class*="components"] button,
+#app-mount [class*="message"] [class*="components"] [role="button"] {
   position: relative !important;
-  overflow: hidden !important;
 }
 
-#app-mount button:not([class*="attachButton"])::before,
-#app-mount [role="button"]:not([aria-label*="Attach" i]):not([aria-label*="Upload" i])::before,
-#app-mount [role="tab"]::before {
+#app-mount button[class*="lookFilled"]::before,
+#app-mount [role="button"][class*="lookFilled"]::before,
+#app-mount [class*="message"] [class*="components"] button::before,
+#app-mount [class*="message"] [class*="components"] [role="button"]::before {
   content: "" !important;
-  display: block !important;
   position: absolute !important;
   inset: 0 !important;
   border-radius: inherit !important;
   pointer-events: none !important;
-  z-index: 5 !important;
+  z-index: 1 !important;
   opacity: 0;
   transform: translate3d(-125%, 0, 0);
   background: linear-gradient(108deg,
@@ -1266,27 +1236,41 @@
 }
 
 @media (hover: hover) {
-  #app-mount button:not([class*="attachButton"]):hover::before,
-  #app-mount [role="button"]:not([aria-label*="Attach" i]):not([aria-label*="Upload" i]):hover::before,
-  #app-mount [role="tab"]:hover::before {
-    animation: obsidian-silver-sheen-124 680ms cubic-bezier(.2,.72,.25,1) 1 !important;
+  #app-mount button[class*="lookFilled"]:hover::before,
+  #app-mount [role="button"][class*="lookFilled"]:hover::before,
+  #app-mount [class*="message"] [class*="components"] button:hover::before,
+  #app-mount [class*="message"] [class*="components"] [role="button"]:hover::before {
+    animation: obsidian-silver-sheen-125 680ms cubic-bezier(.2,.72,.25,1) 1 !important;
   }
 }
 
-/* Reduced-motion users still get a visible silver highlight, without motion. */
+/* Explicitly preserve the native GIF Picker surface and its controls. */
+#app-mount [class*="gif" i] button,
+#app-mount [class*="gif" i] [role="button"],
+#app-mount [class*="gif" i] [role="tab"],
+#app-mount [class*="gif" i] [role="option"],
+#app-mount [class*="gif" i] [role="menuitem"] {
+  transition: none !important;
+  transform: none !important;
+  filter: none !important;
+  overflow: visible !important;
+}
+#app-mount [class*="gif" i] button::before,
+#app-mount [class*="gif" i] [role="button"]::before,
+#app-mount [class*="gif" i] [role="tab"]::before,
+#app-mount [class*="gif" i] [role="option"]::before,
+#app-mount [class*="gif" i] [role="menuitem"]::before {
+  content: none !important;
+  display: none !important;
+  animation: none !important;
+}
+
+/* Respect reduced-motion settings. */
 @media (prefers-reduced-motion: reduce) {
-  #app-mount button:not([class*="attachButton"]):hover::before,
-  #app-mount [role="button"]:not([aria-label*="Attach" i]):not([aria-label*="Upload" i]):hover::before,
-  #app-mount [role="tab"]:hover::before {
-    animation: none !important;
-    opacity: .68 !important;
-    transform: translate3d(0, 0, 0) !important;
-  }
-  #app-mount button,
-  #app-mount [role="button"],
-  #app-mount [role="tab"],
-  #app-mount [role="menuitem"],
-  #app-mount [role="option"] {
+  #app-mount button[class*="lookFilled"],
+  #app-mount [role="button"][class*="lookFilled"],
+  #app-mount [class*="message"] [class*="components"] button,
+  #app-mount [class*="message"] [class*="components"] [role="button"] {
     transition: none !important;
   }
   #app-mount [class*="modal"],
@@ -1296,5 +1280,13 @@
   #app-mount [class*="menuPopout"],
   #app-mount [role="listbox"] {
     animation: none !important;
+  }
+  #app-mount button[class*="lookFilled"]:hover::before,
+  #app-mount [role="button"][class*="lookFilled"]:hover::before,
+  #app-mount [class*="message"] [class*="components"] button:hover::before,
+  #app-mount [class*="message"] [class*="components"] [role="button"]:hover::before {
+    animation: none !important;
+    opacity: .68 !important;
+    transform: translate3d(0, 0, 0) !important;
   }
 }

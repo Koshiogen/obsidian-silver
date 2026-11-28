@@ -3,7 +3,7 @@
   background: linear-gradient(145deg, rgba(18, 25, 36, .28), rgba(5, 9, 15, .22)) !important;
   background-color: rgba(7, 11, 18, .24) !important;
   border-right-color: rgba(214, 226, 242, .14) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(132%) !important;
+  -webkit-backdrop-filter: none !important;
   backdrop-filter: blur(16px) saturate(132%) !important;
 }
 
@@ -14,7 +14,7 @@
 #app-mount [class*="privateChannels"] [class*="searchBar"] {
   background-color: rgba(7, 11, 18, .16) !important;
   background-image: none !important;
-  -webkit-backdrop-filter: blur(13px) saturate(126%) !important;
+  -webkit-backdrop-filter: none !important;
   backdrop-filter: blur(13px) saturate(126%) !important;
 }
 
@@ -112,7 +112,7 @@
 #app-mount button[class*="lookFilled"]:hover,
 #app-mount [role="button"][class*="lookFilled"]:hover,
 #app-mount a[class*="lookFilled"]:hover {
-  animation: obsidian-button-glint .72s ease-out both !important;
+  animation: none !important;
 }
 
 /* 3. COMPONENTS THAT WERE MISSING MOTION: selects, tabs, choices, toggles,
@@ -181,7 +181,7 @@
 #app-mount [class*="pill"],
 #app-mount [class*="chip"],
 #app-mount [class*="badge"] {
-  animation: obsidian-chip-rise 240ms cubic-bezier(.18,.82,.24,1) both;
+  animation: none !important;
 }
 
 /* Selected navigation uses the original slow silver sweep. */
@@ -190,7 +190,7 @@
   background-image: linear-gradient(105deg, transparent 24%, rgba(239,245,252,.10) 48%, transparent 72%),
                     linear-gradient(100deg, rgba(205,219,238,.16), rgba(143,160,184,.045)) !important;
   background-size: 220% 100%, 100% 100% !important;
-  animation: obsidian-silver-sweep 4.8s ease-in-out infinite !important;
+  animation: none !important;
 }
 
 /* 4. PRESERVE THE USER'S WATERMARK AS THE COMPOSER ADD (+) ICON. */
@@ -339,7 +339,7 @@
 }
 
 #app-mount [class*="channelTextArea"]:focus-within {
-  animation: silver-edge-glow 2.4s ease-in-out infinite !important;
+  animation: none !important;
 }
 
 #app-mount [class*="modal"],
@@ -357,7 +357,7 @@
   background-image: linear-gradient(110deg, rgba(237,244,252,.06), rgba(237,244,252,.18), rgba(237,244,252,.06)) !important;
   background-size: 220% 100% !important;
   animation: obsidian-choice-pop 260ms cubic-bezier(.18,.82,.24,1) both,
-             silver-metal-sweep 4.8s ease-in-out infinite !important;
+             none 0ms linear 1 !important;
 }
 
 /* 6. ACCESSIBLE MOTION: obey the system reduced-motion preference. */

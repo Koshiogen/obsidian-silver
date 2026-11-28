@@ -1,0 +1,381 @@
+/* ------------------------------------------------------------------------
+   1. WALLPAPER SUPPORT FOR DISCORD VISUAL REFRESH
+   ClearVision 7.0.1's original variables are retained. The visual-refresh
+   background node is explicitly connected to those variables here.
+   ------------------------------------------------------------------------ */
+.refresh-fast-follow-guild-bg.visual-refresh [class*="bg__"] {
+  background: var(--background-image) var(--background-position) / var(--background-size) no-repeat !important;
+  background-attachment: var(--background-attachment) !important;
+  filter: var(--background-filter) !important;
+  z-index: -1 !important;
+}
+.refresh-fast-follow-guild-bg.visual-refresh [class*="guilds_"] {
+  background: transparent !important;
+}
+
+/* Fallback for clients where the refresh root class is not present. */
+#app-mount [class*="bg__"] {
+  background-image: var(--background-image) !important;
+  background-position: var(--background-position) !important;
+  background-size: var(--background-size) !important;
+  background-repeat: no-repeat !important;
+  background-attachment: var(--background-attachment) !important;
+  filter: var(--background-filter) !important;
+}
+
+/* ------------------------------------------------------------------------
+   2. TRANSLUCENT APP SHELLS — panels, not every nested element
+   ------------------------------------------------------------------------ */
+#app-mount [class*="guilds_"],
+#app-mount [class*="guilds_"] [class*="scroller"],
+#app-mount [class*="sidebar_"] {
+  background-color: var(--obsidian-glass-rail) !important;
+  -webkit-backdrop-filter: blur(13px) saturate(128%);
+  backdrop-filter: blur(13px) saturate(128%);
+  border-color: rgba(205, 218, 235, .10) !important;
+}
+
+#app-mount [class*="privateChannels"],
+#app-mount [class*="membersWrap"],
+#app-mount [class*="nowPlayingColumn"] {
+  background-color: var(--obsidian-glass-sidebar) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(126%);
+  backdrop-filter: blur(12px) saturate(126%);
+}
+
+#app-mount [class*="chatContent"],
+#app-mount [class*="homeWrapper"],
+#app-mount [class*="homePage"],
+#app-mount [class*="tabBody"],
+#app-mount [class*="friendsContainer"],
+#app-mount [class*="peopleList"] {
+  background-color: rgba(7, 11, 17, .23) !important;
+  -webkit-backdrop-filter: blur(3px) saturate(112%);
+  backdrop-filter: blur(3px) saturate(112%);
+}
+
+#app-mount [class*="titleBar"],
+#app-mount [class*="headerBar"],
+#app-mount [class*="chatHeader"],
+#app-mount [class*="toolbar"] {
+  background-color: rgba(8, 12, 19, .38) !important;
+  border-bottom: 1px solid rgba(214, 225, 240, .10) !important;
+  -webkit-backdrop-filter: blur(11px) saturate(125%);
+  backdrop-filter: blur(11px) saturate(125%);
+}
+
+#app-mount [class*="panels_c48ade"],
+#app-mount [class*="panels_"] {
+  background: linear-gradient(145deg, rgba(33, 42, 55, .57), rgba(7, 11, 18, .70)) !important;
+  border: 1px solid rgba(213, 225, 240, .17) !important;
+  border-radius: 17px !important;
+  box-shadow: 0 9px 26px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255,255,255,.09) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  backdrop-filter: blur(14px) saturate(130%);
+}
+
+/* ------------------------------------------------------------------------
+   3. OBSIDIAN GLASS SURFACES — restrained rounding and metallic edges
+   ------------------------------------------------------------------------ */
+#app-mount [class*="channelTextArea"],
+#app-mount [class*="searchBar"],
+#app-mount [class*="searchContainer"],
+#app-mount [class*="accountProfileCard"],
+#app-mount [class*="settingCard"] {
+  background: linear-gradient(145deg, rgba(32, 41, 54, .66), rgba(7, 11, 18, .72)) !important;
+  border: 1px solid rgba(207, 220, 237, .19) !important;
+  border-radius: 15px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 7px 20px rgba(0,0,0,.16) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(125%);
+  backdrop-filter: blur(12px) saturate(125%);
+}
+
+#app-mount input:not([type="checkbox"]):not([type="radio"]),
+#app-mount textarea,
+#app-mount [role="textbox"] {
+  color: var(--text-normal) !important;
+  background: var(--obsidian-glass-input) !important;
+  border: 1px solid rgba(197, 211, 230, .20) !important;
+  border-radius: 11px !important;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.20) !important;
+}
+
+#app-mount input:not([type="checkbox"]):not([type="radio"]):focus,
+#app-mount textarea:focus,
+#app-mount [role="textbox"]:focus {
+  border-color: rgba(221, 232, 246, .58) !important;
+  box-shadow: 0 0 0 2px rgba(194, 210, 231, .12), 0 0 16px rgba(194, 210, 231, .09) !important;
+  outline: none !important;
+}
+
+/* Light surfaces must keep dark text for contrast. */
+.theme-light #app-mount input:not([type="checkbox"]):not([type="radio"]),
+.theme-light #app-mount textarea,
+.theme-light #app-mount [role="textbox"] {
+  color: #171b22 !important;
+}
+
+/* ------------------------------------------------------------------------
+   4. SILVER BUTTON SYSTEM — all filled variants share the metal finish
+   Success/danger retain subtle semantic edge tints rather than red/green slabs.
+   ------------------------------------------------------------------------ */
+#app-mount button[class*="lookFilled"],
+#app-mount [role="button"][class*="lookFilled"] {
+  color: #141b24 !important;
+  background: linear-gradient(145deg, #e6edf5 0%, #c3cedc 42%, #8997a9 100%) !important;
+  border: 1px solid rgba(242, 247, 253, .50) !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 4px 12px rgba(0,0,0,.22) !important;
+  transition: transform .20s ease, filter .20s ease, box-shadow .22s ease !important;
+}
+
+#app-mount button[class*="lookFilled"]:hover,
+#app-mount [role="button"][class*="lookFilled"]:hover {
+  filter: brightness(1.08) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.70), 0 7px 18px rgba(0,0,0,.28), 0 0 13px rgba(215,227,243,.16) !important;
+}
+
+#app-mount button[class*="lookOutlined"],
+#app-mount [role="button"][class*="lookOutlined"],
+#app-mount button[class*="lookInverted"] {
+  color: #e7edf5 !important;
+  background: linear-gradient(145deg, rgba(195,208,225,.16), rgba(8,13,21,.48)) !important;
+  border: 1px solid rgba(204,218,236,.30) !important;
+  border-radius: 12px !important;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease !important;
+}
+
+#app-mount button[class*="colorGreen"],
+#app-mount [role="button"][class*="colorGreen"] {
+  border-color: rgba(145, 190, 164, .58) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.42), 0 0 13px rgba(110,169,137,.12) !important;
+}
+
+#app-mount button[class*="colorRed"],
+#app-mount [role="button"][class*="colorRed"] {
+  border-color: rgba(198, 145, 155, .62) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 0 13px rgba(175,112,124,.12) !important;
+}
+
+#app-mount button[class*="lookLink"],
+#app-mount [role="button"][class*="lookLink"] {
+  color: #dce5f0 !important;
+  transition: color .18s ease, text-shadow .18s ease !important;
+}
+#app-mount button[class*="lookLink"]:hover,
+#app-mount [role="button"][class*="lookLink"]:hover {
+  color: #fff !important;
+  text-shadow: 0 0 12px rgba(219,232,248,.28) !important;
+}
+
+/* ------------------------------------------------------------------------
+   5. SINGLE-RIM HOVER — one outer silver edge, never a second inner edge
+   Scoped to channel/member rows only. No universal nested hover selectors.
+   ------------------------------------------------------------------------ */
+#app-mount nav [class*="containerDefault"],
+#app-mount [class*="privateChannels"] [class*="channel"],
+#app-mount [class*="membersWrap"] [class*="member"] {
+  border-left: 0 !important;
+  border-radius: 11px !important;
+  box-shadow: none !important;
+  transition: background .18s ease, box-shadow .18s ease !important;
+}
+
+#app-mount nav [class*="containerDefault"]:hover,
+#app-mount [class*="privateChannels"] [class*="channel"]:hover,
+#app-mount [class*="membersWrap"] [class*="member"]:hover {
+  border-left: 0 !important;
+  background: linear-gradient(100deg, rgba(205,219,237,.14), rgba(120,139,164,.045)) !important;
+  box-shadow: inset 3px 0 0 rgba(215,228,245,.68) !important;
+}
+
+#app-mount nav [class*="containerDefault"]:hover > [class*="wrapper"],
+#app-mount nav [class*="containerDefault"]:hover [class*="layout"],
+#app-mount nav [class*="containerDefault"]:hover [class*="content"],
+#app-mount [class*="privateChannels"] [class*="channel"]:hover [class*="layout"],
+#app-mount [class*="privateChannels"] [class*="channel"]:hover [class*="content"],
+#app-mount [class*="membersWrap"] [class*="member"]:hover [class*="layout"],
+#app-mount [class*="membersWrap"] [class*="member"]:hover [class*="content"] {
+  border-left: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+}
+
+/* ------------------------------------------------------------------------
+   6. HOME ICON — use ClearVision's own --home-icon sizing (no duplicate art)
+   ------------------------------------------------------------------------ */
+#app-mount [class*="guilds_"] [class*="childWrapper"] {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  border-radius: 50% !important;
+  background-position: center !important;
+  background-size: var(--home-size) !important;
+  background-repeat: no-repeat !important;
+  box-shadow: inset 0 0 0 1px rgba(238,244,251,.48), 0 2px 9px rgba(0,0,0,.28) !important;
+}
+
+#app-mount [class*="guilds_"] [class*="childWrapper"] > svg {
+  max-width: 100% !important;
+  max-height: 100% !important;
+}
+
+/* ------------------------------------------------------------------------
+   7. WATERMARK ICON IN THE COMPOSER'S ADD-ATTACHMENT (+) BUTTON
+   ------------------------------------------------------------------------ */
+#app-mount button[class*="attachButton"] {
+  position: relative !important;
+  overflow: hidden !important;
+  border-radius: 50% !important;
+  background: linear-gradient(145deg, rgba(205,217,233,.18), rgba(8,13,21,.34)) !important;
+  border: 1px solid rgba(203,218,238,.18) !important;
+}
+
+#app-mount button[class*="attachButton"] > svg {
+  opacity: 0 !important;
+}
+
+#app-mount button[class*="attachButton"]::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 6px !important;
+  display: block !important;
+  border-radius: 50% !important;
+  background-image: var(--obsidian-watermark-icon) !important;
+  background-position: center !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  pointer-events: none !important;
+  filter: grayscale(.72) contrast(1.04) brightness(1.16) !important;
+  opacity: .92 !important;
+}
+
+/* ------------------------------------------------------------------------
+   8. VOICE STAGE AND CONTROLS — graphite glass with readable silver controls
+   ------------------------------------------------------------------------ */
+#app-mount [class*="callContainer"],
+#app-mount [class*="voiceCallWrapper"],
+#app-mount [class*="voiceCallContainer"],
+#app-mount [class*="callContainer"] [class*="root"] {
+  background-color: rgba(7, 11, 18, .28) !important;
+  background-image: linear-gradient(145deg, rgba(205,218,236,.075), transparent 45%, rgba(5,8,14,.18)) !important;
+  border-radius: 18px !important;
+  -webkit-backdrop-filter: blur(9px) saturate(122%);
+  backdrop-filter: blur(9px) saturate(122%);
+}
+
+#app-mount [class*="voiceControls"] button,
+#app-mount [class*="voiceControlBar"] button,
+#app-mount [class*="controlButton"] {
+  color: #eaf0f7 !important;
+  background: linear-gradient(145deg, rgba(222,231,242,.94), rgba(113,127,146,.92)) !important;
+  border: 1px solid rgba(245,249,255,.52) !important;
+  border-radius: 13px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.62), 0 4px 12px rgba(0,0,0,.25) !important;
+  transition: transform .18s ease, filter .18s ease, box-shadow .18s ease !important;
+}
+
+#app-mount [class*="voiceControls"] button:hover,
+#app-mount [class*="voiceControlBar"] button:hover,
+#app-mount [class*="controlButton"]:hover {
+  transform: translateY(-2px) !important;
+  filter: brightness(1.08) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.75), 0 7px 17px rgba(0,0,0,.30), 0 0 12px rgba(213,227,245,.16) !important;
+}
+
+#app-mount [class*="voiceControls"] button[class*="colorRed"],
+#app-mount [class*="voiceControlBar"] button[class*="colorRed"],
+#app-mount [class*="controlButton"][class*="colorRed"] {
+  color: #f1e9eb !important;
+  background: linear-gradient(145deg, rgba(87,75,82,.96), rgba(39,38,46,.98)) !important;
+  border-color: rgba(206,160,170,.45) !important;
+}
+
+/* ------------------------------------------------------------------------
+   9. PROFILE / USER MODALS — shallow styling; preserve Discord's inner layout
+   ------------------------------------------------------------------------ */
+#app-mount .user-profile-modal-v2,
+#app-mount [class*="userProfileModal"],
+#app-mount [class*="userPopout"] {
+  border: 1px solid rgba(218,229,243,.28) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 18px 48px rgba(0,0,0,.43), inset 0 1px 0 rgba(255,255,255,.10) !important;
+  -webkit-backdrop-filter: blur(15px) saturate(125%);
+  backdrop-filter: blur(15px) saturate(125%);
+}
+
+#app-mount .user-profile-modal-v2 .inner_c0bea0,
+#app-mount .user-profile-modal-v2 .profileHeader__9c3be,
+#app-mount .user-profile-modal-v2 .profile__9c3be {
+  background-color: rgba(9, 14, 22, .22) !important;
+}
+
+#app-mount .user-profile-modal-v2 .profileBody__9c3be {
+  background: rgba(7, 11, 18, .60) !important;
+  border-radius: 0 0 17px 17px !important;
+}
+
+#app-mount .user-profile-modal-v2 [role="tablist"] {
+  background: rgba(8, 13, 21, .48) !important;
+  border: 1px solid rgba(204,218,236,.15) !important;
+  border-radius: 12px !important;
+}
+
+#app-mount .user-profile-modal-v2 [role="tab"] {
+  border-radius: 9px !important;
+  transition: background .18s ease, color .18s ease !important;
+}
+
+/* Profile editor: limit rules to known card/input regions, not all descendants. */
+#app-mount [class*="profileCustomizationSection"],
+#app-mount [class*="profileEditor"],
+#app-mount [class*="avatarUploader"] {
+  border-radius: 14px !important;
+}
+
+/* ------------------------------------------------------------------------
+   10. SCROLLBARS, SEPARATORS AND MOTION
+   ------------------------------------------------------------------------ */
+#app-mount ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(218,228,241,.55), rgba(113,127,146,.52)) !important;
+  border: 2px solid transparent !important;
+  background-clip: padding-box !important;
+  border-radius: 20px !important;
+}
+#app-mount ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(235,242,250,.72), rgba(145,160,180,.68)) !important;
+  background-clip: padding-box !important;
+}
+
+#app-mount hr,
+#app-mount [class*="separator"] {
+  border-color: rgba(207,220,237,.13) !important;
+}
+
+#app-mount button,
+#app-mount [role="button"],
+#app-mount [role="tab"] {
+  transition: color .18s ease, background-color .18s ease, border-color .18s ease,
+              box-shadow .20s ease, transform .20s ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #app-mount button,
+  #app-mount [role="button"],
+  #app-mount [role="tab"] {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+
+
+/* ========================================================================
+   OBSIDIAN SILVER — CLEARVISION EDITION PATCH 1.1
+   DM glass transparency, restored signature component motion, extra motion
+   for interactive controls, the composer watermark (+), and dark ink on
+   designated light surfaces. Appended after the ClearVision base layer.
+   ======================================================================== */
+

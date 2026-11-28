@@ -1,0 +1,130 @@
+/* IMPORT CSS */
+@import url("https://clearvision.github.io/ClearVision-v7/main.css");
+@import url("https://clearvision.github.io/ClearVision-v7/betterdiscord.css");
+/* SETTINGS */
+:root {
+  /* ACCENT COLORS */
+  --main-color: #c7d1df; /* main accent color (hex, rgb or hsl) [default: #2780e6] */
+  --hover-color: #eef3fa; /* hover accent color (hex, rgb or hsl) [default: #1e63b3] */
+  --success-color: #9eb9aa; /* positive accent color (hex, rgb or hsl) [default: #43b581] */
+  --danger-color: #b98c96; /* danger accent color (hex, rgb or hsl) [default: #982929] */
+  /* STATUS COLORS */
+  --online-color: #54b88a; /* online status color (hex, rgb or hsl) [default: #43b581] */
+  --idle-color: #d3ad72; /* idle status color (hex, rgb or hsl) [default: #faa61a] */
+  --dnd-color: #c17f89; /* dnd status color (hex, rgb or hsl) [default: #982929] */
+  --streaming-color: #a68ac6; /* streaming color */
+  --offline-color: #929ba8; /* offline/invisible status color */
+  /* APP BACKGROUND */
+  --background-shading-percent: 34%;
+  --background-image: url("https://i.pinimg.com/736x/9d/bb/1d/9dbb1de80255013c3dde114ecdc410bf.jpg");
+  --background-position: center center;
+  --background-size: cover;
+  --background-attachment: fixed;
+  --background-filter: saturate(calc(var(--saturation-factor, 1) * .92)) brightness(.82) contrast(1.06);
+  /* USER POPOUT BACKGROUND */
+  --user-popout-image: var(--background-image);
+  --user-popout-position: var(--background-position);
+  --user-popout-size: var(--background-size);
+  --user-popout-attachment: var(--background-attachment);
+  --user-popout-filter: var(--background-filter);
+  /* USER MODAL BACKGROUND */
+  --user-modal-image: var(--background-image);
+  --user-modal-position: var(--background-position);
+  --user-modal-size: var(--background-size);
+  --user-modal-attachment: var(--background-attachment);
+  --user-modal-filter: var(--background-filter);
+  /* HOME ICON */
+  --home-icon: url("https://i.pinimg.com/736x/c2/95/0c/c2950c98c99d0b76533642072911748e.jpg");
+  --home-size: cover;
+  /* OBSIDIAN SILVER ASSETS */
+  --obsidian-watermark-icon: url("https://i.pinimg.com/736x/5b/51/ce/5b51ce36827d7cd8063e8863608a5604.jpg");
+  --obsidian-silver: #cbd5e1;
+  --obsidian-silver-bright: #eef3fa;
+  --obsidian-steel: #8491a2;
+  --obsidian-edge: rgba(211, 223, 239, .23);
+  --obsidian-edge-strong: rgba(225, 235, 247, .43);
+  --obsidian-glass-rail: rgba(8, 12, 18, .58);
+  --obsidian-glass-sidebar: rgba(9, 14, 21, .54);
+  --obsidian-glass-panel: rgba(10, 15, 23, .30);
+  --obsidian-glass-card: rgba(18, 24, 34, .64);
+  --obsidian-glass-popout: rgba(11, 16, 24, .88);
+  --obsidian-glass-input: rgba(8, 13, 21, .62);
+  /* FONTS */
+  --main-font: "gg sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --code-font: Consolas, "gg mono", "Liberation Mono", Menlo, Courier, monospace;
+  /* CHANNEL COLORS */
+  --channel-normal: var(--interactive-text-default);
+  --channel-muted: var(--interactive-muted);
+  --channel-hover: var(--interactive-text-hover);
+  --channel-selected: var(--interactive-text-active);
+  --channel-selected-bg: rgba(199, 209, 223, .24);
+  --channel-unread: var(--main-color);
+  --channel-unread-hover: var(--hover-color);
+  /* ACCESSIBILITY */
+  --focus-color: #dbe4ef;
+}
+
+/* THEME SPECIFIC SHADING */
+/* LIGHT THEME */
+:is(.theme-light, .theme-dark .theme-light) {
+  --background-shading: rgba(238, 242, 248, 0.12);
+  --card-shading: rgba(226, 233, 243, 0.20);
+  --popout-shading: rgba(242, 245, 250, 0.82);
+  --modal-shading: rgba(242, 245, 250, 0.76);
+  --input-shading: rgba(20, 25, 33, 0.13);
+  --normal-text: #171b22;
+  --muted-text: #4d5663;
+}
+
+/* ASH THEME */
+:is(.theme-dark, .theme-light .theme-dark) {
+  --background-shading: rgba(5, 8, 13, 0.30);
+  --card-shading: rgba(9, 13, 20, 0.38);
+  --popout-shading: rgba(8, 12, 19, 0.79);
+  --modal-shading: rgba(8, 12, 19, 0.72);
+  --input-shading: rgba(190, 203, 221, 0.10);
+  --normal-text: #edf1f7;
+  --muted-text: #b5bfcc;
+}
+
+/* DARK THEME */
+:is(.theme-darker, .theme-light .theme-darker) {
+  --background-shading: rgba(5, 8, 13, 0.40);
+  --card-shading: rgba(9, 13, 20, 0.48);
+  --popout-shading: rgba(8, 12, 19, 0.84);
+  --modal-shading: rgba(8, 12, 19, 0.78);
+  --input-shading: rgba(190, 203, 221, 0.10);
+  --normal-text: #f3f6fa;
+  --muted-text: #a8b2bf;
+}
+
+/* ONYX THEME */
+:is(.theme-midnight, .theme-light .theme-midnight) {
+  --background-shading: rgba(4, 6, 10, 0.48);
+  --card-shading: rgba(7, 10, 16, 0.56);
+  --popout-shading: rgba(6, 9, 15, 0.88);
+  --modal-shading: rgba(6, 9, 15, 0.82);
+  --input-shading: rgba(190, 203, 221, 0.10);
+  --normal-text: #e8edf4;
+  --muted-text: #9da8b6;
+}
+
+/* Obsidian Silver shared design tokens */
+:root {
+  color-scheme: dark;
+  --background-primary: rgba(8, 12, 18, .28);
+  --background-secondary: rgba(8, 12, 18, .48);
+  --background-secondary-alt: rgba(15, 21, 30, .54);
+  --background-tertiary: rgba(5, 8, 13, .38);
+  --background-floating: rgba(13, 19, 28, .90);
+  --background-modifier-hover: rgba(205, 218, 235, .085);
+  --background-modifier-active: rgba(205, 218, 235, .14);
+  --background-modifier-selected: rgba(205, 218, 235, .17);
+  --channeltextarea-background: rgba(8, 13, 21, .63);
+  --input-background: rgba(8, 13, 21, .58);
+  --modal-background: rgba(11, 16, 24, .94);
+  --modal-footer-background: rgba(7, 11, 17, .92);
+  --text-normal: #edf1f7;
+  --text-muted: #b5bfcc;
+  --text-link: #dce6f2;
+}

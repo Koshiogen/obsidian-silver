@@ -52,9 +52,8 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 - The repository is public so GitHub Pages can serve the CSS. Do not upload private data, tokens, passwords or other secrets.
 - The base ClearVision stylesheets are loaded from the official ClearVision V7 GitHub Pages host.
 
-## Version 1.2.5 — GIF Picker hotfix
-- Restores Discord's native GIF picker controls and tile behavior.
-- Removes global overflow clipping, transforms and sheen overlays from generic buttons and tabs.
-- Restricts the silver sheen to ClearVision filled buttons and message Components.
-- Explicit GIF-picker exclusions keep GIF tiles, categories, options and menu controls native.
-- Keeps scroll wallpaper, no-live-blur performance settings and all theme assets.
+## Version 1.2.6 — Contained silver hover
+- Replaces the travelling shine with a steady, soft silver illumination on hover.
+- Uses inset-only highlights, with no outer glow, translating pseudo-element or clipping.
+- Applies to filled theme buttons and message Components only.
+- GIF Picker controls and tiles remain excluded from custom hover styling.

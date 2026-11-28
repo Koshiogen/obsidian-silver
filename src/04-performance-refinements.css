@@ -121,7 +121,6 @@
 #app-mount [role="tab"] {
   position: relative !important;
   overflow: hidden !important;
-  isolation: isolate !important;
 }
 
 #app-mount button:not([class*="attachButton"])::before,
@@ -134,8 +133,8 @@
   border-radius: inherit !important;
   pointer-events: none !important;
   z-index: 5 !important;
-  opacity: 0 !important;
-  transform: translate3d(-125%, 0, 0) !important;
+  opacity: 0;
+  transform: translate3d(-125%, 0, 0);
   background: linear-gradient(108deg,
     transparent 0%,
     transparent 38%,

@@ -1,12 +1,12 @@
 Obsidian Silver — ClearVision Edition
-Version: 1.2.3
+Version: 1.2.4
 Repository: https://github.com/Koshiogen/obsidian-silver
 GitHub Pages: https://koshiogen.github.io/obsidian-silver/
 Theme loader: Obsidian_Silver.theme.css
 Production stylesheet: dist/obsidian-silver.css (compiled single CSS)
 Source modules: src/00 through src/04
 Build command: build.bat or py -3 build.py
-Performance pass: reduce full-pane backdrop blur, fixed wallpaper repainting,
-perpetual sweeps and auto-animated badges while keeping hover/entry effects.
-
-Performance pass: no perpetual hover-independent effects; seven-column visual grid for multiple Components Action Rows; left-to-right hover sheen.
+Performance pass: remove DM :has() matching, all live backdrop blur,
+fixed wallpaper repainting, filter-based hover work and broad transitions.
+Interaction pass: left-to-right silver sheen using ::before with reduced-motion fallback.
+Components layout: Discord's native layout preserved; no seven-column override.

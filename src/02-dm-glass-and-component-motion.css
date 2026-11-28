@@ -273,11 +273,6 @@
   50%      { box-shadow: 0 0 16px rgba(220,232,247,.16); }
 }
 
-@keyframes silver-metal-sweep {
-  0%   { background-position: 0% 50%; }
-  100% { background-position: 180% 50%; }
-}
-
 #app-mount [class*="guilds"] [class*="listItem"] [class*="guildIcon"],
 #app-mount [class*="sidebar"] [class*="containerDefault"],
 #app-mount [class*="messageListItem"],

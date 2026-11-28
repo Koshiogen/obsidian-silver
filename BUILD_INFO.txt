@@ -1,12 +1,12 @@
 Obsidian Silver — ClearVision Edition
-Version: 1.3.3
+Version: 1.3.4
 Repository: https://github.com/Koshiogen/obsidian-silver
 GitHub Pages: https://koshiogen.github.io/obsidian-silver/
 Theme loader: Obsidian_Silver.theme.css
 Production stylesheet: dist/obsidian-silver.css (compiled single CSS)
 Source modules: src/00 through src/04
 Build command: build.bat or py -3 build.py
-Hover: one prominent outlined four-point silver star with a smaller companion on the right side of supported buttons.
+Hover: two clean white four-point star-shaped lights, one larger with a smaller companion on the right of supported buttons.
 Animation: simple 1.65s opacity twinkle, active only while hovered.
-No broad radial glow, moving streaks or animated filters; static drop-shadows only on the small star layer.
+No star stroke, outline, broad radial glow, moving streaks or animated filters; only soft static light-shaped shadows.
 GIF / emoji / sticker pickers: native controls remain excluded.

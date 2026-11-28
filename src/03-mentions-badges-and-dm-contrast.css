@@ -72,8 +72,8 @@
 /* C. Direct Messages: target the actual sidebarList shell as well as the
       privateChannels list. The previous patch only softened inner content,
       leaving ClearVision's opaque sidebarList surface visible above it. */
-#app-mount [class*="sidebar"]:has([class*="privateChannels"]),
-#app-mount [class*="sidebarList"]:has([class*="privateChannels"]),
+#app-mount [class*="sidebarList"],
+#app-mount [class*="sidebarList"],
 #app-mount [class*="privateChannels"] {
   --background-primary: rgba(5, 9, 15, .07) !important;
   --background-secondary: rgba(5, 9, 15, .10) !important;
@@ -88,12 +88,12 @@
   backdrop-filter: none !important;
 }
 
-#app-mount [class*="sidebarList"]:has([class*="privateChannels"]) > div,
-#app-mount [class*="sidebarList"]:has([class*="privateChannels"]) nav,
-#app-mount [class*="sidebarList"]:has([class*="privateChannels"]) [class*="privateChannels"],
-#app-mount [class*="sidebarList"]:has([class*="privateChannels"]) [class*="scroller"],
-#app-mount [class*="sidebarList"]:has([class*="privateChannels"]) [class*="searchBar"],
-#app-mount [class*="sidebar"]:has([class*="privateChannels"]) [class*="privateChannels"],
+#app-mount [class*="sidebarList"] > div,
+#app-mount [class*="sidebarList"] nav,
+#app-mount [class*="sidebarList"] [class*="privateChannels"],
+#app-mount [class*="sidebarList"] [class*="scroller"],
+#app-mount [class*="sidebarList"] [class*="searchBar"],
+#app-mount [class*="sidebarList"] [class*="privateChannels"],
 #app-mount [class*="privateChannels"] > div,
 #app-mount [class*="privateChannels"] [class*="scroller"],
 #app-mount [class*="privateChannels"] [class*="privateChannelsHeader"],
@@ -106,8 +106,8 @@
 }
 
 /* Search bar keeps a small glass surface so its field remains distinct. */
-#app-mount [class*="sidebarList"]:has([class*="privateChannels"]) [class*="searchBar"],
-#app-mount [class*="sidebar"]:has([class*="privateChannels"]) [class*="searchBar"] {
+#app-mount [class*="sidebarList"] [class*="searchBar"],
+#app-mount [class*="sidebarList"] [class*="searchBar"] {
   background: rgba(11, 17, 26, .22) !important;
   border: 1px solid rgba(210, 224, 242, .12) !important;
   border-radius: 14px !important;
@@ -137,8 +137,8 @@
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  #app-mount [class*="sidebar"]:has([class*="privateChannels"]),
-  #app-mount [class*="sidebarList"]:has([class*="privateChannels"]),
+  #app-mount [class*="sidebarList"],
+  #app-mount [class*="sidebarList"],
   #app-mount [class*="privateChannels"] {
     background-color: rgba(8, 12, 18, .72) !important;
     -webkit-backdrop-filter: none !important;

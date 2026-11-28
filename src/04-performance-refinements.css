@@ -1,5 +1,5 @@
 /* =========================================================================
-   OBSIDIAN SILVER 1.2.8 — SILVER GLITTER ON HOVER
+   OBSIDIAN SILVER 1.2.9 — VISIBLE SILVER GLITTER ON HOVER
    - Shows a contained silver glow when a component is hovered.
    - Fine silver sparkles pulse continuously only while the pointer stays on it.
    - Animates opacity only; no moving gradients, filters or animated shadows.
@@ -90,7 +90,7 @@
 
 /* Silver spark layer: fixed in place and inset from the component edge.
    Only opacity changes during the animation, so no streak can travel outside. */
-@keyframes obsidian-silver-glitter-128 {
+@keyframes obsidian-silver-glitter-129 {
   0%, 100% { opacity: .20; }
   13%      { opacity: .66; }
   24%      { opacity: .34; }
@@ -110,7 +110,7 @@
   inset: 1px !important;
   border-radius: inherit !important;
   pointer-events: none !important;
-  z-index: -1 !important;
+  z-index: 0 !important;
   opacity: 0 !important;
   background:
     radial-gradient(circle at 15% 28%, rgba(255,255,255,.96) 0 1px, rgba(230,240,252,.32) 2px, transparent 6px),
@@ -120,15 +120,24 @@
     linear-gradient(135deg, rgba(255,255,255,.12), rgba(214,228,245,.035) 52%, rgba(255,255,255,.10)) !important;
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  #app-mount button[class*="lookFilled"]:not([class*="attachButton"]):hover::before,
-  #app-mount [role="button"][class*="lookFilled"]:hover::before,
-  #app-mount [class*="message"] [class*="components"] button:hover::before,
-  #app-mount [class*="message"] [class*="components"] [role="button"]:hover::before {
-    animation: obsidian-silver-glitter-128 2.7s ease-in-out infinite !important;
-  }
+#app-mount button[class*="lookFilled"]:not([class*="attachButton"]):not(:disabled):hover::before,
+#app-mount [role="button"][class*="lookFilled"]:not([aria-disabled="true"]):hover::before,
+#app-mount [class*="message"] [class*="components"] button:not(:disabled):hover::before,
+#app-mount [class*="message"] [class*="components"] [role="button"]:not([aria-disabled="true"]):hover::before {
+  animation: obsidian-silver-glitter-129 2.7s ease-in-out infinite !important;
 }
 
+/* Keep the button label and icon above the sparkle layer. */
+#app-mount button[class*="lookFilled"] > *,
+#app-mount [role="button"][class*="lookFilled"] > *,
+#app-mount [class*="message"] [class*="components"] button > *,
+#app-mount [class*="message"] [class*="components"] [role="button"] > * {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* Browser hover support is not gated by a motion preference; the reduced-motion
+   rule below simply swaps continuous sparkle for a steady contained highlight. */
 /* When motion is reduced, retain a steady silver highlight without animation. */
 @media (prefers-reduced-motion: reduce) {
   #app-mount button[class*="lookFilled"]:not([class*="attachButton"]):hover::before,

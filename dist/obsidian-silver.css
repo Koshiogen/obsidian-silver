@@ -516,7 +516,7 @@
   background-color: rgba(7, 11, 18, .24) !important;
   border-right-color: rgba(214, 226, 242, .14) !important;
   -webkit-backdrop-filter: none !important;
-  backdrop-filter: blur(16px) saturate(132%) !important;
+  backdrop-filter: none !important;
 }
 
 #app-mount [class*="privateChannels"],
@@ -527,7 +527,7 @@
   background-color: rgba(7, 11, 18, .16) !important;
   background-image: none !important;
   -webkit-backdrop-filter: none !important;
-  backdrop-filter: blur(13px) saturate(126%) !important;
+  backdrop-filter: none !important;
 }
 
 #app-mount [class*="privateChannels"] [class*="channel"],

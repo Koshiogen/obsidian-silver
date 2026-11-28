@@ -133,7 +133,7 @@
   transition: none !important;
   transform: none !important;
   filter: none !important;
-  overflow: visible !important;
+  animation: none !important;
 }
 #app-mount [class*="gif" i] button::before,
 #app-mount [class*="gif" i] [role="button"]::before,

@@ -52,9 +52,8 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 - The repository is public so GitHub Pages can serve the CSS. Do not upload private data, tokens, passwords or other secrets.
 - The base ClearVision stylesheets are loaded from the official ClearVision V7 GitHub Pages host.
 
-## Version 1.2.7 — Stop background sliding
-- Removes legacy moving-glint and silver-sweep keyframes.
-- Removes oversized 220% button backgrounds and background-position transitions.
-- Locks eligible component backgrounds to 100% size and centered position.
-- Keeps only the contained, inset silver hover illumination.
-- Keeps GIF Picker exclusions and native Components layout.
+## Version 1.2.8 — Silver glitter on hover
+- Components rise subtly on hover and show a continuously twinkling silver overlay only while hovered.
+- The glitter uses a fixed inset gradient layer and opacity-only animation; no moving streak, animated filter or animated shadow.
+- GIF, emoji and sticker pickers remain excluded from custom control effects.
+- Reduced-motion mode keeps a static silver hover highlight.

@@ -111,8 +111,8 @@
   background: rgba(11, 17, 26, .22) !important;
   border: 1px solid rgba(210, 224, 242, .12) !important;
   border-radius: 14px !important;
-  -webkit-backdrop-filter: blur(2px) saturate(108%) !important;
-  backdrop-filter: blur(2px) saturate(108%) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
 }
 
 /* DM rows remain transparent until hover/selection, rather than becoming

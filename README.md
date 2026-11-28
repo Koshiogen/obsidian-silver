@@ -52,9 +52,10 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 - The repository is public so GitHub Pages can serve the CSS. Do not upload private data, tokens, passwords or other secrets.
 - The base ClearVision stylesheets are loaded from the official ClearVision V7 GitHub Pages host.
 
-
-## Version 1.2.3 — Performance + Components
-- Removed the remaining perpetual selection/composer/chip animations at their source.
-- Removed live backdrop blur from full-height Discord panes; kept only a subtle blur on compact floating surfaces and the composer.
-- Added a one-shot silver reflection that sweeps left-to-right on hover.
-- Consecutive message Component Action Rows can be visually arranged in a seven-column grid; Discord's API structure is unchanged (up to five buttons per Action Row).
+## Version 1.2.4 — Performance refinement
+- Removed the seven-column Components layout completely; Discord's native component arrangement is preserved.
+- Replaced the previous hover reflection layer with a dedicated silver sheen overlay on buttons, button-like controls and tabs.
+- The sheen also has a static hover fallback when reduced motion is enabled.
+- Removed expensive `:has()` DM-sidebar selectors and eliminated backdrop blur from Discord panes, dialogs and composer surfaces.
+- Limited control transitions to color, border, opacity and transform; filter/shadow animations are not used.
+- Kept the wallpaper, silver palette, home icon, composer watermark, DM contrast and restrained panel entrance motion.

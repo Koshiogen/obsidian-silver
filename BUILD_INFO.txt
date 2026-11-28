@@ -1,0 +1,6 @@
+Source file: Obsidian_Silver_ClearVision_1.1.3.theme.css
+Source bytes: 59765
+Source lines: 1349
+Source SHA-256: c24f800c514b44aa68e8ffc404d91186c39e4d3dce393a5df11e10902f3cb4b0
+Compiled CSS bytes: 59312
+Compiled CSS SHA-256: 8b58cb9723b35a14c33302f2885b0cd08875f955497933891e67b2208f1a6226

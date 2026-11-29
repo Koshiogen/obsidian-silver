@@ -16,3 +16,5 @@ Scope: selectors target message hover-bar classes and message-actions IDs only. 
 Version: 1.4.7
 User avatars: clickable avatar images use a 460ms scale/tilt hover motion and a subtle silver halo; reduced-motion preferences are respected.
 Selector scope: img[class*="avatar_"][class*="clickable_"]; server icons, status indicators, emoji and sticker art excluded.
+Version: 1.4.8
+User avatars: separate mouse-enter and mouse-leave transitions; removed repeating hover keyframes to prevent jitter; subtle 5.5% scale and 1.5-degree tilt.

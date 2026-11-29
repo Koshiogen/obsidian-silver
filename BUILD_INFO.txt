@@ -40,5 +40,5 @@ DM header toolbar: separate one-shot hover motion for voice call, video call, pi
 Scope: inner SVGs and paint-only search surfaces; no toolbar container, hit-target or text-editor geometry movement. Keyboard focus and reduced-motion are supported.
 
 Version: 1.4.16
-DM header toolbar: use semantic aria-label selectors instead of hashed class names; stronger silver hover plate and one-shot icon animations for voice, video, pinned messages, add DM, profile, search and clear.
+DM header toolbar: use semantic aria-label selectors instead of hashed class names; stronger silver hover plate and one-shot icon animations for voice, video, pinned messages, add DM, profile, search and clear. Search / Clear SVG selectors account for Discord's nested icon container.
 Scope: only inner SVGs and hover/focus surface paint; toolbar hit targets and search editor retain native geometry. Reduced-motion supported.

@@ -168,3 +168,9 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 - Styles section headings, channel / user names, notes, metadata and result badges for the dark surface.
 - Adds distinct silver hover and selected-result treatments; result rows opt out of generic option lift / scale / filter animations so their geometry stays fixed.
 - Adds a dedicated one-shot Quick Switcher entrance animation and respects reduced-motion settings.
+
+## Version 1.4.24 — Quick Switcher inner result surface repair
+- Fixes the white horizontal strip inside Quick Switcher results by explicitly clearing the inner `contentDefault_hm_rAU` and `contentUnread_hm_rAU` surfaces.
+- Keeps the parent result row responsible for the dark base, silver hover and selected-state backgrounds.
+- Forces the primary result text and secondary server / channel metadata to readable silver tones, with full opacity.
+- Preserves native result layout and scrolling, and retains the dedicated Quick Switcher entrance animation from 1.4.23.

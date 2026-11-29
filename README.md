@@ -121,3 +121,10 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 - Adds clearer silver hover plates and icon-only one-shot motion; search / clear controls are targeted independently through their nested SVGs.
 - Toolbar button hit targets and search editor stay in place; only inner SVGs and surface paint respond.
 - Reduced-motion preferences remain respected.
+
+## Version 1.4.17 — Member list micro-interactions
+- Adds individual hover treatment to normal member rows: anchored silver row surface, avatar-only halo flare, username clarity and a brief status-marker glint.
+- Activity cards receive their own glass highlight, thumbnail illumination and title emphasis.
+- Group headings gain a restrained silver hover highlight; keyboard focus receives an anchored outline.
+- No member row, avatar, thumbnail or list layout is translated, scaled or rotated. No entrance animation is applied to virtualized list rows.
+- Reduced-motion preferences disable motion while preserving static hover feedback.

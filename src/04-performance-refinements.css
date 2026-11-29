@@ -178,47 +178,46 @@
 }
 
 /* =========================================================================
-   OBSIDIAN SILVER 1.3.9 — MOVING LIGHT ON THE OUTER 48x48 SERVER SVG
-   - Removes all hover decoration from the 40x40 treeitem and its image.
-   - Targets the outer 48x48 SVG that wraps the 40x40 icon via its DOM chain.
-   - A silver-white highlight travels around the rounded-square outer contour.
+   OBSIDIAN SILVER 1.4.0 — SELECTED SERVER RIM + DIRECTIONAL POINTER MOTION
+   - The selected server's outer 48x48 SVG keeps its silver light moving.
+   - A companion BetterDiscord plugin supplies the pointer-entry side to the
+     actual 40x40 image via data-obsidian-entry-side.
+   - No hover animation, border or transform is applied to the 40x40 wrapper.
    ========================================================================= */
 
-@property --obsidian-server-rim-angle-139 {
+@property --obsidian-server-rim-angle-140 {
   syntax: "<angle>";
   initial-value: 0deg;
   inherits: false;
 }
 
-@keyframes obsidian-server-rim-travel-139 {
-  from { --obsidian-server-rim-angle-139: 0deg; }
-  to   { --obsidian-server-rim-angle-139: 360deg; }
+@keyframes obsidian-server-rim-spin-140 {
+  from { --obsidian-server-rim-angle-140: 0deg; }
+  to   { --obsidian-server-rim-angle-140: 360deg; }
 }
 
-/* Select only the OUTER 48x48 SVG:
-   SVG > foreignObject > 40x40 wrapper > inner SVG > foreignObject > treeitem.
-   This distinguishes it from the inner 48x48 SVG and the 40x40 treeitem. */
+/* The 48x48 outer SVG is selected through the confirmed nested DOM chain.
+   Its border stays silver/obsidian and a bright highlight travels around it. */
 #app-mount svg[class*="shiftSVG_"]:has(
   > foreignObject
   > div[class*="wrapper_"][style*="width: 40px"][style*="height: 40px"]
   > svg[class*="shiftSVG_"]
   foreignObject
-  div.wrapper_JJ-hgR[role="treeitem"][data-list-item-id^="guildsnav___"]
+  div[data-dnd-name]
+  > div[class*="wrapper_"][role="treeitem"][data-list-item-id^="guildsnav___"]
 ) {
   position: relative !important;
   display: inline-block !important;
-  box-sizing: content-box !important;
+  box-sizing: border-box !important;
   width: 48px !important;
   height: 48px !important;
-  margin: -2px !important;
-  padding: 0 !important;
   border: 2px solid transparent !important;
   border-radius: 17px !important;
   overflow: visible !important;
   background:
     linear-gradient(transparent, transparent) padding-box,
     conic-gradient(
-      from var(--obsidian-server-rim-angle-139),
+      from var(--obsidian-server-rim-angle-140),
       #10151e 0deg 202deg,
       #354256 216deg,
       #72839b 229deg,
@@ -230,47 +229,63 @@
       #252f40 296deg,
       #10151e 318deg 360deg
     ) border-box !important;
-  transition: box-shadow 160ms ease !important;
 }
 
-/* Start the moving silver streak on the outer 48x48 SVG only.
-   The inner 40x40 server image has no pseudo-element, border or animation. */
+/* Keep spinning while the plugin marks the chosen server.
+   aria-selected / aria-current are fallbacks for Discord's own state. */
+#app-mount svg[data-obsidian-selected="true"],
 #app-mount svg[class*="shiftSVG_"]:has(
   > foreignObject
   > div[class*="wrapper_"][style*="width: 40px"][style*="height: 40px"]
   > svg[class*="shiftSVG_"]
   foreignObject
-  div.wrapper_JJ-hgR[role="treeitem"][data-list-item-id^="guildsnav___"]
-):hover {
-  animation: obsidian-server-rim-travel-139 1.65s linear infinite !important;
+  div[data-dnd-name]
+  > div[class*="wrapper_"][role="treeitem"][data-list-item-id^="guildsnav___"]:is([aria-selected="true"], [aria-current="page"], [data-selected="true"])
+) {
+  animation: obsidian-server-rim-spin-140 1.7s linear infinite !important;
   box-shadow:
-    0 0 0 1px rgba(8, 12, 19, .90),
-    0 0 8px rgba(191, 214, 241, .30) !important;
+    0 0 0 1px rgba(8, 12, 19, .88),
+    0 0 8px rgba(191, 214, 241, .28) !important;
 }
 
-/* The 40x40 inner treeitem and image stay untouched; hover belongs to SVG48. */
-#app-mount div.wrapper_JJ-hgR[role="treeitem"][data-list-item-id^="guildsnav___"] {
-  border: 0 !important;
-  box-shadow: none !important;
-  animation: none !important;
-  filter: none !important;
+/* Directional entrance is driven by the companion pointer plugin.
+   Only the 40x40 image moves; the 48x48 rim is independent. */
+@keyframes obsidian-server-image-from-left-140 {
+  from { opacity: .18; transform: translateX(-11px) scale(.88); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
 }
-#app-mount div.wrapper_JJ-hgR[role="treeitem"][data-list-item-id^="guildsnav___"]::before,
-#app-mount div.wrapper_JJ-hgR[role="treeitem"][data-list-item-id^="guildsnav___"]::after {
-  content: none !important;
-  display: none !important;
-  animation: none !important;
+@keyframes obsidian-server-image-from-right-140 {
+  from { opacity: .18; transform: translateX(11px) scale(.88); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes obsidian-server-image-from-top-140 {
+  from { opacity: .18; transform: translateY(-11px) scale(.88); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes obsidian-server-image-from-bottom-140 {
+  from { opacity: .18; transform: translateY(11px) scale(.88); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+#app-mount div[class*="wrapper_"][role="treeitem"][data-list-item-id^="guildsnav___"][data-obsidian-entry-side="left"]:hover > img[class*="icon_"] {
+  animation: obsidian-server-image-from-left-140 250ms cubic-bezier(.18,.82,.25,1) both !important;
+}
+#app-mount div[class*="wrapper_"][role="treeitem"][data-list-item-id^="guildsnav___"][data-obsidian-entry-side="right"]:hover > img[class*="icon_"] {
+  animation: obsidian-server-image-from-right-140 250ms cubic-bezier(.18,.82,.25,1) both !important;
+}
+#app-mount div[class*="wrapper_"][role="treeitem"][data-list-item-id^="guildsnav___"][data-obsidian-entry-side="top"]:hover > img[class*="icon_"] {
+  animation: obsidian-server-image-from-top-140 250ms cubic-bezier(.18,.82,.25,1) both !important;
+}
+#app-mount div[class*="wrapper_"][role="treeitem"][data-list-item-id^="guildsnav___"][data-obsidian-entry-side="bottom"]:hover > img[class*="icon_"] {
+  animation: obsidian-server-image-from-bottom-140 250ms cubic-bezier(.18,.82,.25,1) both !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #app-mount svg[class*="shiftSVG_"]:has(
-    > foreignObject
-    > div[class*="wrapper_"][style*="width: 40px"][style*="height: 40px"]
-    > svg[class*="shiftSVG_"]
-    foreignObject
-    div.wrapper_JJ-hgR[role="treeitem"][data-list-item-id^="guildsnav___"]
-  ):hover {
+  #app-mount svg[data-obsidian-selected="true"] {
     animation: none !important;
-    --obsidian-server-rim-angle-139: 250deg;
+    --obsidian-server-rim-angle-140: 250deg;
+  }
+  #app-mount div[class*="wrapper_"][role="treeitem"][data-list-item-id^="guildsnav___"] > img[class*="icon_"] {
+    animation: none !important;
   }
 }

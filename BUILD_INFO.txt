@@ -58,3 +58,7 @@ Version: 1.4.20
 Reward CTA: dark ink is applied directly to the exact buttonChildrenWrapper > buttonChildren > lineClamp1 span supplied in the DOM.
 Server header popout: direct fallback targets guild-header-popout IDs with menuitem / menuitemcheckbox roles; readable text and icons preserve brand / danger colors.
 Motion: dedicated one-shot menu entrance, silver hover plate and scrollbar refinement; native scrolling and menu row geometry preserved. Reduced-motion supported.
+Version: 1.4.21
+Reward CTA: plain descendant selector directly targets the supplied buttonChildrenWrapper > buttonChildren > lineClamp1 span; no :has() dependency.
+Server header popout: direct guild-header-popout ID + menuitem/menuitemcheckbox selectors set row text, label, SVG and checkmark colors; blue / red semantic actions stay distinct.
+Motion: dedicated per-item blur-to-clear entrance and silver hover/focus treatment; native scrolling and row geometry preserved. Reduced-motion supported.

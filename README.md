@@ -109,3 +109,9 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 - The 760ms mouse-enter flare now animates the filter and outline offset, then holds a silver halo until pointer exit.
 - Mouse leave transitions back to the native appearance. No avatar or parent-row geometry transforms are introduced.
 - Reduced-motion preferences continue to disable the flare.
+
+## Version 1.4.15 — DM header toolbar micro-motion
+- Adds distinct one-shot hover motion to Start Voice Call, Start Video Call, Pinned Messages, Add to DM and Show User Profile.
+- Search and Clear icons receive their own icon-only hover motion; the search surface gains a restrained silver focus glow.
+- Toolbar button containers and the search editor do not translate or scale; animation is limited to inner SVGs and paint properties.
+- Keyboard focus has silver feedback, pinned-message expanded state remains visibly selected, and reduced-motion preferences disable motion.

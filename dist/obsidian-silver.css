@@ -1261,58 +1261,39 @@
 }
 
 /* =========================================================================
-   OBSIDIAN SILVER 1.3.5 — SERVER ICON HOVER
-   - Each server icon gets its own hover motion and animated silver/black rim.
-   - The icon pops outward from its centre; CSS themes cannot read pointer XY.
+   OBSIDIAN SILVER 1.3.6 — SERVER ICON HOVER (ROBUST ITEM ANCHOR)
+   - Ring is centered on the individual guild-nav item, not a clipped SVG child.
+   - Server icon itself pops up; the list row never shifts or changes size.
+   - Home, Add Server and Discover are excluded.
    ========================================================================= */
 
-@keyframes obsidian-guild-icon-arrive-135 {
-  0% {
-    opacity: .68;
-    transform: translateY(3px) scale(.86);
-    filter: brightness(.84);
-  }
-  68% {
-    opacity: 1;
-    transform: translateY(-2px) scale(1.09);
-    filter: brightness(1.18);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(-1px) scale(1.055);
-    filter: brightness(1.10);
-  }
+@keyframes obsidian-guild-icon-pop-136 {
+  0%   { transform: translateY(3px) scale(.88); filter: brightness(.90); }
+  68%  { transform: translateY(-2px) scale(1.09); filter: brightness(1.16); }
+  100% { transform: translateY(-1px) scale(1.055); filter: brightness(1.10); }
 }
 
-@keyframes obsidian-guild-rim-run-135 {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
+@keyframes obsidian-guild-ring-spin-136 {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
 }
 
-/* Match individual guild entries only; exclude home, add and discover. */
-#app-mount [data-list-id="guildsnav"] [data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"]):not([data-list-item-id="guildsnav___create-join-button"]):not([data-list-item-id="guildsnav___guild-discover-button"]) span > div[class*="wrapper"],
-#app-mount [class*="guilds"] [class*="listItem"] [class*="guildIcon"] {
+/* Discord exposes each real server as its own guildsnav list item.
+   Keep the item as a positioning anchor but do not move or resize it. */
+#app-mount [data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"]):not([data-list-item-id="guildsnav___create-join-button"]):not([data-list-item-id="guildsnav___guild-discover-button"]) {
   position: relative !important;
   isolation: isolate !important;
-  overflow: visible !important;
-  border-radius: 50% !important;
-  transform-origin: 50% 50% !important;
-  transition: transform 220ms cubic-bezier(.18,.82,.25,1),
-              filter 220ms ease !important;
 }
 
-/* The icon itself lifts and gently scales when the pointer enters. */
-#app-mount [data-list-id="guildsnav"] [data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"]):not([data-list-item-id="guildsnav___create-join-button"]):not([data-list-item-id="guildsnav___guild-discover-button"]):hover span > div[class*="wrapper"],
-#app-mount [class*="guilds"] [class*="listItem"]:hover [class*="guildIcon"] {
-  animation: obsidian-guild-icon-arrive-135 360ms cubic-bezier(.16,.82,.28,1) both !important;
-}
-
-/* Two-tone rim: a moving silver highlight interrupted by obsidian-black facets. */
-#app-mount [data-list-id="guildsnav"] [data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"]):not([data-list-item-id="guildsnav___create-join-button"]):not([data-list-item-id="guildsnav___guild-discover-button"]) span > div[class*="wrapper"]::after,
-#app-mount [class*="guilds"] [class*="listItem"] [class*="guildIcon"]::after {
+/* The spinning rim is centered over the icon's 44px footprint inside that item.
+   Drawing it on the item avoids clipping by Discord's nested SVG/foreignObject. */
+#app-mount [data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"]):not([data-list-item-id="guildsnav___create-join-button"]):not([data-list-item-id="guildsnav___guild-discover-button"])::after {
   content: "" !important;
   position: absolute !important;
-  inset: -3px !important;
+  left: 50% !important;
+  top: 50% !important;
+  width: 44px !important;
+  height: 44px !important;
   box-sizing: border-box !important;
   border: 2px solid transparent !important;
   border-radius: 50% !important;
@@ -1320,36 +1301,47 @@
     linear-gradient(transparent, transparent) padding-box,
     conic-gradient(
       from 0deg,
-      #f8fbff 0deg 24deg,
-      #11151c 42deg 72deg,
-      #e3ebf6 94deg 132deg,
-      #05070b 150deg 184deg,
-      #f7faff 204deg 236deg,
-      #111722 256deg 286deg,
-      #e6edf7 306deg 360deg
+      #f8fbff 0deg 28deg,
+      #11151c 42deg 78deg,
+      #e8eef8 96deg 132deg,
+      #05070b 148deg 188deg,
+      #ffffff 206deg 242deg,
+      #111722 258deg 294deg,
+      #e6edf7 312deg 360deg
     ) border-box !important;
   opacity: 0 !important;
+  transform: translate(-50%, -50%) !important;
   pointer-events: none !important;
-  z-index: 5 !important;
-  transition: opacity 180ms ease !important;
+  z-index: 20 !important;
 }
 
-/* Spin the rim around the circular image only, not the server-list row. */
-#app-mount [data-list-id="guildsnav"] [data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"]):not([data-list-item-id="guildsnav___create-join-button"]):not([data-list-item-id="guildsnav___guild-discover-button"]):hover span > div[class*="wrapper"]::after,
-#app-mount [class*="guilds"] [class*="listItem"]:hover [class*="guildIcon"]::after {
+/* Make the actual icon image/container lift independently of the list item. */
+#app-mount [data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"]):not([data-list-item-id="guildsnav___create-join-button"]):not([data-list-item-id="guildsnav___guild-discover-button"]) [class*="childWrapper"],
+#app-mount [data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"]):not([data-list-item-id="guildsnav___create-join-button"]):not([data-list-item-id="guildsnav___guild-discover-button"]) img[class*="icon"],
+#app-mount [data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"]):not([data-list-item-id="guildsnav___create-join-button"]):not([data-list-item-id="guildsnav___guild-discover-button"]) [class*="guildIcon"] {
+  transform-origin: 50% 50% !important;
+  transition: transform 220ms cubic-bezier(.18,.82,.25,1), filter 220ms ease !important;
+}
+
+#app-mount [data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"]):not([data-list-item-id="guildsnav___create-join-button"]):not([data-list-item-id="guildsnav___guild-discover-button"]):hover::after {
   opacity: 1 !important;
-  animation: obsidian-guild-rim-run-135 1.55s linear infinite !important;
+  animation: obsidian-guild-ring-spin-136 1.5s linear infinite !important;
+}
+
+#app-mount [data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"]):not([data-list-item-id="guildsnav___create-join-button"]):not([data-list-item-id="guildsnav___guild-discover-button"]):hover [class*="childWrapper"],
+#app-mount [data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"]):not([data-list-item-id="guildsnav___create-join-button"]):not([data-list-item-id="guildsnav___guild-discover-button"]):hover img[class*="icon"],
+#app-mount [data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"]):not([data-list-item-id="guildsnav___create-join-button"]):not([data-list-item-id="guildsnav___guild-discover-button"]):hover [class*="guildIcon"] {
+  animation: obsidian-guild-icon-pop-136 360ms cubic-bezier(.16,.82,.28,1) both !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #app-mount [data-list-id="guildsnav"] [data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"]):not([data-list-item-id="guildsnav___create-join-button"]):not([data-list-item-id="guildsnav___guild-discover-button"]):hover span > div[class*="wrapper"]::after,
-  #app-mount [class*="guilds"] [class*="listItem"]:hover [class*="guildIcon"]::after {
+  #app-mount [data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"]):not([data-list-item-id="guildsnav___create-join-button"]):not([data-list-item-id="guildsnav___guild-discover-button"]):hover::after {
     animation: none !important;
     opacity: 1 !important;
   }
-
-  #app-mount [data-list-id="guildsnav"] [data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"]):not([data-list-item-id="guildsnav___create-join-button"]):not([data-list-item-id="guildsnav___guild-discover-button"]):hover span > div[class*="wrapper"],
-  #app-mount [class*="guilds"] [class*="listItem"]:hover [class*="guildIcon"] {
+  #app-mount [data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"]):not([data-list-item-id="guildsnav___create-join-button"]):not([data-list-item-id="guildsnav___guild-discover-button"]):hover [class*="childWrapper"],
+  #app-mount [data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"]):not([data-list-item-id="guildsnav___create-join-button"]):not([data-list-item-id="guildsnav___guild-discover-button"]):hover img[class*="icon"],
+  #app-mount [data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"]):not([data-list-item-id="guildsnav___create-join-button"]):not([data-list-item-id="guildsnav___guild-discover-button"]):hover [class*="guildIcon"] {
     animation: none !important;
   }
 }

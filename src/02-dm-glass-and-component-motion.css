@@ -90,7 +90,7 @@
  selects, tabs, choices, toggles,
       menu items, pills, checkboxes/radios and focusable inputs. */
 #app-mount [role="tab"],
-#app-mount [role="menuitem"],
+#app-mount [role="menuitem"]:not([id^="guild-header-popout-"]),
 #app-mount [role="option"],
 #app-mount [role="combobox"],
 #app-mount [role="checkbox"],
@@ -106,7 +106,7 @@
 }
 
 #app-mount [role="tab"]:hover,
-#app-mount [role="menuitem"]:hover,
+#app-mount [role="menuitem"]:not([id^="guild-header-popout-"]):hover,
 #app-mount [role="option"]:hover,
 #app-mount [role="combobox"]:hover,
 #app-mount [role="checkbox"]:hover,

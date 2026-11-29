@@ -2570,3 +2570,157 @@
   background: transparent !important;
   background-color: transparent !important;
 }
+
+/* =========================================================================
+   OBSIDIAN SILVER 1.4.25 — REWARD CTA RESTORE + DM CONTEXT SCROLLER
+   - Restore dark text on the pale View Reward button using the exact DOM.
+   - Give the DM user-context popout an opaque obsidian surface.
+   - Add an isolated silver scrollbar and menu entrance / row hover response.
+   - Preserve native scroll behavior, row geometry and semantic danger colors.
+   ========================================================================= */
+
+/* Restore View Reward / Claim Reward: preserve its light button face. */
+#app-mount .buttonChildrenWrapper_F7qvhY > .buttonChildren_F7qvhY >
+span.lineClamp1_MMUIw6[data-text-variant="body-md/medium"],
+#app-mount .buttonChildrenWrapper_F7qvhY > .buttonChildren_F7qvhY {
+  color: #202a37 !important;
+  -webkit-text-fill-color: #202a37 !important;
+  text-shadow: none !important;
+}
+
+/* DM context menu surface: the supplied scroller contains user-context IDs. */
+#app-mount .scroller_M3qk4j:has([id^="user-context-"]) {
+  color: #e8eef7 !important;
+  --text-normal: #e8eef7 !important;
+  --text-muted: #aebacc !important;
+  --interactive-normal: #dce6f2 !important;
+  --interactive-hover: #ffffff !important;
+  --interactive-active: #ffffff !important;
+  background-color: rgba(8, 12, 19, .985) !important;
+  background-image: linear-gradient(155deg, rgba(18, 26, 38, .995), rgba(7, 11, 18, .995)) !important;
+  border: 1px solid rgba(198, 216, 239, .18) !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.065), 0 14px 36px rgba(0,0,0,.48) !important;
+  isolation: isolate !important;
+  animation: osDmContextMenuEnter 190ms cubic-bezier(.2,.72,.24,1) both !important;
+  transform-origin: top center !important;
+}
+
+/* Default DM actions use silver-white text; disabled actions stay muted. */
+#app-mount [id^="user-context-"][role="menuitem"] {
+  color: #e5edf7 !important;
+  background-color: transparent !important;
+  border-radius: 8px !important;
+  transform: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+  transition: color 170ms ease, background-color 180ms ease, box-shadow 190ms ease !important;
+}
+#app-mount [id^="user-context-"][role="menuitem"] .label_M3qk4j,
+#app-mount [id^="user-context-"][role="menuitem"] .container_cmkR8z,
+#app-mount [id^="user-context-"][role="menuitem"] .text_cmkR8z,
+#app-mount [id^="user-context-"][role="menuitem"] span[data-text-variant],
+#app-mount [id^="user-context-"][role="menuitem"] .subtext_M3qk4j {
+  color: #e5edf7 !important;
+  -webkit-text-fill-color: #e5edf7 !important;
+  text-shadow: none !important;
+  opacity: 1 !important;
+}
+#app-mount [id^="user-context-"][role="menuitem"][aria-disabled="true"],
+#app-mount [id^="user-context-"][role="menuitem"].disabled_M3qk4j {
+  color: #8996a8 !important;
+  opacity: .62 !important;
+}
+#app-mount [id^="user-context-"][role="menuitem"][aria-disabled="true"] :is(
+  .label_M3qk4j, .container_cmkR8z, .text_cmkR8z, span[data-text-variant]
+),
+#app-mount [id^="user-context-"][role="menuitem"].disabled_M3qk4j :is(
+  .label_M3qk4j, .container_cmkR8z, .text_cmkR8z, span[data-text-variant]
+) {
+  color: #8996a8 !important;
+  -webkit-text-fill-color: #8996a8 !important;
+}
+
+/* Destructive actions retain a clear red identity. */
+#app-mount [id^="user-context-"][class*="colorDanger_"],
+#app-mount [id^="user-context-"][class*="colorDanger_"] .label_M3qk4j,
+#app-mount [id^="user-context-"][class*="colorDanger_"] .container_cmkR8z,
+#app-mount [id^="user-context-"][class*="colorDanger_"] .text_cmkR8z,
+#app-mount [id^="user-context-"][class*="colorDanger_"] span[data-text-variant] {
+  color: #ff7888 !important;
+  -webkit-text-fill-color: #ff7888 !important;
+}
+
+/* Icons / carets follow the same foreground; no changes to action geometry. */
+#app-mount [id^="user-context-"][role="menuitem"] svg {
+  color: currentColor !important;
+  fill: currentColor !important;
+  transition: filter 180ms ease !important;
+}
+#app-mount [id^="user-context-"][role="menuitem"] svg path {
+  fill: currentColor !important;
+}
+
+/* Contained silver hover: rows stay in their original positions. */
+#app-mount [id^="user-context-"][role="menuitem"]:not([aria-disabled="true"]):hover,
+#app-mount [id^="user-context-"][role="menuitem"]:not(.disabled_M3qk4j):hover,
+#app-mount [id^="user-context-"][role="menuitem"]:focus-visible {
+  color: #ffffff !important;
+  background: linear-gradient(105deg, rgba(160, 184, 216, .16), rgba(218, 230, 247, .095)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.075), inset 0 0 0 1px rgba(189, 209, 235, .12) !important;
+  transform: none !important;
+  filter: none !important;
+}
+#app-mount [id^="user-context-"][role="menuitem"]:hover svg {
+  filter: drop-shadow(0 0 4px rgba(195, 216, 244, .22)) !important;
+}
+#app-mount [id^="user-context-"][class*="colorDanger_"]:hover,
+#app-mount [id^="user-context-"][class*="colorDanger_"]:focus-visible {
+  color: #ff9aa5 !important;
+  background: linear-gradient(105deg, rgba(180, 74, 88, .18), rgba(120, 37, 49, .10)) !important;
+}
+
+/* Soft dividers keep menu sections distinct. */
+#app-mount .scroller_M3qk4j:has([id^="user-context-"]) .separator_M3qk4j {
+  border-color: rgba(192, 209, 232, .15) !important;
+  opacity: 1 !important;
+}
+
+/* Dedicated DM-menu scrollbar: slim silver track with a calm hover gleam. */
+#app-mount .scroller_M3qk4j:has([id^="user-context-"])::-webkit-scrollbar {
+  width: 8px !important;
+  background: rgba(5, 8, 13, .38) !important;
+}
+#app-mount .scroller_M3qk4j:has([id^="user-context-"])::-webkit-scrollbar-track {
+  background: rgba(5, 8, 13, .28) !important;
+  border-radius: 20px !important;
+  margin: 7px 1px !important;
+}
+#app-mount .scroller_M3qk4j:has([id^="user-context-"])::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(178, 197, 222, .58), rgba(105, 125, 153, .66)) !important;
+  border: 2px solid rgba(8, 12, 19, .72) !important;
+  background-clip: padding-box !important;
+  border-radius: 20px !important;
+  min-height: 30px !important;
+  transition: background 180ms ease, box-shadow 180ms ease !important;
+}
+#app-mount .scroller_M3qk4j:has([id^="user-context-"])::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(226, 237, 251, .88), rgba(145, 168, 199, .86)) !important;
+  box-shadow: 0 0 8px rgba(180, 205, 239, .22) !important;
+}
+
+/* One restrained entrance on the whole DM context popout. */
+@keyframes osDmContextMenuEnter {
+  from { opacity: .84; transform: translate3d(0, -4px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #app-mount .scroller_M3qk4j:has([id^="user-context-"]) {
+    animation: none !important;
+    transform: none !important;
+  }
+  #app-mount [id^="user-context-"][role="menuitem"] {
+    transition: none !important;
+    transform: none !important;
+  }
+}

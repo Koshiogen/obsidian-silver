@@ -1,5 +1,5 @@
 Obsidian Silver — ClearVision Edition
-Version: 1.4.19
+Version: 1.4.20
 Repository: https://github.com/Koshiogen/obsidian-silver
 GitHub Pages: https://koshiogen.github.io/obsidian-silver/
 Theme loader: Obsidian_Silver.theme.css
@@ -54,3 +54,7 @@ Version: 1.4.19
 Reward CTA: dark ink is scoped to the provided buttonChildrenWrapper / buttonChildren / lineClamp1 body-md structure.
 Server header popout: menu items are scoped by guild-header-popout IDs; default text/icons use dark ink while brand and danger actions retain semantic colors.
 Motion: one-shot server-menu reveal, silver hover plates and icon micro-response; native scrolling and row geometry preserved. Reduced-motion supported.
+Version: 1.4.20
+Reward CTA: dark ink is applied directly to the exact buttonChildrenWrapper > buttonChildren > lineClamp1 span supplied in the DOM.
+Server header popout: direct fallback targets guild-header-popout IDs with menuitem / menuitemcheckbox roles; readable text and icons preserve brand / danger colors.
+Motion: dedicated one-shot menu entrance, silver hover plate and scrollbar refinement; native scrolling and menu row geometry preserved. Reduced-motion supported.

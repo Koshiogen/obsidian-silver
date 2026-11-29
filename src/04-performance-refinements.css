@@ -784,3 +784,146 @@
   }
 }
 
+/* =========================================================================
+   OBSIDIAN SILVER 1.4.17 — MEMBER LIST MICRO-INTERACTIONS
+   - Dedicated treatment for Discord's activity cards and normal member rows.
+   - Avatar halo, username highlight and status detail respond independently.
+   - No row / avatar translation, scale, rotation or layout-size changes.
+   - Hover and keyboard focus only; no entrance animation on virtualized rows.
+   ========================================================================= */
+
+@keyframes obsidian-member-avatar-flare-1417 {
+  0% {
+    filter: brightness(1) drop-shadow(0 0 0 rgba(255,255,255,0));
+  }
+  42% {
+    filter:
+      brightness(1.22)
+      drop-shadow(0 0 3px rgba(255,255,255,.92))
+      drop-shadow(0 0 10px rgba(205,225,250,.70));
+  }
+  100% {
+    filter:
+      brightness(1.12)
+      drop-shadow(0 0 2px rgba(235,245,255,.76))
+      drop-shadow(0 0 7px rgba(181,207,239,.42));
+  }
+}
+
+@keyframes obsidian-member-status-flash-1417 {
+  0%,100% { filter: brightness(1) drop-shadow(0 0 0 rgba(255,255,255,0)); }
+  45% { filter: brightness(1.35) drop-shadow(0 0 4px rgba(226,240,255,.82)); }
+}
+
+/* Member list root and normal rows: preserve Discord's virtualized geometry. */
+#app-mount [role="list"][aria-label="Members"] [role="listitem"][data-list-item-id^="members-"] {
+  border-radius: 9px !important;
+  transform: none !important;
+  transition:
+    background-color 190ms ease,
+    box-shadow 220ms ease,
+    outline-color 190ms ease !important;
+}
+
+#app-mount [role="list"][aria-label="Members"] [role="listitem"][data-list-item-id^="members-"]:hover {
+  background: linear-gradient(100deg, rgba(213, 228, 247, .105), rgba(100, 123, 153, .045)) !important;
+  box-shadow:
+    inset 2px 0 0 rgba(222, 236, 253, .62),
+    inset 0 1px 0 rgba(240, 247, 255, .055) !important;
+  transform: none !important;
+}
+
+/* Keep the inner member layout anchored even if another theme rule moves it. */
+#app-mount [role="list"][aria-label="Members"] [role="listitem"][data-list-item-id^="members-"]:hover [class*="memberInner_"],
+#app-mount [role="list"][aria-label="Members"] [role="listitem"][data-list-item-id^="members-"]:hover [class*="layout_"] {
+  transform: none !important;
+}
+
+/* Each avatar gets its own brief silver flare; the avatar box does not move. */
+#app-mount [role="list"][aria-label="Members"] [role="listitem"][data-list-item-id^="members-"] [class*="avatar_"] > [role="img"] {
+  outline: 1px solid rgba(230, 242, 255, 0) !important;
+  outline-offset: 2px !important;
+  filter: none;
+  transition: filter 260ms ease, outline-color 220ms ease !important;
+}
+#app-mount [role="list"][aria-label="Members"] [role="listitem"][data-list-item-id^="members-"]:hover [class*="avatar_"] > [role="img"] {
+  outline-color: rgba(225, 239, 255, .74) !important;
+  animation: obsidian-member-avatar-flare-1417 560ms cubic-bezier(.18,.82,.24,1) 1 both !important;
+}
+
+/* Usernames gain a little silver clarity; text stays in its original position. */
+#app-mount [role="list"][aria-label="Members"] [role="listitem"][data-list-item-id^="members-"] [class*="nameAndDecorators_"] {
+  transition: text-shadow 220ms ease, filter 220ms ease !important;
+}
+#app-mount [role="list"][aria-label="Members"] [role="listitem"][data-list-item-id^="members-"]:hover [class*="nameAndDecorators_"] {
+  text-shadow: 0 0 7px rgba(211, 229, 252, .24) !important;
+  filter: brightness(1.08) !important;
+}
+
+/* Online / idle / DND / streaming status marker gets a short, one-shot glint. */
+#app-mount [role="list"][aria-label="Members"] [role="listitem"][data-list-item-id^="members-"]:hover [class*="avatar_"] rect[class*="pointerEvents_"] {
+  animation: obsidian-member-status-flash-1417 540ms ease-out 1 both !important;
+}
+
+/* Badges and custom status become a touch clearer without being rearranged. */
+#app-mount [role="list"][aria-label="Members"] [role="listitem"][data-list-item-id^="members-"] [class*="botTag_"],
+#app-mount [role="list"][aria-label="Members"] [role="listitem"][data-list-item-id^="members-"] [class*="chipletContainer"] {
+  transition: filter 200ms ease, box-shadow 200ms ease !important;
+}
+#app-mount [role="list"][aria-label="Members"] [role="listitem"][data-list-item-id^="members-"]:hover [class*="botTag_"],
+#app-mount [role="list"][aria-label="Members"] [role="listitem"][data-list-item-id^="members-"]:hover [class*="chipletContainer"] {
+  filter: brightness(1.12) drop-shadow(0 0 3px rgba(206, 225, 249, .22)) !important;
+}
+
+/* Activity cards use a distinct glass highlight and thumbnail-only response. */
+#app-mount [role="list"][aria-label="Members"] [role="button"][data-list-item-id^="members-"] [class*="container_g7esM5"] {
+  border-radius: 10px !important;
+  transition:
+    background-color 210ms ease,
+    box-shadow 220ms ease,
+    filter 220ms ease !important;
+}
+#app-mount [role="list"][aria-label="Members"] [role="button"][data-list-item-id^="members-"]:hover [class*="container_g7esM5"] {
+  background: linear-gradient(135deg, rgba(220, 233, 250, .115), rgba(104, 126, 155, .055)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(238, 246, 255, .13),
+    0 0 10px rgba(175, 201, 235, .09) !important;
+}
+#app-mount [role="list"][aria-label="Members"] [role="button"][data-list-item-id^="members-"] [class*="thumbnail_"] {
+  outline: 1px solid rgba(226, 239, 255, 0) !important;
+  outline-offset: 2px !important;
+  transition: filter 220ms ease, outline-color 220ms ease !important;
+}
+#app-mount [role="list"][aria-label="Members"] [role="button"][data-list-item-id^="members-"]:hover [class*="thumbnail_"] {
+  filter: brightness(1.13) saturate(1.08) drop-shadow(0 0 5px rgba(195, 218, 248, .32)) !important;
+  outline-color: rgba(226, 239, 255, .42) !important;
+}
+#app-mount [role="list"][aria-label="Members"] [role="button"][data-list-item-id^="members-"]:hover [class*="contentTitle_"] {
+  text-shadow: 0 0 7px rgba(211, 229, 252, .22) !important;
+}
+
+/* Group headers get a quiet silver accent when hovered, without shifting. */
+#app-mount [role="list"][aria-label="Members"] h3[class*="membersGroup_"] {
+  transition: color 200ms ease, text-shadow 200ms ease !important;
+}
+#app-mount [role="list"][aria-label="Members"] h3[class*="membersGroup_"]:hover {
+  color: #e5edf8 !important;
+  text-shadow: 0 0 8px rgba(190, 214, 245, .20) !important;
+}
+
+/* Keyboard users receive the same anchored row treatment. */
+#app-mount [role="list"][aria-label="Members"] [role="listitem"][data-list-item-id^="members-"]:focus-visible {
+  outline: 1px solid rgba(222, 237, 255, .62) !important;
+  outline-offset: -1px !important;
+  background: rgba(205, 223, 246, .075) !important;
+}
+
+/* Reduced motion disables the one-shot flashes but keeps static hover surfaces. */
+@media (prefers-reduced-motion: reduce) {
+  #app-mount [role="list"][aria-label="Members"] [role="listitem"][data-list-item-id^="members-"] *,
+  #app-mount [role="list"][aria-label="Members"] [role="button"][data-list-item-id^="members-"] * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+

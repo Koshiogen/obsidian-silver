@@ -1,5 +1,5 @@
 Obsidian Silver — ClearVision Edition
-Version: 1.4.17
+Version: 1.4.18
 Repository: https://github.com/Koshiogen/obsidian-silver
 GitHub Pages: https://koshiogen.github.io/obsidian-silver/
 Theme loader: Obsidian_Silver.theme.css
@@ -46,3 +46,7 @@ Scope: only inner SVGs and hover/focus surface paint; toolbar hit targets and se
 Version: 1.4.17
 Member list: separate hover effects for member rows (anchored silver surface, avatar halo, username highlight, status-marker glint), activity cards (glass highlight, thumbnail illumination, title emphasis), group headings and keyboard focus.
 Geometry: no row, avatar, thumbnail or list layout translate / scale / rotate; no entrance animation on virtualized rows. Reduced-motion disables motion.
+
+Version: 1.4.18
+Contrast repair: complete Light Theme token bridge for text, headers and interactive colors; dark ink on marked / inline white surfaces; readable input and placeholder colors; icon contrast safeguards.
+Voice controls: pale silver controls now use dark text and icons; red hang-up control retains its light foreground.

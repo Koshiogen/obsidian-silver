@@ -10,3 +10,6 @@ Server icons: plugin-free; outer 48x48 SVG has a thinner 0.5px silver / obsidian
 Animation: 0.5px silver / obsidian rim, 1.7s linear selected-rim rotation and 280ms synchronized hover pop; CSS only.
 The star hover remains unchanged. No companion plugin, JavaScript or pointer tracking is required.
 GIF / emoji / sticker pickers: native controls remain excluded.
+Version: 1.4.6
+Message actions: per-action hover-bar icon animation; staggered More-menu entrance; individual reaction and menu-item icon motion.
+Scope: selectors target message hover-bar classes and message-actions IDs only. GIF / emoji / sticker pickers remain excluded.

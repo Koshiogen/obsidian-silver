@@ -539,46 +539,48 @@
 }
 
 /* =========================================================================
-   OBSIDIAN SILVER 1.4.9 — FIXED-POSITION AVATAR HOVER
-   - Mouse enter: a short silver light bloom around the avatar.
-   - Mouse leave: the halo and brightness fade out smoothly.
-   - No transform, translation, scale, rotation, position or z-index changes.
-   - Keeps the avatar's original layout and hitbox completely untouched.
+   OBSIDIAN SILVER 1.4.11 — ANCHORED USER AVATAR HOVER
+   - Keep the avatar image at its exact native layout coordinates.
+   - Parent rows containing clickable avatars never translate on hover.
+   - Mouse enter/leave only fades a subtle silver halo on the image itself.
    ========================================================================= */
 
-/* Resting state: neutral image, slow and smooth mouse-leave fade. */
+/* Explicitly neutralize image transforms without setting position, margins or size. */
 #app-mount img[class*="avatar_"][class*="clickable_"] {
-  transition: filter 360ms cubic-bezier(.22, .72, .25, 1) !important;
+  transform: none !important;
+  transition: filter 300ms ease-out !important;
   filter: none !important;
 }
 
-/* Mouse enter: brighten the portrait and reveal a fine silver halo.
-   Filter effects follow the image's alpha and do not alter its geometry. */
+/* Hovered rows which contain an interactive avatar must stay anchored.
+   This covers member lists, DM channel rows and sidebar channel wrappers. */
+#app-mount :is(
+  [class*="membersWrap"] [class*="member"],
+  [class*="privateChannels"] [class*="channel"],
+  [class*="privateChannels"] [class*="interactive"],
+  [class*="sidebar"] [class*="containerDefault"]
+):has(img[class*="avatar_"][class*="clickable_"]):hover {
+  transform: none !important;
+}
+
+/* Mouse enter: image-only silver light; the image box itself does not move. */
 @media (hover: hover) {
   #app-mount img[class*="avatar_"][class*="clickable_"]:hover {
     filter:
-      brightness(1.09)
-      saturate(1.02)
-      drop-shadow(0 0 2px rgba(235, 244, 255, .62))
-      drop-shadow(0 0 6px rgba(190, 214, 244, .28)) !important;
-    transition: filter 190ms ease-out !important;
+      brightness(1.07)
+      drop-shadow(0 0 2px rgba(235, 244, 255, .58))
+      drop-shadow(0 0 5px rgba(190, 214, 244, .24)) !important;
+    transition: filter 180ms ease-out !important;
   }
 }
 
-/* Keyboard focus gets the same static cue, without moving the image. */
-#app-mount img[class*="avatar_"][class*="clickable_"]:focus-visible {
-  filter:
-    brightness(1.07)
-    drop-shadow(0 0 2px rgba(235, 244, 255, .58))
-    drop-shadow(0 0 5px rgba(190, 214, 244, .24)) !important;
-}
-
+/* Mouse leave: the base filter above fades the silver light away. */
 @media (prefers-reduced-motion: reduce) {
   #app-mount img[class*="avatar_"][class*="clickable_"] {
     transition: none !important;
+    filter: none !important;
   }
-  #app-mount img[class*="avatar_"][class*="clickable_"]:hover,
-  #app-mount img[class*="avatar_"][class*="clickable_"]:focus-visible {
+  #app-mount img[class*="avatar_"][class*="clickable_"]:hover {
     filter: none !important;
     outline: 1px solid rgba(224, 237, 252, .72) !important;
     outline-offset: 1px !important;

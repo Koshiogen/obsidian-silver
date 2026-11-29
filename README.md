@@ -147,3 +147,10 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 - Preserves blue brand actions and red danger actions; labels, icons and check marks inherit the correct semantic foreground.
 - Adds a one-shot entrance animation for the server-name popout, a subtle silver hover plate and a restrained scrollbar treatment without changing native scrolling or row geometry.
 - Reduced-motion preferences disable motion while keeping the contrast fixes active.
+
+## Version 1.4.21 — Direct selectors, no ancestor matching
+- Replaces the View Reward color rule with a plain descendant selector matching the exact supplied wrapper, child wrapper and text span.
+- Replaces server popout `:has()` / `:is()` matching with direct `guild-header-popout` ID plus `menuitem` / `menuitemcheckbox` selectors.
+- Applies readable foregrounds to nested labels and SVG icons, preserving blue brand actions and red danger actions.
+- Adds a dedicated per-item blur-to-clear entrance animation and silver hover/focus surface without changing native scroll mechanics or row geometry.
+- Reduced-motion settings disable menu motion while retaining the contrast corrections.

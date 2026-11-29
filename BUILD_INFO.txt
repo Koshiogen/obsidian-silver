@@ -1,12 +1,12 @@
 Obsidian Silver — ClearVision Edition
-Version: 1.4.3
+Version: 1.4.4
 Repository: https://github.com/Koshiogen/obsidian-silver
 GitHub Pages: https://koshiogen.github.io/obsidian-silver/
 Theme loader: Obsidian_Silver.theme.css
 Production stylesheet: dist/obsidian-silver.css (compiled single CSS)
 Source modules: src/00 through src/04
 Build command: build.bat or py -3 build.py
-Server icons: plugin-free; outer 48x48 SVG has a thinner 1px silver / obsidian rim that rotates while selected; hover moves the complete 48x48 frame and nested 40x40 icon together.
-Animation: 1px silver / obsidian rim, 1.7s linear selected-rim rotation and 280ms synchronized hover pop; CSS only.
+Server icons: plugin-free; outer 48x48 SVG has a thinner 0.75px silver / obsidian rim that rotates while selected; hover moves the complete 48x48 frame and nested 40x40 icon together.
+Animation: 0.75px silver / obsidian rim, 1.7s linear selected-rim rotation and 280ms synchronized hover pop; CSS only.
 The star hover remains unchanged. No companion plugin, JavaScript or pointer tracking is required.
 GIF / emoji / sticker pickers: native controls remain excluded.

@@ -1,12 +1,12 @@
 Obsidian Silver — ClearVision Edition
-Version: 1.3.7
+Version: 1.3.8
 Repository: https://github.com/Koshiogen/obsidian-silver
 GitHub Pages: https://koshiogen.github.io/obsidian-silver/
 Theme loader: Obsidian_Silver.theme.css
 Production stylesheet: dist/obsidian-silver.css (compiled single CSS)
 Source modules: src/00 through src/04
 Build command: build.bat or py -3 build.py
-Server icons: rotating silver / obsidian rim attached directly to confirmed div.wrapper_JJ-hgR[role=treeitem] icon wrappers; icon pop on hover.
-Animation: 340ms icon pop and 1.45s linear rim rotation; targets individual guild icons only.
-The star hover remains unchanged. Server selectors match the confirmed Discord 40x40 wrapper_JJ-hgR treeitem and a class-substring fallback.
+Server icons: a moving silver-white light streak follows the rounded-square / squircle border of the exact 40x40 Discord server icon wrapper.
+Animation: 320ms icon entrance and 1.45s linear silver-black contour-light rotation, only on individual server icon hover.
+The star hover remains unchanged. Server rim matches the provided Discord squircle mask with a 17px corner radius.
 GIF / emoji / sticker pickers: native controls remain excluded.

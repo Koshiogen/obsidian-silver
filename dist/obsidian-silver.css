@@ -1621,3 +1621,52 @@
   }
 }
 
+/* =========================================================================
+   OBSIDIAN SILVER 1.4.7 — USER AVATAR HOVER MOTION
+   - Smooth hover entrance for Discord user avatar images.
+   - Targets the observed avatar + clickable class combination only.
+   - Leaves server icons, presence indicators, emoji and sticker art alone.
+   ========================================================================= */
+
+@keyframes obsidian-user-avatar-hover-147 {
+  0%   { transform: scale(1) rotate(0deg); }
+  34%  { transform: scale(1.15) rotate(-4deg); }
+  68%  { transform: scale(1.12) rotate(2deg); }
+  100% { transform: scale(1.11) rotate(0deg); }
+}
+
+/* The user's supplied DOM: img.avatar_* clickable_* */
+#app-mount img[class*="avatar_"][class*="clickable_"] {
+  transform-origin: 50% 50% !important;
+  transition:
+    transform 220ms cubic-bezier(.18,.82,.25,1),
+    filter 220ms ease,
+    box-shadow 220ms ease !important;
+  will-change: auto !important;
+}
+
+@media (hover: hover) {
+  #app-mount img[class*="avatar_"][class*="clickable_"]:hover {
+    position: relative !important;
+    z-index: 4 !important;
+    border-radius: 50% !important;
+    box-shadow:
+      0 0 0 1px rgba(224, 237, 252, .76),
+      0 0 8px rgba(190, 214, 244, .30),
+      0 0 15px rgba(169, 197, 232, .16) !important;
+    filter: brightness(1.08) saturate(.92) !important;
+    animation: obsidian-user-avatar-hover-147 460ms cubic-bezier(.18,.82,.25,1) both !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #app-mount img[class*="avatar_"][class*="clickable_"] {
+    transition: none !important;
+  }
+  #app-mount img[class*="avatar_"][class*="clickable_"]:hover {
+    animation: none !important;
+    transform: none !important;
+    filter: none !important;
+    box-shadow: 0 0 0 1px rgba(224, 237, 252, .72) !important;
+  }
+}

@@ -174,3 +174,9 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 - Keeps the parent result row responsible for the dark base, silver hover and selected-state backgrounds.
 - Forces the primary result text and secondary server / channel metadata to readable silver tones, with full opacity.
 - Preserves native result layout and scrolling, and retains the dedicated Quick Switcher entrance animation from 1.4.23.
+
+## Version 1.4.25 — Reward CTA restore and DM context menu scrollbar
+- Restores dark readable text on the pale View Reward / Claim Reward button using the supplied `buttonChildrenWrapper_F7qvhY > buttonChildren_F7qvhY > lineClamp1_MMUIw6` DOM.
+- Styles only the DM user-context popout identified by `user-context-` item IDs with an opaque obsidian surface and readable silver labels / icons.
+- Adds a dedicated slim silver scrollbar with a brighter hover gleam, subtle section dividers and a restrained popout entrance.
+- Keeps destructive actions red, disabled actions muted, native scrolling and menu row geometry intact; reduced-motion is respected.

@@ -283,8 +283,8 @@
 }
 
 #app-mount [class*="guilds"] [class*="listItem"]:hover [class*="guildIcon"] {
-  filter: brightness(1.10) saturate(.78) !important;
-  transform: translateY(-2px) scale(1.035) !important;
+  filter: brightness(1.10) saturate(.78);
+  transform: translateY(-2px) scale(1.035);
 }
 
 #app-mount [class*="sidebar"] [class*="containerDefault"]:hover,

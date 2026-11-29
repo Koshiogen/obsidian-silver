@@ -58,7 +58,7 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 - The stars appear only while hovered; GIF, emoji and sticker picker controls remain excluded.
 
 
-## Version 1.4.4 — Extra-fine server rim
-- The selected server's outer 48x48 SVG has a extra-fine 0.75px silver / obsidian rim that keeps rotating.
+## Version 1.4.5 — Extra-fine server rim
+- The selected server's outer 48x48 SVG has a extra-fine 0.5px silver / obsidian rim that keeps rotating.
 - Hover applies one entrance animation to the outer SVG, so the nested 40x40 icon moves with it as a single unit.
 - The server animation uses CSS only; no companion BetterDiscord plugin is required.

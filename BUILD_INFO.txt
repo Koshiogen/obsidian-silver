@@ -70,3 +70,6 @@ Version: 1.4.23
 Quick Switcher: opaque obsidian panel; high-contrast input, placeholder, section titles, result labels, icons and badges based on the supplied a1DYes / hm_rAU DOM.
 Result interaction: bespoke silver hover and selected state; rows disable generic role=option transforms, filters and pop animation to prevent shifting.
 Motion: dedicated one-shot quick-switcher entrance and input focus glow; reduced-motion supported.
+Version: 1.4.24
+Quick Switcher inner surface: explicitly removes the white background from contentDefault_hm_rAU / contentUnread_hm_rAU wrappers; parent result row owns dark base and silver states.
+Result text: primary labels bright silver, metadata muted silver at full opacity. Existing native layout, scroll behavior and dedicated Quick Switcher entrance preserved.

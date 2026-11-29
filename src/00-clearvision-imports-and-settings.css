@@ -65,17 +65,38 @@
 }
 
 /* THEME SPECIFIC SHADING */
-/* LIGHT THEME */
+/* LIGHT THEME — keep the ink dark on pale surfaces.
+   Define both ClearVision and Discord visual-refresh token names. */
 :is(.theme-light, .theme-dark .theme-light) {
+  color-scheme: light !important;
   --background-shading: rgba(238, 242, 248, 0.12);
   --card-shading: rgba(226, 233, 243, 0.20);
   --popout-shading: rgba(242, 245, 250, 0.82);
   --modal-shading: rgba(242, 245, 250, 0.76);
   --input-shading: rgba(20, 25, 33, 0.13);
+
   --normal-text: #171b22;
   --muted-text: #4d5663;
-}
+  --text-normal: #171c24;
+  --text-muted: #596574;
+  --text-link: #245b91;
+  --header-primary: #171c24;
+  --header-secondary: #414b59;
 
+  --interactive-normal: #303a48;
+  --interactive-hover: #18212d;
+  --interactive-active: #101720;
+  --interactive-muted: #657181;
+  --interactive-text-default: #202a37;
+  --interactive-text-hover: #18212d;
+  --interactive-text-active: #111923;
+  --interactive-text-muted: #66717e;
+
+  --channel-normal: #202a37;
+  --channel-muted: #626d7b;
+  --channel-hover: #18212d;
+  --channel-selected: #111923;
+}
 /* ASH THEME */
 :is(.theme-dark, .theme-light .theme-dark) {
   --background-shading: rgba(5, 8, 13, 0.30);

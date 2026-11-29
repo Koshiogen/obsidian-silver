@@ -103,3 +103,9 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 - Mouse leave fades the outline and halo; hovering does not trigger a continuous or repeating animation.
 - Only paint properties are animated (filter and outline offset). Avatar and containing rows retain their original layout coordinates and dimensions.
 - Reduced-motion preferences disable the flare and keep a static silver hover indication.
+
+## Version 1.4.14 — Working silver flare animation
+- Fixes the 1.4.13 cascade bug: CSS keyframe declarations no longer contain invalid `!important` declarations, and the base avatar filter / outline offset are no longer locked with `!important`.
+- The 760ms mouse-enter flare now animates the filter and outline offset, then holds a silver halo until pointer exit.
+- Mouse leave transitions back to the native appearance. No avatar or parent-row geometry transforms are introduced.
+- Reduced-motion preferences continue to disable the flare.

@@ -22,3 +22,5 @@ Version: 1.4.9
 User avatars: fixed-position two-state hover; only brightness and alpha-aware silver drop-shadow filters change on mouse enter/leave. No transform, translation, scale, rotation, positioning, or z-index changes.
 Version: 1.4.10
 Member avatar alignment: disabled translateX hover movement on membersWrap member layout parents; clickable avatar silver glow retained. Sidebar channel hover movement unchanged.
+Version: 1.4.11
+Avatar alignment: remove horizontal hover translations from privateChannels and sidebar rows; preserve member-row anchoring. Any matching row containing img[class*="avatar_"][class*="clickable_"] is transform:none on hover. Avatar image has no transform/position/margin/size changes; only filter glow.

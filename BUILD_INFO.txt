@@ -1,5 +1,5 @@
 Obsidian Silver — ClearVision Edition
-Version: 1.4.18
+Version: 1.4.19
 Repository: https://github.com/Koshiogen/obsidian-silver
 GitHub Pages: https://koshiogen.github.io/obsidian-silver/
 Theme loader: Obsidian_Silver.theme.css
@@ -50,3 +50,7 @@ Geometry: no row, avatar, thumbnail or list layout translate / scale / rotate; n
 Version: 1.4.18
 Contrast repair: complete Light Theme token bridge for text, headers and interactive colors; dark ink on marked / inline white surfaces; readable input and placeholder colors; icon contrast safeguards.
 Voice controls: pale silver controls now use dark text and icons; red hang-up control retains its light foreground.
+Version: 1.4.19
+Reward CTA: dark ink is scoped to the provided buttonChildrenWrapper / buttonChildren / lineClamp1 body-md structure.
+Server header popout: menu items are scoped by guild-header-popout IDs; default text/icons use dark ink while brand and danger actions retain semantic colors.
+Motion: one-shot server-menu reveal, silver hover plates and icon micro-response; native scrolling and row geometry preserved. Reduced-motion supported.

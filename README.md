@@ -91,3 +91,9 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 - Removes horizontal hover translations from private-channel, selected-DM and sidebar rows.
 - Adds a `:has(img.avatar_* + clickable_*)` guard for common avatar-containing row types so those parents remain anchored.
 - Avatar hover is image-only brightness / silver glow; image geometry is explicitly left unchanged.
+
+## Version 1.4.12 — Visible, position-locked avatar hover
+- Replaces the barely visible avatar glow with a crisp silver outline and a clearer multi-layer halo.
+- Mouse enter uses a faster transition; mouse leave fades the rim and glow more slowly.
+- Keeps the avatar image and any containing member / DM / sidebar row anchored: no transform, scale, rotation, translation, sizing or position changes.
+- Uses state transitions only; no repeating keyframes or continuous hover animation. Reduced-motion preferences remain supported.

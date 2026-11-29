@@ -13,3 +13,6 @@ GIF / emoji / sticker pickers: native controls remain excluded.
 Version: 1.4.6
 Message actions: per-action hover-bar icon animation; staggered More-menu entrance; individual reaction and menu-item icon motion.
 Scope: selectors target message hover-bar classes and message-actions IDs only. GIF / emoji / sticker pickers remain excluded.
+Version: 1.4.7
+User avatars: clickable avatar images use a 460ms scale/tilt hover motion and a subtle silver halo; reduced-motion preferences are respected.
+Selector scope: img[class*="avatar_"][class*="clickable_"]; server icons, status indicators, emoji and sticker art excluded.

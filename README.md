@@ -77,3 +77,8 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 - Replaces the old hover keyframe with two state-driven transitions: a short mouse-enter lift and a slower mouse-leave return.
 - Removes repeated keyframe playback to prevent avatar hover jitter.
 - Reduces the transform to a 5.5% scale and 1.5-degree tilt so the pointer stays within a stable hover target.
+
+## Version 1.4.9 — Fixed-position avatar hover
+- Removes all avatar transforms and positioning changes from the previous hover treatment.
+- Mouse enter brightens the avatar and reveals a silver halo; mouse leave fades those effects out.
+- The avatar's original size, position, layout and pointer hitbox are unchanged.

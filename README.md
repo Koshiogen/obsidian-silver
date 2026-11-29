@@ -97,3 +97,9 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 - Mouse enter uses a faster transition; mouse leave fades the rim and glow more slowly.
 - Keeps the avatar image and any containing member / DM / sidebar row anchored: no transform, scale, rotation, translation, sizing or position changes.
 - Uses state transitions only; no repeating keyframes or continuous hover animation. Reduced-motion preferences remain supported.
+
+## Version 1.4.13 — Silver flare avatar hover
+- Adds a one-shot 760ms silver flare on mouse enter: the halo blooms outward, flashes softly, then settles into the existing silver glow.
+- Mouse leave fades the outline and halo; hovering does not trigger a continuous or repeating animation.
+- Only paint properties are animated (filter and outline offset). Avatar and containing rows retain their original layout coordinates and dimensions.
+- Reduced-motion preferences disable the flare and keep a static silver hover indication.

@@ -86,3 +86,8 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 ## Version 1.4.10 — Stable member avatar alignment
 - Removes the horizontal hover translation from member-list row layouts so nested user avatars remain in their original position.
 - Keeps the existing silver avatar hover glow; unrelated sidebar channel hover motion is unchanged.
+
+## Version 1.4.11 — Anchored user avatar hover
+- Removes horizontal hover translations from private-channel, selected-DM and sidebar rows.
+- Adds a `:has(img.avatar_* + clickable_*)` guard for common avatar-containing row types so those parents remain anchored.
+- Avatar hover is image-only brightness / silver glow; image geometry is explicitly left unchanged.

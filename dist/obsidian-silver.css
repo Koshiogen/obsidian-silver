@@ -2317,13 +2317,6 @@ span.lineClamp1_MMUIw6[data-text-variant="body-md/medium"] {
   box-shadow: inset 2px 0 0 rgba(91, 117, 151, .62) !important;
 }
 
-/* Fine scrollbar styling without touching overflow or scroll mechanics. */
-#app-mount .scroller_M3qk4j::-webkit-scrollbar-thumb {
-  border: 2px solid transparent !important;
-  background-clip: padding-box !important;
-  border-radius: 20px !important;
-}
-
 /* A dedicated, subtle reveal on each server-menu entry. */
 @keyframes osGuildMenuItemIn {
   from { opacity: 0; filter: blur(1.5px); }

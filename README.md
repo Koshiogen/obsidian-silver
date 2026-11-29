@@ -62,3 +62,8 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 - The selected server's outer 48x48 SVG has a extra-fine 0.5px silver / obsidian rim that keeps rotating.
 - Hover applies one entrance animation to the outer SVG, so the nested 40x40 icon moves with it as a single unit.
 - The server animation uses CSS only; no companion BetterDiscord plugin is required.
+
+## Version 1.4.6 — Message action micro-motion
+- Gives each reaction and action in the message hover bar its own icon animation.
+- Adds a staggered entrance and distinct icon motion to the message More (…) menu.
+- Limits the effects to message-action labels and IDs; unrelated emoji, GIF and sticker pickers remain native.

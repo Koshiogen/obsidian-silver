@@ -1261,25 +1261,25 @@
 }
 
 /* =========================================================================
-   OBSIDIAN SILVER 1.4.4 — PLUGIN-FREE SERVER ICON MOTION
+   OBSIDIAN SILVER 1.4.5 — PLUGIN-FREE SERVER ICON MOTION
    - The selected server's outer 48x48 SVG rim keeps its silver light moving.
    - Hover applies one entrance animation to the outer SVG.
    - Its nested 40x40 icon follows automatically as one unit.
    - No JavaScript or companion plugin is required.
    ========================================================================= */
 
-@property --obsidian-server-rim-angle-144 {
+@property --obsidian-server-rim-angle-145 {
   syntax: "<angle>";
   initial-value: 0deg;
   inherits: false;
 }
 
-@keyframes obsidian-server-rim-spin-144 {
-  from { --obsidian-server-rim-angle-144: 0deg; }
-  to   { --obsidian-server-rim-angle-144: 360deg; }
+@keyframes obsidian-server-rim-spin-145 {
+  from { --obsidian-server-rim-angle-145: 0deg; }
+  to   { --obsidian-server-rim-angle-145: 360deg; }
 }
 
-@keyframes obsidian-server-hover-pop-144 {
+@keyframes obsidian-server-hover-pop-145 {
   0%   { opacity: .62; transform: translateY(2px) scale(.92); }
   68%  { opacity: 1; transform: translateY(-1px) scale(1.065); }
   100% { opacity: 1; transform: translateY(0) scale(1.035); }
@@ -1294,20 +1294,20 @@
   div[data-dnd-name]
   > div[class*="wrapper_"][role="treeitem"][data-list-item-id^="guildsnav___"]
 ) {
-  --obsidian-server-rim-angle-144: 0deg;
-  --obsidian-server-selected-spin-144: none;
+  --obsidian-server-rim-angle-145: 0deg;
+  --obsidian-server-selected-spin-145: none;
   position: relative !important;
   display: inline-block !important;
   box-sizing: border-box !important;
   width: 48px !important;
   height: 48px !important;
-  border: .75px solid transparent !important;
+  border: .5px solid transparent !important;
   border-radius: 17px !important;
   overflow: visible !important;
   background:
     linear-gradient(transparent, transparent) padding-box,
     conic-gradient(
-      from var(--obsidian-server-rim-angle-144),
+      from var(--obsidian-server-rim-angle-145),
       #10151e 0deg 202deg,
       #354256 216deg,
       #72839b 236deg,
@@ -1337,11 +1337,11 @@
     [class*="selected"]
   )
 ) {
-  --obsidian-server-selected-spin-144: obsidian-server-rim-spin-144 1.7s linear infinite;
-  animation: var(--obsidian-server-selected-spin-144) !important;
+  --obsidian-server-selected-spin-145: obsidian-server-rim-spin-145 1.7s linear infinite;
+  animation: var(--obsidian-server-selected-spin-145) !important;
   box-shadow:
-    0 0 0 .35px rgba(8, 12, 19, .55),
-    0 0 3.5px rgba(191, 214, 241, .12) !important;
+    0 0 0 .2px rgba(8, 12, 19, .42),
+    0 0 2px rgba(191, 214, 241, .08) !important;
 }
 
 /* Both sizes appear together: only the enclosing 48x48 SVG moves. */
@@ -1353,8 +1353,8 @@
   div[data-dnd-name]
   > div[class*="wrapper_"][role="treeitem"][data-list-item-id^="guildsnav___"]
 ):hover {
-  animation: var(--obsidian-server-selected-spin-144, none),
-             obsidian-server-hover-pop-144 280ms cubic-bezier(.18,.82,.25,1) both !important;
+  animation: var(--obsidian-server-selected-spin-145, none),
+             obsidian-server-hover-pop-145 280ms cubic-bezier(.18,.82,.25,1) both !important;
   z-index: 8 !important;
 }
 
@@ -1373,7 +1373,7 @@
   )
 ) {
     animation: none !important;
-    --obsidian-server-rim-angle-144: 250deg;
+    --obsidian-server-rim-angle-145: 250deg;
   }
   #app-mount svg[class*="shiftSVG_"]:has(
   > foreignObject

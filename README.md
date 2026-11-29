@@ -118,6 +118,6 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 
 ## Version 1.4.16 — Aria-anchored DM toolbar motion
 - Replaces brittle hashed-class toolbar selectors with Discord's provided accessible `aria-label` targets for voice, video, pinned messages, add-to-DM and user profile.
-- Adds clearer silver hover plates and icon-only one-shot motion; search / clear controls are targeted independently.
+- Adds clearer silver hover plates and icon-only one-shot motion; search / clear controls are targeted independently through their nested SVGs.
 - Toolbar button hit targets and search editor stay in place; only inner SVGs and surface paint respond.
 - Reduced-motion preferences remain respected.

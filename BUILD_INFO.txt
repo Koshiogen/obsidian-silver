@@ -1,5 +1,5 @@
 Obsidian Silver — ClearVision Edition
-Version: 1.4.15
+Version: 1.4.16
 Repository: https://github.com/Koshiogen/obsidian-silver
 GitHub Pages: https://koshiogen.github.io/obsidian-silver/
 Theme loader: Obsidian_Silver.theme.css
@@ -38,3 +38,7 @@ Geometry: no avatar or containing-row translation, scale, rotation, positioning 
 Version: 1.4.15
 DM header toolbar: separate one-shot hover motion for voice call, video call, pinned messages, add-to-DM and profile. Search / Clear icons animate independently; search surface gets a silver focus glow.
 Scope: inner SVGs and paint-only search surfaces; no toolbar container, hit-target or text-editor geometry movement. Keyboard focus and reduced-motion are supported.
+
+Version: 1.4.16
+DM header toolbar: use semantic aria-label selectors instead of hashed class names; stronger silver hover plate and one-shot icon animations for voice, video, pinned messages, add DM, profile, search and clear.
+Scope: only inner SVGs and hover/focus surface paint; toolbar hit targets and search editor retain native geometry. Reduced-motion supported.

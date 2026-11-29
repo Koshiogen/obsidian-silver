@@ -82,3 +82,7 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 - Removes all avatar transforms and positioning changes from the previous hover treatment.
 - Mouse enter brightens the avatar and reveals a silver halo; mouse leave fades those effects out.
 - The avatar's original size, position, layout and pointer hitbox are unchanged.
+
+## Version 1.4.10 — Stable member avatar alignment
+- Removes the horizontal hover translation from member-list row layouts so nested user avatars remain in their original position.
+- Keeps the existing silver avatar hover glow; unrelated sidebar channel hover motion is unchanged.

@@ -1261,95 +1261,99 @@
 }
 
 /* =========================================================================
-   OBSIDIAN SILVER 1.3.8 — RUNNING SILVER LIGHT ON SERVER ICON CONTOUR
-   Matches Discord's confirmed 40x40 div.wrapper_JJ-hgR[role=treeitem].
-   The rim follows the rounded-square / squircle outline, not a circle.
+   OBSIDIAN SILVER 1.3.9 — MOVING LIGHT ON THE OUTER 48x48 SERVER SVG
+   - Removes all hover decoration from the 40x40 treeitem and its image.
+   - Targets the outer 48x48 SVG that wraps the 40x40 icon via its DOM chain.
+   - A silver-white highlight travels around the rounded-square outer contour.
    ========================================================================= */
 
-@keyframes obsidian-server-contour-light-138 {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
+@property --obsidian-server-rim-angle-139 {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
 }
 
-@keyframes obsidian-server-icon-arrive-138 {
-  0%   { transform: scale(.94); filter: brightness(.96); }
-  68%  { transform: translateY(-1px) scale(1.065); filter: brightness(1.14); }
-  100% { transform: translateY(-1px) scale(1.045); filter: brightness(1.08); }
+@keyframes obsidian-server-rim-travel-139 {
+  from { --obsidian-server-rim-angle-139: 0deg; }
+  to   { --obsidian-server-rim-angle-139: 360deg; }
 }
 
-/* Exact server icon wrapper from the user's DOM; ignore Home/Add/Discover. */
-#app-mount div.wrapper_JJ-hgR[role="treeitem"][data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"]):not([data-list-item-id="guildsnav___create-join-button"]):not([data-list-item-id="guildsnav___guild-discover-button"]),
-#app-mount div[class*="wrapper_"][role="treeitem"][data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"]):not([data-list-item-id="guildsnav___create-join-button"]):not([data-list-item-id="guildsnav___guild-discover-button"]) {
+/* Select only the OUTER 48x48 SVG:
+   SVG > foreignObject > 40x40 wrapper > inner SVG > foreignObject > treeitem.
+   This distinguishes it from the inner 48x48 SVG and the 40x40 treeitem. */
+#app-mount svg[class*="shiftSVG_"]:has(
+  > foreignObject
+  > div[class*="wrapper_"][style*="width: 40px"][style*="height: 40px"]
+  > svg[class*="shiftSVG_"]
+  foreignObject
+  div.wrapper_JJ-hgR[role="treeitem"][data-list-item-id^="guildsnav___"]
+) {
   position: relative !important;
-  isolation: isolate !important;
-  overflow: visible !important;
-  border-radius: 17px !important;
-  transform-origin: 50% 50% !important;
-  transition: transform 220ms cubic-bezier(.18,.82,.25,1),
-              filter 220ms ease !important;
-}
-
-/* The gradient is clipped to a 2px rounded-square border.
-   Rotating the gradient makes one bright silver streak travel around the rim. */
-#app-mount div.wrapper_JJ-hgR[role="treeitem"][data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"]):not([data-list-item-id="guildsnav___create-join-button"]):not([data-list-item-id="guildsnav___guild-discover-button"])::after,
-#app-mount div[class*="wrapper_"][role="treeitem"][data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"]):not([data-list-item-id="guildsnav___create-join-button"]):not([data-list-item-id="guildsnav___guild-discover-button"])::after {
-  content: "" !important;
-  position: absolute !important;
-  inset: 0 !important;
-  display: block !important;
-  box-sizing: border-box !important;
+  display: inline-block !important;
+  box-sizing: content-box !important;
+  width: 48px !important;
+  height: 48px !important;
+  margin: -2px !important;
+  padding: 0 !important;
   border: 2px solid transparent !important;
   border-radius: 17px !important;
+  overflow: visible !important;
   background:
     linear-gradient(transparent, transparent) padding-box,
     conic-gradient(
-      from 0deg,
-      #090c12 0deg 72deg,
-      #202a38 92deg,
-      #64758d 112deg,
-      #dce8f8 128deg,
-      #ffffff 136deg,
-      #f8fbff 144deg,
-      #b9cbe2 156deg,
-      #536176 174deg,
-      #151b25 194deg 360deg
+      from var(--obsidian-server-rim-angle-139),
+      #10151e 0deg 202deg,
+      #354256 216deg,
+      #72839b 229deg,
+      #d9e5f4 240deg,
+      #ffffff 248deg,
+      #f7fbff 255deg,
+      #c1d2e8 267deg,
+      #71839c 280deg,
+      #252f40 296deg,
+      #10151e 318deg 360deg
     ) border-box !important;
-  opacity: 0 !important;
-  transform: rotate(0deg) !important;
-  pointer-events: none !important;
-  z-index: 4 !important;
-  transition: opacity 150ms ease !important;
+  transition: box-shadow 160ms ease !important;
 }
 
-/* Preserve the icon image untouched in the centre of the rim. */
-#app-mount div.wrapper_JJ-hgR[role="treeitem"][data-list-item-id^="guildsnav___"] img.icon_JJ-hgR,
-#app-mount div[class*="wrapper_"][role="treeitem"][data-list-item-id^="guildsnav___"] img[class*="icon_"] {
-  position: relative !important;
-  z-index: 1 !important;
+/* Start the moving silver streak on the outer 48x48 SVG only.
+   The inner 40x40 server image has no pseudo-element, border or animation. */
+#app-mount svg[class*="shiftSVG_"]:has(
+  > foreignObject
+  > div[class*="wrapper_"][style*="width: 40px"][style*="height: 40px"]
+  > svg[class*="shiftSVG_"]
+  foreignObject
+  div.wrapper_JJ-hgR[role="treeitem"][data-list-item-id^="guildsnav___"]
+):hover {
+  animation: obsidian-server-rim-travel-139 1.65s linear infinite !important;
+  box-shadow:
+    0 0 0 1px rgba(8, 12, 19, .90),
+    0 0 8px rgba(191, 214, 241, .30) !important;
 }
 
-/* Only this icon's hover starts the contour light and entrance motion. */
-#app-mount div.wrapper_JJ-hgR[role="treeitem"][data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"]):not([data-list-item-id="guildsnav___create-join-button"]):not([data-list-item-id="guildsnav___guild-discover-button"]):hover::after,
-#app-mount div[class*="wrapper_"][role="treeitem"][data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"]):not([data-list-item-id="guildsnav___create-join-button"]):not([data-list-item-id="guildsnav___guild-discover-button"]):hover::after {
-  opacity: 1 !important;
-  animation: obsidian-server-contour-light-138 1.45s linear infinite !important;
+/* The 40x40 inner treeitem and image stay untouched; hover belongs to SVG48. */
+#app-mount div.wrapper_JJ-hgR[role="treeitem"][data-list-item-id^="guildsnav___"] {
+  border: 0 !important;
+  box-shadow: none !important;
+  animation: none !important;
+  filter: none !important;
 }
-
-#app-mount div.wrapper_JJ-hgR[role="treeitem"][data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"]):not([data-list-item-id="guildsnav___create-join-button"]):not([data-list-item-id="guildsnav___guild-discover-button"]):hover,
-#app-mount div[class*="wrapper_"][role="treeitem"][data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"]):not([data-list-item-id="guildsnav___create-join-button"]):not([data-list-item-id="guildsnav___guild-discover-button"]):hover {
-  animation: obsidian-server-icon-arrive-138 320ms cubic-bezier(.16,.82,.28,1) both !important;
-  z-index: 6 !important;
+#app-mount div.wrapper_JJ-hgR[role="treeitem"][data-list-item-id^="guildsnav___"]::before,
+#app-mount div.wrapper_JJ-hgR[role="treeitem"][data-list-item-id^="guildsnav___"]::after {
+  content: none !important;
+  display: none !important;
+  animation: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #app-mount div.wrapper_JJ-hgR[role="treeitem"][data-list-item-id^="guildsnav___"]:hover::after,
-  #app-mount div[class*="wrapper_"][role="treeitem"][data-list-item-id^="guildsnav___"]:hover::after {
+  #app-mount svg[class*="shiftSVG_"]:has(
+    > foreignObject
+    > div[class*="wrapper_"][style*="width: 40px"][style*="height: 40px"]
+    > svg[class*="shiftSVG_"]
+    foreignObject
+    div.wrapper_JJ-hgR[role="treeitem"][data-list-item-id^="guildsnav___"]
+  ):hover {
     animation: none !important;
-    opacity: 1 !important;
-  }
-  #app-mount div.wrapper_JJ-hgR[role="treeitem"][data-list-item-id^="guildsnav___"]:hover,
-  #app-mount div[class*="wrapper_"][role="treeitem"][data-list-item-id^="guildsnav___"]:hover {
-    animation: none !important;
-    transform: scale(1.045) !important;
+    --obsidian-server-rim-angle-139: 250deg;
   }
 }

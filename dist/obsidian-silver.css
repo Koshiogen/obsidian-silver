@@ -1261,90 +1261,89 @@
 }
 
 /* =========================================================================
-   OBSIDIAN SILVER 1.3.7 — SERVER ICON HOVER (EXACT DISCORD DOM)
-   Matches the confirmed 40x40 div.wrapper_JJ-hgR[role=treeitem] element.
-   The rim is drawn directly over the icon wrapper to avoid row positioning
-   and nested wrapper assumptions from earlier releases.
+   OBSIDIAN SILVER 1.3.8 — RUNNING SILVER LIGHT ON SERVER ICON CONTOUR
+   Matches Discord's confirmed 40x40 div.wrapper_JJ-hgR[role=treeitem].
+   The rim follows the rounded-square / squircle outline, not a circle.
    ========================================================================= */
 
-@keyframes obsidian-server-icon-pop-137 {
-  0%   { transform: translateY(2px) scale(.92); filter: brightness(.92); }
-  70%  { transform: translateY(-1.5px) scale(1.075); filter: brightness(1.16); }
-  100% { transform: translateY(-1px) scale(1.045); filter: brightness(1.10); }
-}
-
-@keyframes obsidian-server-rim-spin-137 {
+@keyframes obsidian-server-contour-light-138 {
   from { transform: rotate(0deg); }
   to   { transform: rotate(360deg); }
 }
 
-/* Exact element confirmed from the user's Discord inspector.
-   The class-substring fallback tolerates Discord's generated suffix changing. */
+@keyframes obsidian-server-icon-arrive-138 {
+  0%   { transform: scale(.94); filter: brightness(.96); }
+  68%  { transform: translateY(-1px) scale(1.065); filter: brightness(1.14); }
+  100% { transform: translateY(-1px) scale(1.045); filter: brightness(1.08); }
+}
+
+/* Exact server icon wrapper from the user's DOM; ignore Home/Add/Discover. */
 #app-mount div.wrapper_JJ-hgR[role="treeitem"][data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"]):not([data-list-item-id="guildsnav___create-join-button"]):not([data-list-item-id="guildsnav___guild-discover-button"]),
 #app-mount div[class*="wrapper_"][role="treeitem"][data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"]):not([data-list-item-id="guildsnav___create-join-button"]):not([data-list-item-id="guildsnav___guild-discover-button"]) {
   position: relative !important;
   isolation: isolate !important;
   overflow: visible !important;
-  border-radius: 50% !important;
+  border-radius: 17px !important;
   transform-origin: 50% 50% !important;
   transition: transform 220ms cubic-bezier(.18,.82,.25,1),
               filter 220ms ease !important;
 }
 
-/* Silver / obsidian ring sits on the 40x40 icon itself, not its list row. */
-#app-mount div.wrapper_JJ-hgR[role="treeitem"][data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"]):not([data-list-item-id="guildsnav___create-join-button"]):not([data-list-item-id="guildsnav___guild-discover-button"])::before,
-#app-mount div[class*="wrapper_"][role="treeitem"][data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"]):not([data-list-item-id="guildsnav___create-join-button"]):not([data-list-item-id="guildsnav___guild-discover-button"])::before {
+/* The gradient is clipped to a 2px rounded-square border.
+   Rotating the gradient makes one bright silver streak travel around the rim. */
+#app-mount div.wrapper_JJ-hgR[role="treeitem"][data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"]):not([data-list-item-id="guildsnav___create-join-button"]):not([data-list-item-id="guildsnav___guild-discover-button"])::after,
+#app-mount div[class*="wrapper_"][role="treeitem"][data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"]):not([data-list-item-id="guildsnav___create-join-button"]):not([data-list-item-id="guildsnav___guild-discover-button"])::after {
   content: "" !important;
   position: absolute !important;
-  inset: -2px !important;
+  inset: 0 !important;
   display: block !important;
   box-sizing: border-box !important;
-  border-radius: 50% !important;
-  background: conic-gradient(
-    from 0deg,
-    #f9fcff 0deg 24deg,
-    #11151c 38deg 70deg,
-    #eaf1fb 88deg 122deg,
-    #05070b 140deg 176deg,
-    #ffffff 194deg 226deg,
-    #111722 244deg 278deg,
-    #e5edf8 296deg 330deg,
-    #11151c 344deg 360deg
-  ) !important;
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3.2px), #000 calc(100% - 2.4px));
-  mask: radial-gradient(farthest-side, transparent calc(100% - 3.2px), #000 calc(100% - 2.4px));
+  border: 2px solid transparent !important;
+  border-radius: 17px !important;
+  background:
+    linear-gradient(transparent, transparent) padding-box,
+    conic-gradient(
+      from 0deg,
+      #090c12 0deg 72deg,
+      #202a38 92deg,
+      #64758d 112deg,
+      #dce8f8 128deg,
+      #ffffff 136deg,
+      #f8fbff 144deg,
+      #b9cbe2 156deg,
+      #536176 174deg,
+      #151b25 194deg 360deg
+    ) border-box !important;
   opacity: 0 !important;
   transform: rotate(0deg) !important;
   pointer-events: none !important;
   z-index: 4 !important;
-  transition: opacity 160ms ease !important;
+  transition: opacity 150ms ease !important;
 }
 
-/* Keep the actual server artwork crisp above the ring's transparent centre. */
+/* Preserve the icon image untouched in the centre of the rim. */
 #app-mount div.wrapper_JJ-hgR[role="treeitem"][data-list-item-id^="guildsnav___"] img.icon_JJ-hgR,
 #app-mount div[class*="wrapper_"][role="treeitem"][data-list-item-id^="guildsnav___"] img[class*="icon_"] {
   position: relative !important;
   z-index: 1 !important;
-  transform-origin: 50% 50% !important;
-  transition: filter 220ms ease !important;
 }
 
-/* Hovering the individual icon triggers both the rim and the icon entrance. */
-#app-mount div.wrapper_JJ-hgR[role="treeitem"][data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"]):not([data-list-item-id="guildsnav___create-join-button"]):not([data-list-item-id="guildsnav___guild-discover-button"]):hover::before,
-#app-mount div[class*="wrapper_"][role="treeitem"][data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"]):not([data-list-item-id="guildsnav___create-join-button"]):not([data-list-item-id="guildsnav___guild-discover-button"]):hover::before {
+/* Only this icon's hover starts the contour light and entrance motion. */
+#app-mount div.wrapper_JJ-hgR[role="treeitem"][data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"]):not([data-list-item-id="guildsnav___create-join-button"]):not([data-list-item-id="guildsnav___guild-discover-button"]):hover::after,
+#app-mount div[class*="wrapper_"][role="treeitem"][data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"]):not([data-list-item-id="guildsnav___create-join-button"]):not([data-list-item-id="guildsnav___guild-discover-button"]):hover::after {
   opacity: 1 !important;
-  animation: obsidian-server-rim-spin-137 1.45s linear infinite !important;
+  animation: obsidian-server-contour-light-138 1.45s linear infinite !important;
 }
 
 #app-mount div.wrapper_JJ-hgR[role="treeitem"][data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"]):not([data-list-item-id="guildsnav___create-join-button"]):not([data-list-item-id="guildsnav___guild-discover-button"]):hover,
 #app-mount div[class*="wrapper_"][role="treeitem"][data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"]):not([data-list-item-id="guildsnav___create-join-button"]):not([data-list-item-id="guildsnav___guild-discover-button"]):hover {
-  animation: obsidian-server-icon-pop-137 340ms cubic-bezier(.16,.82,.28,1) both !important;
+  animation: obsidian-server-icon-arrive-138 320ms cubic-bezier(.16,.82,.28,1) both !important;
   z-index: 6 !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #app-mount div.wrapper_JJ-hgR[role="treeitem"][data-list-item-id^="guildsnav___"]:hover::before,
-  #app-mount div[class*="wrapper_"][role="treeitem"][data-list-item-id^="guildsnav___"]:hover::before {
+  #app-mount div.wrapper_JJ-hgR[role="treeitem"][data-list-item-id^="guildsnav___"]:hover::after,
+  #app-mount div[class*="wrapper_"][role="treeitem"][data-list-item-id^="guildsnav___"]:hover::after {
     animation: none !important;
     opacity: 1 !important;
   }

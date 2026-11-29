@@ -140,3 +140,10 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 - Scopes server-name menu colors to Discord's `guild-header-popout` item IDs; default actions use readable dark ink while brand and danger actions keep their semantic colors.
 - Adds a dedicated one-shot entrance animation to the server-name popout, silver hover plates, subtle icon response and a refined scrollbar.
 - Keeps menu rows anchored and preserves native scrolling; reduced-motion preferences disable the animations and transitions.
+
+## Version 1.4.20 — Direct contrast targeting and server menu fallback
+- Targets the supplied View Reward text wrapper itself, so the dark foreground no longer depends on the unknown outer button element.
+- Styles server-name menu items directly through their stable `guild-header-popout` IDs and `menuitem` roles, with an explicit fallback independent of the scroller's generated class.
+- Preserves blue brand actions and red danger actions; labels, icons and check marks inherit the correct semantic foreground.
+- Adds a one-shot entrance animation for the server-name popout, a subtle silver hover plate and a restrained scrollbar treatment without changing native scrolling or row geometry.
+- Reduced-motion preferences disable motion while keeping the contrast fixes active.

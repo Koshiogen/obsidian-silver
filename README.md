@@ -128,3 +128,9 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 - Group headings gain a restrained silver hover highlight; keyboard focus receives an anchored outline.
 - No member row, avatar, thumbnail or list layout is translated, scaled or rotated. No entrance animation is applied to virtualized list rows.
 - Reduced-motion preferences disable motion while preserving static hover feedback.
+
+## Version 1.4.18 — Light surface contrast repair
+- Completes the Light Theme color-token bridge for Discord's `--text-normal`, header and interactive text variables.
+- Adds dark text and icon ink for explicitly light surfaces, light panels and inline white surfaces; input text and placeholders receive their own contrast-safe colors.
+- Fixes voice-control buttons: pale silver buttons now use dark foregrounds, while the dark red hang-up control keeps its light foreground.
+- Avatars, emoji, presence colors and image content are excluded from the light-surface icon override.

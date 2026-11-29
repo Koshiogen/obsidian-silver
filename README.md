@@ -161,3 +161,10 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 - Excludes server-header menu rows from the global menu-item lift/brightness hover effect.
 - Keeps server menu rows anchored with a contained silver hover plate and a single subtle entrance animation on the popout surface.
 - Preserves native scrolling and honors reduced-motion preferences.
+
+## Version 1.4.23 — Quick Switcher contrast and dedicated animation
+- Styles the supplied `quickswitcher_a1DYes` surface as an opaque obsidian panel with readable silver text and icons.
+- Gives the search input a dark field, clear placeholder, caret contrast and a subtle focus ring.
+- Styles section headings, channel / user names, notes, metadata and result badges for the dark surface.
+- Adds distinct silver hover and selected-result treatments; result rows opt out of generic option lift / scale / filter animations so their geometry stays fixed.
+- Adds a dedicated one-shot Quick Switcher entrance animation and respects reduced-motion settings.

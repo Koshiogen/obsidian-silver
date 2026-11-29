@@ -154,3 +154,10 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 - Applies readable foregrounds to nested labels and SVG icons, preserving blue brand actions and red danger actions.
 - Adds a dedicated per-item blur-to-clear entrance animation and silver hover/focus surface without changing native scroll mechanics or row geometry.
 - Reduced-motion settings disable menu motion while retaining the contrast corrections.
+
+## Version 1.4.22 — Server popout opacity and hover stability
+- Gives the server-name popout an opaque obsidian surface so channel text behind it no longer bleeds through.
+- Uses light readable menu text and icons on the dark surface; invite/brand actions stay blue and destructive actions stay red.
+- Excludes server-header menu rows from the global menu-item lift/brightness hover effect.
+- Keeps server menu rows anchored with a contained silver hover plate and a single subtle entrance animation on the popout surface.
+- Preserves native scrolling and honors reduced-motion preferences.

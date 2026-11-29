@@ -27,8 +27,8 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 
 ## Install
 
-1. Download `Obsidian_Silver.theme.css`.
-2. Put it in BetterDiscord's Themes folder.
+1. Download `Obsidian_Silver.theme.css` and put it in BetterDiscord's Themes folder.
+2. Download `Obsidian_Silver_Server_Motion.plugin.js` and put it in BetterDiscord's Plugins folder. Enable the plugin; it supplies pointer-entry direction and tracks the selected server for the matching outer 48x48 frame.
 3. In Discord, disable older Obsidian Silver and ClearVision theme files, then enable this loader.
 4. Reload Discord with `Ctrl + R`.
 
@@ -57,3 +57,10 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 - Keeps the stars fixed in place while a simple two-second opacity animation makes them blink softly.
 - Removes the broad hover glow that made buttons look like lamps.
 - The stars appear only while hovered; GIF, emoji and sticker picker controls remain excluded.
+
+
+## Version 1.4.1 — Synchronized server icon motion
+- The selected server's outer 48x48 SVG keeps its silver / obsidian rim rotating.
+- Hover entry is calculated from the pointer's nearest edge (left, right, top or bottom).
+- The outer 48x48 SVG is the only moving layer; the nested 40x40 icon follows with it, preventing independent motion and visual offset.
+- The companion BetterDiscord plugin is required for pointer-direction and selected-server attributes: `Obsidian_Silver_Server_Motion.plugin.js`.

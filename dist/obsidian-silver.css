@@ -2214,14 +2214,32 @@
 }
 
 /* =========================================================================
-   OBSIDIAN SILVER 1.4.19 — REWARD CTA CONTRAST + SERVER HEADER POPOUT
-   - Dark ink for the View Reward CTA's exact button-child structure.
-   - Dedicated, server-header-only menu reveal and silver hover treatment.
-   - Keep danger / brand menu actions semantic and preserve native scrolling.
+   OBSIDIAN SILVER 1.4.20 — DIRECT REWARD TEXT + SERVER MENU FALLBACK
+   - Target the supplied View Reward wrapper itself, not only its outer button.
+   - Style server popout items by their stable IDs and menu roles.
+   - Keep brand / danger semantics and native scrolling intact.
    ========================================================================= */
 
-/* View Reward / Claim Reward: target the supplied inner DOM structure only. */
-#app-mount :is(button, [role="button"]):has(
+/* View Reward / Claim Reward: the user's snippet starts at this wrapper. */
+#app-mount .buttonChildrenWrapper_F7qvhY:has(
+  > .buttonChildren_F7qvhY >
+  span.lineClamp1_MMUIw6[data-text-variant="body-md/medium"]
+),
+#app-mount .buttonChildrenWrapper_F7qvhY:has(
+  > .buttonChildren_F7qvhY >
+  span.lineClamp1_MMUIw6[data-text-variant="body-md/medium"]
+) .buttonChildren_F7qvhY,
+#app-mount .buttonChildrenWrapper_F7qvhY:has(
+  > .buttonChildren_F7qvhY >
+  span.lineClamp1_MMUIw6[data-text-variant="body-md/medium"]
+) span.lineClamp1_MMUIw6[data-text-variant="body-md/medium"] {
+  color: #202a37 !important;
+  -webkit-text-fill-color: #202a37 !important;
+  text-shadow: none !important;
+}
+
+/* Also correct the host button when Discord exposes one around the wrapper. */
+#app-mount :is(button, [role="button"], [class*="button_"]):has(
   .buttonChildrenWrapper_F7qvhY > .buttonChildren_F7qvhY >
   span.lineClamp1_MMUIw6[data-text-variant="body-md/medium"]
 ) {
@@ -2230,25 +2248,8 @@
   --interactive-text-default: #202a37 !important;
 }
 
-#app-mount :is(button, [role="button"]):has(
-  .buttonChildrenWrapper_F7qvhY > .buttonChildren_F7qvhY >
-  span.lineClamp1_MMUIw6[data-text-variant="body-md/medium"]
-) .buttonChildrenWrapper_F7qvhY,
-#app-mount :is(button, [role="button"]):has(
-  .buttonChildrenWrapper_F7qvhY > .buttonChildren_F7qvhY >
-  span.lineClamp1_MMUIw6[data-text-variant="body-md/medium"]
-) .buttonChildren_F7qvhY,
-#app-mount :is(button, [role="button"]):has(
-  .buttonChildrenWrapper_F7qvhY > .buttonChildren_F7qvhY >
-  span.lineClamp1_MMUIw6[data-text-variant="body-md/medium"]
-) span.lineClamp1_MMUIw6[data-text-variant="body-md/medium"] {
-  color: #202a37 !important;
-  -webkit-text-fill-color: #202a37 !important;
-  text-shadow: none !important;
-}
-
-/* Server-name popout: the ID prefix scopes every rule to this menu only. */
-#app-mount .scroller_M3qk4j:has([id^="guild-header-popout-"]) {
+/* Server-name popout entrance: only the scroller containing guild-header items. */
+#app-mount [class*="scroller_"]:has([id^="guild-header-popout-"]) {
   color: #202a37 !important;
   --text-normal: #202a37 !important;
   --text-muted: #536071 !important;
@@ -2256,83 +2257,91 @@
   --interactive-text-active: #151e2a !important;
   --interactive-normal: #202a37 !important;
   --interactive-active: #151e2a !important;
-  animation: osGuildHeaderMenuEnter 210ms cubic-bezier(.2, .72, .24, 1) both !important;
+  animation: osGuildHeaderMenuEnter 230ms cubic-bezier(.2, .72, .24, 1) both !important;
   transform-origin: top center !important;
 }
 
-/* Default actions use dark ink; preserve semantic brand and danger colors. */
-#app-mount .scroller_M3qk4j:has([id^="guild-header-popout-"])
-[id^="guild-header-popout-"][class*="colorDefault_"]:not([class*="colorBrand_"]):not([class*="colorDanger_"]) {
+/* Fallback styling directly targets the exact stable IDs from the uploaded DOM.
+   This does not depend on the scroller's hashed class name or :has() ancestor. */
+#app-mount [id^="guild-header-popout-"]:is(
+  [role="menuitem"], [role="menuitemcheckbox"]
+):not([class*="colorBrand_"]):not([class*="colorDanger_"]) {
   color: #202a37 !important;
 }
 
-#app-mount .scroller_M3qk4j:has([id^="guild-header-popout-"])
-[id^="guild-header-popout-"][class*="colorBrand_"] {
+#app-mount [id^="guild-header-popout-"]:is(
+  [role="menuitem"], [role="menuitemcheckbox"]
+)[class*="colorBrand_"] {
   color: #4775b9 !important;
 }
 
-#app-mount .scroller_M3qk4j:has([id^="guild-header-popout-"])
-[id^="guild-header-popout-"][class*="colorDanger_"] {
+#app-mount [id^="guild-header-popout-"]:is(
+  [role="menuitem"], [role="menuitemcheckbox"]
+)[class*="colorDanger_"] {
   color: #c34452 !important;
 }
 
-/* Labels, icons and check marks inherit the corrected foreground. */
-#app-mount .scroller_M3qk4j:has([id^="guild-header-popout-"])
-[id^="guild-header-popout-"] :is(
-  .label_M3qk4j, .container_cmkR8z, .text_cmkR8z,
-  svg[class*="icon_"], svg[class*="caret_"], .checkStroke_vTUVyc
-) {
+/* Keep every label, marquee span, check and icon on the row in sync with it. */
+#app-mount [id^="guild-header-popout-"]:is(
+  [role="menuitem"], [role="menuitemcheckbox"]
+) :is(.label_M3qk4j, .container_cmkR8z, .text_cmkR8z, span[data-text-variant]) {
   color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: none !important;
 }
 
-#app-mount .scroller_M3qk4j:has([id^="guild-header-popout-"])
-[id^="guild-header-popout-"] svg[class*="icon_"],
-#app-mount .scroller_M3qk4j:has([id^="guild-header-popout-"])
-[id^="guild-header-popout-"] svg[class*="caret_"] {
+#app-mount [id^="guild-header-popout-"]:is(
+  [role="menuitem"], [role="menuitemcheckbox"]
+) :is(svg[class*="icon_"], svg[class*="caret_"], .checkStroke_vTUVyc),
+#app-mount [id^="guild-header-popout-"]:is(
+  [role="menuitem"], [role="menuitemcheckbox"]
+) svg path {
+  color: inherit !important;
   fill: currentColor !important;
-  transition: color 170ms ease, filter 190ms ease, transform 190ms ease !important;
 }
 
-/* Soft silver hover plates; rows remain anchored and never scale or shift. */
-#app-mount .scroller_M3qk4j:has([id^="guild-header-popout-"])
-[id^="guild-header-popout-"] {
+/* Silver hover plate; the menu item itself never translates or scales. */
+#app-mount [id^="guild-header-popout-"]:is(
+  [role="menuitem"], [role="menuitemcheckbox"]
+) {
   border-radius: 8px !important;
   transition: background-color 170ms ease, box-shadow 190ms ease, color 170ms ease !important;
 }
 
-#app-mount .scroller_M3qk4j:has([id^="guild-header-popout-"])
-[id^="guild-header-popout-"]:hover:not([class*="colorDanger_"]):not([class*="colorBrand_"]) {
+#app-mount [id^="guild-header-popout-"]:is(
+  [role="menuitem"], [role="menuitemcheckbox"]
+):hover:not([class*="colorDanger_"]):not([class*="colorBrand_"]) {
   color: #172231 !important;
   background: linear-gradient(105deg, rgba(143, 161, 185, .22), rgba(211, 220, 232, .34)) !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.50), inset 0 0 0 1px rgba(96,116,143,.10) !important;
 }
 
-#app-mount .scroller_M3qk4j:has([id^="guild-header-popout-"])
-[id^="guild-header-popout-"]:hover [class*="iconContainer_"] svg {
+#app-mount [id^="guild-header-popout-"]:is(
+  [role="menuitem"], [role="menuitemcheckbox"]
+):hover :is(svg[class*="icon_"], svg[class*="caret_"]) {
   filter: drop-shadow(0 1px 3px rgba(57, 76, 101, .20)) !important;
-  transform: translateX(1px) !important;
+  transition: filter 190ms ease !important;
 }
 
-#app-mount .scroller_M3qk4j:has([id^="guild-header-popout-"])
-[id^="guild-header-popout-"][aria-checked="true"] {
+#app-mount [id^="guild-header-popout-"][aria-checked="true"] {
   background: rgba(126, 148, 176, .18) !important;
   box-shadow: inset 2px 0 0 rgba(91, 117, 151, .62) !important;
 }
 
-#app-mount .scroller_M3qk4j:has([id^="guild-header-popout-"]) [class*="separator_"] {
+#app-mount [class*="scroller_"]:has([id^="guild-header-popout-"]) [class*="separator_"] {
   border-color: rgba(94, 112, 137, .20) !important;
   opacity: .9 !important;
 }
 
-/* A restrained silver scrollbar, without changing the native scroll region. */
-#app-mount .scroller_M3qk4j:has([id^="guild-header-popout-"])::-webkit-scrollbar-thumb {
+/* Restrained scrollbar refinement; native scroll behavior is preserved. */
+#app-mount [class*="scroller_"]:has([id^="guild-header-popout-"])::-webkit-scrollbar-thumb {
   background: linear-gradient(180deg, rgba(106, 126, 153, .62), rgba(159, 174, 194, .54)) !important;
   border: 2px solid transparent !important;
   background-clip: padding-box !important;
   border-radius: 20px !important;
 }
 
-/* Dedicated one-shot entrance for the server-name menu only. */
+/* One-shot animation dedicated to the server-name popout. */
 @keyframes osGuildHeaderMenuEnter {
   from {
     opacity: 0;
@@ -2344,12 +2353,14 @@
   }
 }
 
-/* Respect accessibility settings while retaining the static contrast fixes. */
+/* Respect accessibility preferences without suppressing static contrast. */
 @media (prefers-reduced-motion: reduce) {
-  #app-mount .scroller_M3qk4j:has([id^="guild-header-popout-"]),
-  #app-mount .scroller_M3qk4j:has([id^="guild-header-popout-"]) *,
-  #app-mount :is(button, [role="button"]):has(
-    .buttonChildrenWrapper_F7qvhY > .buttonChildren_F7qvhY >
+  #app-mount [class*="scroller_"]:has([id^="guild-header-popout-"]),
+  #app-mount [id^="guild-header-popout-"]:is(
+    [role="menuitem"], [role="menuitemcheckbox"]
+  ),
+  #app-mount .buttonChildrenWrapper_F7qvhY:has(
+    > .buttonChildren_F7qvhY >
     span.lineClamp1_MMUIw6[data-text-variant="body-md/medium"]
   ) {
     animation: none !important;

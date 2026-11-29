@@ -1,12 +1,12 @@
 Obsidian Silver — ClearVision Edition
-Version: 1.4.1
+Version: 1.4.2
 Repository: https://github.com/Koshiogen/obsidian-silver
 GitHub Pages: https://koshiogen.github.io/obsidian-silver/
 Theme loader: Obsidian_Silver.theme.css
 Production stylesheet: dist/obsidian-silver.css (compiled single CSS)
 Source modules: src/00 through src/04
 Build command: build.bat or py -3 build.py
-Server icons: the outer 48x48 SVG rim rotates continuously on the selected server; the 40x40 icon enters from the pointer's side via companion BetterDiscord plugin.
-Animation: 1.7s linear selected-rim rotation; 250ms directional image entrance from left, right, top or bottom on hover.
+Server icons: plugin-free; selected server outer 48x48 SVG rim rotates, and on hover the complete 48x48 frame with its nested 40x40 icon pops in together.
+Animation: 1.7s linear selected-rim rotation and 280ms synchronized hover pop; CSS only.
 The star hover remains unchanged. Companion plugin: Obsidian_Silver_Server_Motion.plugin.js reads pointer-entry side and marks the selected server on click.
 GIF / emoji / sticker pickers: native controls remain excluded.

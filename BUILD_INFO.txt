@@ -62,3 +62,7 @@ Version: 1.4.21
 Reward CTA: plain descendant selector directly targets the supplied buttonChildrenWrapper > buttonChildren > lineClamp1 span; no :has() dependency.
 Server header popout: direct guild-header-popout ID + menuitem/menuitemcheckbox selectors set row text, label, SVG and checkmark colors; blue / red semantic actions stay distinct.
 Motion: dedicated per-item blur-to-clear entrance and silver hover/focus treatment; native scrolling and row geometry preserved. Reduced-motion supported.
+Version: 1.4.22
+Server menu surface: opaque obsidian gradient with readable silver text/icons; blue brand and red danger actions preserved.
+Hover repair: excluded guild-header popout rows from generic global menu-item transform/filter hover; rows stay anchored with a contained silver highlight.
+Motion: one restrained entrance on the popout scroller; no row blur, per-row fade, shift or scale. Native scrolling retained; reduced-motion supported.

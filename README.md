@@ -28,7 +28,6 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 ## Install
 
 1. Download `Obsidian_Silver.theme.css` and put it in BetterDiscord's Themes folder.
-2. Download `Obsidian_Silver_Server_Motion.plugin.js` and put it in BetterDiscord's Plugins folder. Enable the plugin; it supplies pointer-entry direction and tracks the selected server for the matching outer 48x48 frame.
 3. In Discord, disable older Obsidian Silver and ClearVision theme files, then enable this loader.
 4. Reload Discord with `Ctrl + R`.
 
@@ -59,8 +58,7 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 - The stars appear only while hovered; GIF, emoji and sticker picker controls remain excluded.
 
 
-## Version 1.4.1 — Synchronized server icon motion
-- The selected server's outer 48x48 SVG keeps its silver / obsidian rim rotating.
-- Hover entry is calculated from the pointer's nearest edge (left, right, top or bottom).
-- The outer 48x48 SVG is the only moving layer; the nested 40x40 icon follows with it, preventing independent motion and visual offset.
-- The companion BetterDiscord plugin is required for pointer-direction and selected-server attributes: `Obsidian_Silver_Server_Motion.plugin.js`.
+## Version 1.4.2 — Plugin-free server icon motion
+- The selected server's outer 48x48 SVG rim keeps its silver / obsidian light rotating.
+- Hover applies one entrance animation to the outer SVG, so the nested 40x40 icon moves with it as a single unit.
+- The server animation uses CSS only; no companion BetterDiscord plugin is required.

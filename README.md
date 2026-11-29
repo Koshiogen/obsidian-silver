@@ -28,8 +28,8 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 ## Install
 
 1. Download `Obsidian_Silver.theme.css` and put it in BetterDiscord's Themes folder.
-3. In Discord, disable older Obsidian Silver and ClearVision theme files, then enable this loader.
-4. Reload Discord with `Ctrl + R`.
+2. In Discord, disable older Obsidian Silver and ClearVision theme files, then enable this loader.
+3. Reload Discord with `Ctrl + R`.
 
 ## Editing and publishing
 

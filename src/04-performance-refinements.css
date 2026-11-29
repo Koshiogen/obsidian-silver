@@ -539,21 +539,25 @@
 }
 
 /* =========================================================================
-   OBSIDIAN SILVER 1.4.11 — ANCHORED USER AVATAR HOVER
-   - Keep the avatar image at its exact native layout coordinates.
-   - Parent rows containing clickable avatars never translate on hover.
-   - Mouse enter/leave only fades a subtle silver halo on the image itself.
+   OBSIDIAN SILVER 1.4.12 — VISIBLE, POSITION-LOCKED AVATAR HOVER
+   - Preserve each clickable avatar's native layout box and coordinates.
+   - Mouse enter reveals a crisp silver rim plus a clear multi-layer halo.
+   - Mouse leave smoothly fades the rim and halo; no repeating keyframes.
    ========================================================================= */
 
-/* Explicitly neutralize image transforms without setting position, margins or size. */
+/* Avatar image: no transform, sizing, margin, positioning or z-index changes. */
 #app-mount img[class*="avatar_"][class*="clickable_"] {
   transform: none !important;
-  transition: filter 300ms ease-out !important;
+  outline: 1.5px solid rgba(232, 243, 255, 0) !important;
+  outline-offset: 2px !important;
   filter: none !important;
+  transition:
+    filter 360ms cubic-bezier(.18, .78, .24, 1),
+    outline-color 360ms ease,
+    outline-offset 360ms ease !important;
 }
 
-/* Hovered rows which contain an interactive avatar must stay anchored.
-   This covers member lists, DM channel rows and sidebar channel wrappers. */
+/* Keep every avatar-containing row anchored while its image is hovered. */
 #app-mount :is(
   [class*="membersWrap"] [class*="member"],
   [class*="privateChannels"] [class*="channel"],
@@ -563,26 +567,33 @@
   transform: none !important;
 }
 
-/* Mouse enter: image-only silver light; the image box itself does not move. */
+/* Mouse enter: visible silver edge and alpha-aware light around the avatar.
+   The image box itself never moves or scales. */
 @media (hover: hover) {
   #app-mount img[class*="avatar_"][class*="clickable_"]:hover {
+    outline-color: rgba(239, 247, 255, .96) !important;
+    outline-offset: 2px !important;
     filter:
-      brightness(1.07)
-      drop-shadow(0 0 2px rgba(235, 244, 255, .58))
-      drop-shadow(0 0 5px rgba(190, 214, 244, .24)) !important;
-    transition: filter 180ms ease-out !important;
+      brightness(1.14)
+      saturate(1.08)
+      drop-shadow(0 0 2px rgba(250, 253, 255, .96))
+      drop-shadow(0 0 6px rgba(204, 225, 250, .76))
+      drop-shadow(0 0 13px rgba(150, 184, 228, .46)) !important;
+    transition:
+      filter 180ms cubic-bezier(.18, .82, .24, 1),
+      outline-color 180ms ease-out,
+      outline-offset 180ms ease-out !important;
   }
 }
 
-/* Mouse leave: the base filter above fades the silver light away. */
+/* Reduced motion keeps the visible silver hover state without transitions. */
 @media (prefers-reduced-motion: reduce) {
   #app-mount img[class*="avatar_"][class*="clickable_"] {
     transition: none !important;
-    filter: none !important;
   }
   #app-mount img[class*="avatar_"][class*="clickable_"]:hover {
-    filter: none !important;
-    outline: 1px solid rgba(224, 237, 252, .72) !important;
-    outline-offset: 1px !important;
+    filter: brightness(1.08) !important;
+    outline-color: rgba(232, 243, 255, .9) !important;
+    outline-offset: 2px !important;
   }
 }

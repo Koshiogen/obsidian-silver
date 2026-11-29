@@ -1,5 +1,5 @@
 Obsidian Silver — ClearVision Edition
-Version: 1.4.14
+Version: 1.4.15
 Repository: https://github.com/Koshiogen/obsidian-silver
 GitHub Pages: https://koshiogen.github.io/obsidian-silver/
 Theme loader: Obsidian_Silver.theme.css
@@ -34,3 +34,7 @@ Version: 1.4.14
 User avatars: 760ms silver flare on mouse enter animates filter and outline offset, then holds a silver halo. Mouse leave returns smoothly to native appearance.
 Fix: removed invalid !important declarations from avatar keyframes and removed !important locks from base filter / outline-offset so the animation can run.
 Geometry: no avatar or containing-row translation, scale, rotation, positioning or size changes. Reduced-motion disables the flare.
+
+Version: 1.4.15
+DM header toolbar: separate one-shot hover motion for voice call, video call, pinned messages, add-to-DM and profile. Search / Clear icons animate independently; search surface gets a silver focus glow.
+Scope: inner SVGs and paint-only search surfaces; no toolbar container, hit-target or text-editor geometry movement. Keyboard focus and reduced-motion are supported.

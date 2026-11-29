@@ -1,5 +1,5 @@
 Obsidian Silver — ClearVision Edition
-Version: 1.4.13
+Version: 1.4.14
 Repository: https://github.com/Koshiogen/obsidian-silver
 GitHub Pages: https://koshiogen.github.io/obsidian-silver/
 Theme loader: Obsidian_Silver.theme.css
@@ -30,3 +30,7 @@ Alignment: no avatar or containing-row transforms, translations, scaling, rotati
 Version: 1.4.13
 User avatars: one-shot 760ms silver flare on mouse enter, halo blooms and settles; mouse leave fades it away. No repeating animation.
 Geometry: only filter and outline-offset animate; avatar and containing rows remain fixed. Reduced-motion preference disables the flare.
+Version: 1.4.14
+User avatars: 760ms silver flare on mouse enter animates filter and outline offset, then holds a silver halo. Mouse leave returns smoothly to native appearance.
+Fix: removed invalid !important declarations from avatar keyframes and removed !important locks from base filter / outline-offset so the animation can run.
+Geometry: no avatar or containing-row translation, scale, rotation, positioning or size changes. Reduced-motion disables the flare.

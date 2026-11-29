@@ -1,5 +1,5 @@
 Obsidian Silver — ClearVision Edition
-Version: 1.4.20
+Version: 1.4.23
 Repository: https://github.com/Koshiogen/obsidian-silver
 GitHub Pages: https://koshiogen.github.io/obsidian-silver/
 Theme loader: Obsidian_Silver.theme.css
@@ -66,3 +66,7 @@ Version: 1.4.22
 Server menu surface: opaque obsidian gradient with readable silver text/icons; blue brand and red danger actions preserved.
 Hover repair: excluded guild-header popout rows from generic global menu-item transform/filter hover; rows stay anchored with a contained silver highlight.
 Motion: one restrained entrance on the popout scroller; no row blur, per-row fade, shift or scale. Native scrolling retained; reduced-motion supported.
+Version: 1.4.23
+Quick Switcher: opaque obsidian panel; high-contrast input, placeholder, section titles, result labels, icons and badges based on the supplied a1DYes / hm_rAU DOM.
+Result interaction: bespoke silver hover and selected state; rows disable generic role=option transforms, filters and pop animation to prevent shifting.
+Motion: dedicated one-shot quick-switcher entrance and input focus glow; reduced-motion supported.

@@ -1231,3 +1231,56 @@
     transform: none !important;
   }
 }
+
+/* =========================================================================
+   OBSIDIAN SILVER 1.4.24 — QUICK SWITCHER INNER RESULT SURFACE FIX
+   Discord paints the result's inner contentDefault / contentUnread wrapper.
+   Explicitly clear that white inner plate so the selected / hover row paint
+   remains visible. Result text is forced readable without changing layout.
+   ========================================================================= */
+
+/* Inner card is the actual light strip visible in the supplied screenshot. */
+#app-mount .quickswitcher_a1DYes .result_hm_rAU .contentDefault_hm_rAU,
+#app-mount .quickswitcher_a1DYes .result_hm_rAU .contentUnread_hm_rAU {
+  color: #e4ebf5 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+}
+
+/* Ensure every text-bearing node inside the result uses the dark-panel palette. */
+#app-mount .quickswitcher_a1DYes .result_hm_rAU .contentDefault_hm_rAU :is(
+  .match_hm_rAU, .name_hm_rAU, .username_hm_rAU, .note_hm_rAU,
+  .misc_hm_rAU, .miscContainer_a1DYes, [data-text-variant]
+),
+#app-mount .quickswitcher_a1DYes .result_hm_rAU .contentUnread_hm_rAU :is(
+  .match_hm_rAU, .name_hm_rAU, .username_hm_rAU, .note_hm_rAU,
+  .misc_hm_rAU, .miscContainer_a1DYes, [data-text-variant]
+) {
+  color: #e4ebf5 !important;
+  -webkit-text-fill-color: #e4ebf5 !important;
+  text-shadow: none !important;
+  opacity: 1 !important;
+}
+
+/* Secondary metadata stays muted silver, but never fades into the panel. */
+#app-mount .quickswitcher_a1DYes .result_hm_rAU :is(
+  .username_hm_rAU, .note_hm_rAU, .miscContainer_a1DYes
+) {
+  color: #a9b6c8 !important;
+  -webkit-text-fill-color: #a9b6c8 !important;
+  opacity: 1 !important;
+}
+
+/* Result body has no opaque child layer; parent owns selected / hover paint. */
+#app-mount .quickswitcher_a1DYes .result_hm_rAU[role="option"] {
+  background-color: rgba(13, 19, 29, .92) !important;
+  background-image: none !important;
+}
+#app-mount .quickswitcher_a1DYes .result_hm_rAU[role="option"] .contentDefault_hm_rAU,
+#app-mount .quickswitcher_a1DYes .result_hm_rAU[role="option"] .contentUnread_hm_rAU {
+  background: transparent !important;
+  background-color: transparent !important;
+}

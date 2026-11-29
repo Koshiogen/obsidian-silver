@@ -178,44 +178,41 @@
 }
 
 /* =========================================================================
-   OBSIDIAN SILVER 1.4.1 — SYNCHRONIZED 48x48 + 40x40 SERVER MOTION
-   - The selected server's outer 48x48 SVG rim continues rotating.
-   - On hover, the outer SVG moves from the pointer-entry side.
-   - The nested 40x40 icon travels with the SVG as one unit; no double offset.
-   - The companion BetterDiscord plugin sets data-obsidian-* attributes.
+   OBSIDIAN SILVER 1.4.2 — PLUGIN-FREE SERVER ICON MOTION
+   - The selected server's outer 48x48 SVG rim keeps its silver light moving.
+   - Hover applies one entrance animation to the outer SVG.
+   - Its nested 40x40 icon follows automatically as one unit.
+   - No JavaScript or companion plugin is required.
    ========================================================================= */
 
-@property --obsidian-server-rim-angle-141 {
+@property --obsidian-server-rim-angle-142 {
   syntax: "<angle>";
   initial-value: 0deg;
   inherits: false;
 }
 
-@keyframes obsidian-server-rim-spin-141 {
-  from { --obsidian-server-rim-angle-141: 0deg; }
-  to   { --obsidian-server-rim-angle-141: 360deg; }
+@keyframes obsidian-server-rim-spin-142 {
+  from { --obsidian-server-rim-angle-142: 0deg; }
+  to   { --obsidian-server-rim-angle-142: 360deg; }
 }
 
-@keyframes obsidian-server-enter-left-141 {
-  from { opacity: .60; transform: translateX(-8px) scale(.96); }
-  to   { opacity: 1; transform: translate(0, 0) scale(1); }
-}
-@keyframes obsidian-server-enter-right-141 {
-  from { opacity: .60; transform: translateX(8px) scale(.96); }
-  to   { opacity: 1; transform: translate(0, 0) scale(1); }
-}
-@keyframes obsidian-server-enter-top-141 {
-  from { opacity: .60; transform: translateY(-8px) scale(.96); }
-  to   { opacity: 1; transform: translate(0, 0) scale(1); }
-}
-@keyframes obsidian-server-enter-bottom-141 {
-  from { opacity: .60; transform: translateY(8px) scale(.96); }
-  to   { opacity: 1; transform: translate(0, 0) scale(1); }
+@keyframes obsidian-server-hover-pop-142 {
+  0%   { opacity: .62; transform: translateY(2px) scale(.92); }
+  68%  { opacity: 1; transform: translateY(-1px) scale(1.065); }
+  100% { opacity: 1; transform: translateY(0) scale(1.035); }
 }
 
-/* This marker is applied by the plugin to the confirmed outer 48x48 SVG.
-   The nested 40x40 server artwork is inside it and therefore moves in sync. */
-#app-mount svg[data-obsidian-server-outer="true"] {
+/* Confirmed 48x48 outer SVG containing the 40x40 server icon. */
+#app-mount svg[class*="shiftSVG_"]:has(
+  > foreignObject
+  > div[class*="wrapper_"][style*="width: 40px"][style*="height: 40px"]
+  > svg[class*="shiftSVG_"]
+  foreignObject
+  div[data-dnd-name]
+  > div[class*="wrapper_"][role="treeitem"][data-list-item-id^="guildsnav___"]
+) {
+  --obsidian-server-rim-angle-142: 0deg;
+  --obsidian-server-selected-spin-142: none;
   position: relative !important;
   display: inline-block !important;
   box-sizing: border-box !important;
@@ -227,7 +224,7 @@
   background:
     linear-gradient(transparent, transparent) padding-box,
     conic-gradient(
-      from var(--obsidian-server-rim-angle-141),
+      from var(--obsidian-server-rim-angle-142),
       #10151e 0deg 202deg,
       #354256 216deg,
       #72839b 229deg,
@@ -240,39 +237,70 @@
       #10151e 318deg 360deg
     ) border-box !important;
   transform-origin: 50% 50% !important;
+  transition: transform 180ms cubic-bezier(.18,.82,.25,1) !important;
 }
 
-/* Selected server: rim keeps turning even when the pointer is elsewhere. */
-#app-mount svg[data-obsidian-server-outer="true"][data-obsidian-selected="true"] {
-  --obsidian-server-selected-animation: obsidian-server-rim-spin-141 1.7s linear infinite;
-  animation: obsidian-server-rim-spin-141 1.7s linear infinite !important;
+/* Read the active server directly from Discord's treeitem state. */
+#app-mount svg[class*="shiftSVG_"]:has(
+  > foreignObject
+  > div[class*="wrapper_"][style*="width: 40px"][style*="height: 40px"]
+  > svg[class*="shiftSVG_"]
+  foreignObject
+  div[data-dnd-name]
+  > div[class*="wrapper_"][role="treeitem"][data-list-item-id^="guildsnav___"]:is(
+    [aria-selected="true"],
+    [aria-current="page"],
+    [data-selected="true"],
+    [class*="selected"]
+  )
+) {
+  --obsidian-server-selected-spin-142: obsidian-server-rim-spin-142 1.7s linear infinite;
+  animation: var(--obsidian-server-selected-spin-142) !important;
   box-shadow:
     0 0 0 1px rgba(8, 12, 19, .88),
     0 0 8px rgba(191, 214, 241, .28) !important;
 }
 
-/* Hovering: animate the whole 48x48 SVG. Its nested 40x40 image follows it
-   automatically, so the two layers never slide at different speeds. */
-#app-mount svg[data-obsidian-server-outer="true"][data-obsidian-entry-side="left"]:hover {
-  animation: var(--obsidian-server-selected-animation, none), obsidian-server-enter-left-141 260ms cubic-bezier(.18,.82,.25,1) both !important;
-}
-#app-mount svg[data-obsidian-server-outer="true"][data-obsidian-entry-side="right"]:hover {
-  animation: var(--obsidian-server-selected-animation, none), obsidian-server-enter-right-141 260ms cubic-bezier(.18,.82,.25,1) both !important;
-}
-#app-mount svg[data-obsidian-server-outer="true"][data-obsidian-entry-side="top"]:hover {
-  animation: var(--obsidian-server-selected-animation, none), obsidian-server-enter-top-141 260ms cubic-bezier(.18,.82,.25,1) both !important;
-}
-#app-mount svg[data-obsidian-server-outer="true"][data-obsidian-entry-side="bottom"]:hover {
-  animation: var(--obsidian-server-selected-animation, none), obsidian-server-enter-bottom-141 260ms cubic-bezier(.18,.82,.25,1) both !important;
+/* Both sizes appear together: only the enclosing 48x48 SVG moves. */
+#app-mount svg[class*="shiftSVG_"]:has(
+  > foreignObject
+  > div[class*="wrapper_"][style*="width: 40px"][style*="height: 40px"]
+  > svg[class*="shiftSVG_"]
+  foreignObject
+  div[data-dnd-name]
+  > div[class*="wrapper_"][role="treeitem"][data-list-item-id^="guildsnav___"]
+):hover {
+  animation: var(--obsidian-server-selected-spin-142, none),
+             obsidian-server-hover-pop-142 280ms cubic-bezier(.18,.82,.25,1) both !important;
+  z-index: 8 !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #app-mount svg[data-obsidian-server-outer="true"][data-obsidian-selected="true"] {
+  #app-mount svg[class*="shiftSVG_"]:has(
+  > foreignObject
+  > div[class*="wrapper_"][style*="width: 40px"][style*="height: 40px"]
+  > svg[class*="shiftSVG_"]
+  foreignObject
+  div[data-dnd-name]
+  > div[class*="wrapper_"][role="treeitem"][data-list-item-id^="guildsnav___"]:is(
+    [aria-selected="true"],
+    [aria-current="page"],
+    [data-selected="true"],
+    [class*="selected"]
+  )
+) {
     animation: none !important;
-    --obsidian-server-rim-angle-141: 250deg;
+    --obsidian-server-rim-angle-142: 250deg;
   }
-  #app-mount svg[data-obsidian-server-outer="true"] {
+  #app-mount svg[class*="shiftSVG_"]:has(
+  > foreignObject
+  > div[class*="wrapper_"][style*="width: 40px"][style*="height: 40px"]
+  > svg[class*="shiftSVG_"]
+  foreignObject
+  div[data-dnd-name]
+  > div[class*="wrapper_"][role="treeitem"][data-list-item-id^="guildsnav___"]
+):hover {
     animation: none !important;
-    transform: none !important;
+    transform: scale(1.035) !important;
   }
 }

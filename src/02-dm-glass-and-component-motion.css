@@ -344,3 +344,174 @@
    This patch intentionally comes last to override ClearVision and earlier
    theme rules without broad styling of unrelated Discord panels.
    ======================================================================== */
+
+/* =========================================================================
+   OBSIDIAN SILVER 1.4.18 — LIGHT SURFACE CONTRAST SAFEGUARD
+   - Complete the theme-light token bridge for Discord visual-refresh UI.
+   - Use dark text / icons on explicitly light and white surfaces.
+   - Cover inline white surfaces used by a few Discord dialogs and cards.
+   - Preserve semantic avatars, status colors, emoji and image content.
+   ========================================================================= */
+
+#app-mount:is(.theme-light, [data-theme="light"], [data-color-scheme="light"]),
+:is(.theme-light, [data-theme="light"], [data-color-scheme="light"]) #app-mount,
+#app-mount :is(.theme-light, [data-theme="light"], [data-color-scheme="light"]) {
+  color-scheme: light !important;
+  --normal-text: #171b22 !important;
+  --muted-text: #4d5663 !important;
+  --text-normal: #171c24 !important;
+  --text-muted: #596574 !important;
+  --text-link: #245b91 !important;
+  --header-primary: #171c24 !important;
+  --header-secondary: #414b59 !important;
+  --interactive-normal: #303a48 !important;
+  --interactive-hover: #18212d !important;
+  --interactive-active: #101720 !important;
+  --interactive-muted: #657181 !important;
+  --interactive-text-default: #202a37 !important;
+  --interactive-text-hover: #18212d !important;
+  --interactive-text-active: #111923 !important;
+  color: #171c24 !important;
+}
+
+/* Direct text-bearing descendants inherit dark ink even when Discord uses
+   hard-coded visual-refresh text tokens inside a theme-light subtree. */
+:is(.theme-light, [data-theme="light"], [data-color-scheme="light"]) #app-mount :is(
+  h1, h2, h3, h4, h5, h6, p, label, small, strong, b, em, code, pre,
+  span, a, button, [role="button"], [role="menuitem"], [role="option"],
+  [role="tab"], [role="checkbox"], [role="radio"], [role="switch"],
+  [data-text-variant], [class*="text"], [class*="header"], [class*="title"],
+  [class*="name"], [class*="label"], [class*="description"], [class*="subtitle"]
+),
+#app-mount :is(.theme-light, [data-theme="light"], [data-color-scheme="light"]) :is(
+  h1, h2, h3, h4, h5, h6, p, label, small, strong, b, em, code, pre,
+  span, a, button, [role="button"], [role="menuitem"], [role="option"],
+  [role="tab"], [role="checkbox"], [role="radio"], [role="switch"],
+  [data-text-variant], [class*="text"], [class*="header"], [class*="title"],
+  [class*="name"], [class*="label"], [class*="description"], [class*="subtitle"]
+) {
+  color: #171c24 !important;
+  -webkit-text-fill-color: #171c24 !important;
+  text-shadow: none !important;
+}
+
+/* Known pale surfaces are treated as light even when a child carries a
+   hard-coded white text color rather than inheriting Discord's variables. */
+#app-mount :is(
+  [data-surface="light"], [data-color-scheme="light"],
+  [class*="lightSurface"], [class*="light-surface"], [class*="surfaceLight"],
+  [class*="whiteSurface"], [class*="lightCard"], [class*="lightPanel"],
+  [class*="lightPopout"], [class*="lightModal"]
+) {
+  color-scheme: light !important;
+  color: #171c24 !important;
+  --normal-text: #171b22 !important;
+  --muted-text: #4d5663 !important;
+  --text-normal: #171c24 !important;
+  --text-muted: #596574 !important;
+  --header-primary: #171c24 !important;
+  --header-secondary: #414b59 !important;
+  --interactive-normal: #303a48 !important;
+  --interactive-hover: #18212d !important;
+  --interactive-active: #101720 !important;
+  --interactive-text-default: #202a37 !important;
+  --interactive-text-active: #111923 !important;
+}
+
+#app-mount :is(
+  [data-surface="light"], [data-color-scheme="light"],
+  [class*="lightSurface"], [class*="light-surface"], [class*="surfaceLight"],
+  [class*="whiteSurface"], [class*="lightCard"], [class*="lightPanel"],
+  [class*="lightPopout"], [class*="lightModal"]
+) :is(
+  h1, h2, h3, h4, h5, h6, p, label, small, strong, b, em, code, pre,
+  span, a, button, [role="button"], [role="menuitem"], [role="option"],
+  [role="tab"], [data-text-variant], [class*="text"], [class*="header"],
+  [class*="title"], [class*="name"], [class*="label"], [class*="description"]
+) {
+  color: #171c24 !important;
+  -webkit-text-fill-color: #171c24 !important;
+  text-shadow: none !important;
+}
+
+/* Icons within light surfaces follow the same dark-ink rule; preserve
+   avatars, emoji, image-backed icons and presence/status indicators. */
+#app-mount :is(
+  [data-surface="light"], [data-color-scheme="light"],
+  [class*="lightSurface"], [class*="light-surface"], [class*="surfaceLight"],
+  [class*="whiteSurface"], [class*="lightCard"], [class*="lightPanel"],
+  [class*="lightPopout"], [class*="lightModal"]
+) svg:not([class*="avatar"]):not([class*="emoji"]):not([class*="status"]),
+#app-mount :is(
+  [data-surface="light"], [data-color-scheme="light"],
+  [class*="lightSurface"], [class*="light-surface"], [class*="surfaceLight"],
+  [class*="whiteSurface"], [class*="lightCard"], [class*="lightPanel"],
+  [class*="lightPopout"], [class*="lightModal"]
+) svg:not([class*="avatar"]):not([class*="emoji"]):not([class*="status"]) * {
+  color: #263241 !important;
+  fill: currentColor !important;
+}
+
+/* Inputs and placeholders on pale surfaces must remain legible. */
+#app-mount :is(
+  [data-surface="light"], [data-color-scheme="light"],
+  [class*="lightSurface"], [class*="light-surface"], [class*="surfaceLight"],
+  [class*="whiteSurface"], [class*="lightCard"], [class*="lightPanel"],
+  [class*="lightPopout"], [class*="lightModal"]
+) :is(input, textarea, [role="textbox"], [contenteditable="true"]) {
+  color: #171c24 !important;
+  -webkit-text-fill-color: #171c24 !important;
+  caret-color: #171c24 !important;
+}
+#app-mount :is(
+  [data-surface="light"], [data-color-scheme="light"],
+  [class*="lightSurface"], [class*="light-surface"], [class*="surfaceLight"],
+  [class*="whiteSurface"], [class*="lightCard"], [class*="lightPanel"],
+  [class*="lightPopout"], [class*="lightModal"]
+) :is(input, textarea, [role="textbox"], [contenteditable="true"])::placeholder {
+  color: #687383 !important;
+  -webkit-text-fill-color: #687383 !important;
+  opacity: 1 !important;
+}
+
+/* Inline white panels are used by some transient Discord surfaces. */
+#app-mount :is(
+  [style*="background: white" i],
+  [style*="background-color: white" i],
+  [style*="background: rgb(255, 255, 255)" i],
+  [style*="background-color: rgb(255, 255, 255)" i],
+  [style*="background: #fff" i],
+  [style*="background-color: #fff" i]
+) {
+  color: #171c24 !important;
+  --text-normal: #171c24 !important;
+  --text-muted: #596574 !important;
+  --header-primary: #171c24 !important;
+  --header-secondary: #414b59 !important;
+}
+#app-mount :is(
+  [style*="background: white" i],
+  [style*="background-color: white" i],
+  [style*="background: rgb(255, 255, 255)" i],
+  [style*="background-color: rgb(255, 255, 255)" i],
+  [style*="background: #fff" i],
+  [style*="background-color: #fff" i]
+) :is(span, p, label, small, strong, b, a, h1, h2, h3, h4, h5, h6, [data-text-variant], [class*="text"], [class*="title"], [class*="label"]) {
+  color: #171c24 !important;
+  -webkit-text-fill-color: #171c24 !important;
+}
+
+/* Voice buttons use pale silver faces: dark ink, except the dark red hang-up
+   button which keeps its light foreground. */
+#app-mount [class*="voiceControls"] button:not([class*="colorRed"]),
+#app-mount [class*="voiceControlBar"] button:not([class*="colorRed"]),
+#app-mount [class*="controlButton"]:not([class*="colorRed"]) {
+  color: #202a37 !important;
+}
+#app-mount [class*="voiceControls"] button:not([class*="colorRed"]) svg,
+#app-mount [class*="voiceControlBar"] button:not([class*="colorRed"]) svg,
+#app-mount [class*="controlButton"]:not([class*="colorRed"]) svg {
+  color: #202a37 !important;
+  fill: currentColor !important;
+}
+

@@ -2214,40 +2214,47 @@
 }
 
 /* =========================================================================
-   OBSIDIAN SILVER 1.4.21 — NO-:HAS REWARD / SERVER MENU CONTRAST
-   - Plain descendant selectors for the supplied Reward button DOM.
-   - Direct menu-item selectors for the server-header popout DOM.
-   - Per-item entrance motion, no parent scroller lookup, native scrolling kept.
+   OBSIDIAN SILVER 1.4.22 — OPAQUE SERVER POPOUT + ANCHORED HOVER
+   - Restore an opaque obsidian surface so the channel list cannot bleed through.
+   - Use light text/icons on the dark menu while preserving semantic blue/red items.
+   - Remove the generic menu-item lift/filter from this menu; no row collisions.
+   - Keep a single restrained entrance animation on the popout scroller.
    ========================================================================= */
 
-/* View Reward / Claim Reward: match the supplied nested elements directly. */
-#app-mount .buttonChildrenWrapper_F7qvhY > .buttonChildren_F7qvhY >
-span.lineClamp1_MMUIw6[data-text-variant="body-md/medium"] {
-  color: #202a37 !important;
-  -webkit-text-fill-color: #202a37 !important;
-  text-shadow: none !important;
-  opacity: 1 !important;
-}
-#app-mount .buttonChildrenWrapper_F7qvhY > .buttonChildren_F7qvhY {
-  color: #202a37 !important;
-  -webkit-text-fill-color: #202a37 !important;
-  text-shadow: none !important;
+/* The server header menu uses this exact scroller class from the supplied DOM. */
+#app-mount .scroller_M3qk4j:has([id^="guild-header-popout-"]) {
+  background-color: rgba(8, 12, 19, .985) !important;
+  background-image: linear-gradient(155deg, rgba(19, 27, 39, .99), rgba(7, 11, 18, .99)) !important;
+  color: #e9eff7 !important;
+  --text-normal: #e9eff7 !important;
+  --text-muted: #aeb9c8 !important;
+  --interactive-normal: #dce5f0 !important;
+  --interactive-hover: #f4f7fb !important;
+  --interactive-active: #ffffff !important;
+  border: 1px solid rgba(204, 218, 237, .18) !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 14px 38px rgba(0,0,0,.48) !important;
+  isolation: isolate !important;
+  animation: osGuildHeaderPopoutEnter 190ms cubic-bezier(.2, .72, .24, 1) both !important;
+  transform-origin: top center !important;
 }
 
-/* Server-name popout: target menu rows by their stable semantic IDs and roles. */
+/* Rows stay in their native positions: no lift, scale, blur or brightness filter. */
 #app-mount [id^="guild-header-popout-"][role="menuitem"],
 #app-mount [id^="guild-header-popout-"][role="menuitemcheckbox"] {
-  color: #202a37 !important;
-  --text-normal: #202a37 !important;
-  --text-muted: #536071 !important;
-  --interactive-text-default: #202a37 !important;
-  --interactive-text-active: #151e2a !important;
-  --interactive-normal: #202a37 !important;
-  --interactive-active: #151e2a !important;
-  animation: osGuildMenuItemIn 240ms cubic-bezier(.2, .72, .24, 1) both !important;
+  color: #e9eff7 !important;
+  background-color: transparent !important;
+  --text-normal: #e9eff7 !important;
+  --text-muted: #aeb9c8 !important;
+  transform: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+  animation: none !important;
+  border-radius: 8px !important;
+  transition: background-color 170ms ease, color 170ms ease, box-shadow 190ms ease !important;
 }
 
-/* The row's own foreground is inherited by all text, including marquee spans. */
+/* Nested label and text elements receive a stable light foreground. */
 #app-mount [id^="guild-header-popout-"][role="menuitem"] .label_M3qk4j,
 #app-mount [id^="guild-header-popout-"][role="menuitem"] .container_cmkR8z,
 #app-mount [id^="guild-header-popout-"][role="menuitem"] .text_cmkR8z,
@@ -2256,40 +2263,34 @@ span.lineClamp1_MMUIw6[data-text-variant="body-md/medium"] {
 #app-mount [id^="guild-header-popout-"][role="menuitemcheckbox"] .container_cmkR8z,
 #app-mount [id^="guild-header-popout-"][role="menuitemcheckbox"] .text_cmkR8z,
 #app-mount [id^="guild-header-popout-"][role="menuitemcheckbox"] span[data-text-variant] {
-  color: #202a37 !important;
-  -webkit-text-fill-color: #202a37 !important;
+  color: #e9eff7 !important;
+  -webkit-text-fill-color: #e9eff7 !important;
   text-shadow: none !important;
   opacity: 1 !important;
 }
 
-/* Preserve semantic blue and red actions, including their nested labels. */
-#app-mount [id^="guild-header-popout-"][class*="colorBrand_"] {
-  color: #4775b9 !important;
-}
+/* Keep the server's brand / destructive actions recognizable. */
+#app-mount [id^="guild-header-popout-"][class*="colorBrand_"],
 #app-mount [id^="guild-header-popout-"][class*="colorBrand_"] .label_M3qk4j,
 #app-mount [id^="guild-header-popout-"][class*="colorBrand_"] .container_cmkR8z,
 #app-mount [id^="guild-header-popout-"][class*="colorBrand_"] .text_cmkR8z,
 #app-mount [id^="guild-header-popout-"][class*="colorBrand_"] span[data-text-variant] {
-  color: #4775b9 !important;
-  -webkit-text-fill-color: #4775b9 !important;
+  color: #83b7ff !important;
+  -webkit-text-fill-color: #83b7ff !important;
 }
-#app-mount [id^="guild-header-popout-"][class*="colorDanger_"] {
-  color: #c34452 !important;
-}
+#app-mount [id^="guild-header-popout-"][class*="colorDanger_"],
 #app-mount [id^="guild-header-popout-"][class*="colorDanger_"] .label_M3qk4j,
 #app-mount [id^="guild-header-popout-"][class*="colorDanger_"] .container_cmkR8z,
 #app-mount [id^="guild-header-popout-"][class*="colorDanger_"] .text_cmkR8z,
 #app-mount [id^="guild-header-popout-"][class*="colorDanger_"] span[data-text-variant] {
-  color: #c34452 !important;
-  -webkit-text-fill-color: #c34452 !important;
+  color: #ff7180 !important;
+  -webkit-text-fill-color: #ff7180 !important;
 }
 
-/* Force every icon / checkmark to follow the same readable row foreground. */
-#app-mount [id^="guild-header-popout-"][role="menuitem"] svg[class*="icon_"],
-#app-mount [id^="guild-header-popout-"][role="menuitem"] svg[class*="caret_"],
+/* Icons and checkbox marks inherit each item's semantic foreground. */
+#app-mount [id^="guild-header-popout-"][role="menuitem"] svg,
+#app-mount [id^="guild-header-popout-"][role="menuitemcheckbox"] svg,
 #app-mount [id^="guild-header-popout-"][role="menuitem"] .checkStroke_vTUVyc,
-#app-mount [id^="guild-header-popout-"][role="menuitemcheckbox"] svg[class*="icon_"],
-#app-mount [id^="guild-header-popout-"][role="menuitemcheckbox"] svg[class*="caret_"],
 #app-mount [id^="guild-header-popout-"][role="menuitemcheckbox"] .checkStroke_vTUVyc {
   color: currentColor !important;
   fill: currentColor !important;
@@ -2299,35 +2300,59 @@ span.lineClamp1_MMUIw6[data-text-variant="body-md/medium"] {
   fill: currentColor !important;
 }
 
-/* Dedicated silver item response; keep menu rows anchored. */
-#app-mount [id^="guild-header-popout-"][role="menuitem"],
-#app-mount [id^="guild-header-popout-"][role="menuitemcheckbox"] {
-  border-radius: 8px !important;
-  transition: background-color 170ms ease, box-shadow 190ms ease, color 170ms ease !important;
-}
+/* Silver hover plate stays painted inside the row; the row never moves. */
 #app-mount [id^="guild-header-popout-"][role="menuitem"]:hover,
 #app-mount [id^="guild-header-popout-"][role="menuitem"]:focus,
 #app-mount [id^="guild-header-popout-"][role="menuitemcheckbox"]:hover,
 #app-mount [id^="guild-header-popout-"][role="menuitemcheckbox"]:focus {
-  background: linear-gradient(105deg, rgba(143, 161, 185, .22), rgba(211, 220, 232, .34)) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.50), inset 0 0 0 1px rgba(96,116,143,.10) !important;
-}
-#app-mount [id^="guild-header-popout-"][aria-checked="true"] {
-  background: rgba(126, 148, 176, .18) !important;
-  box-shadow: inset 2px 0 0 rgba(91, 117, 151, .62) !important;
+  color: #ffffff !important;
+  background: linear-gradient(105deg, rgba(167, 188, 216, .16), rgba(218, 229, 243, .10)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.11), inset 0 0 0 1px rgba(189, 207, 232, .12) !important;
+  transform: none !important;
+  filter: none !important;
 }
 
-/* A dedicated, subtle reveal on each server-menu entry. */
-@keyframes osGuildMenuItemIn {
-  from { opacity: 0; filter: blur(1.5px); }
-  to { opacity: 1; filter: blur(0); }
+#app-mount [id^="guild-header-popout-"][class*="colorBrand_"]:hover,
+#app-mount [id^="guild-header-popout-"][class*="colorBrand_"]:focus {
+  color: #a7ccff !important;
+}
+#app-mount [id^="guild-header-popout-"][class*="colorDanger_"]:hover,
+#app-mount [id^="guild-header-popout-"][class*="colorDanger_"]:focus {
+  color: #ff9aa4 !important;
+}
+#app-mount [id^="guild-header-popout-"][aria-checked="true"] {
+  background: rgba(156, 181, 214, .13) !important;
+  box-shadow: inset 2px 0 0 rgba(164, 193, 231, .62) !important;
+}
+
+/* Subtle separators and scrollbar, scoped to this exact popout scroller. */
+#app-mount .scroller_M3qk4j:has([id^="guild-header-popout-"]) .separator_M3qk4j {
+  border-color: rgba(200, 216, 237, .15) !important;
+  opacity: 1 !important;
+}
+#app-mount .scroller_M3qk4j:has([id^="guild-header-popout-"])::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(130, 151, 180, .68), rgba(85, 103, 129, .74)) !important;
+  border: 2px solid transparent !important;
+  background-clip: padding-box !important;
+  border-radius: 20px !important;
+}
+
+/* Dedicated motion belongs to the menu surface, not every individual row. */
+@keyframes osGuildHeaderPopoutEnter {
+  from { opacity: .88; transform: translate3d(0, -3px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  #app-mount .scroller_M3qk4j:has([id^="guild-header-popout-"]) {
+    animation: none !important;
+    transform: none !important;
+  }
   #app-mount [id^="guild-header-popout-"][role="menuitem"],
   #app-mount [id^="guild-header-popout-"][role="menuitemcheckbox"] {
     animation: none !important;
     transition: none !important;
+    transform: none !important;
     filter: none !important;
   }
 }

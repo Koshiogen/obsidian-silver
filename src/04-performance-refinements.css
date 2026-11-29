@@ -1070,3 +1070,164 @@
     filter: none !important;
   }
 }
+
+/* =========================================================================
+   OBSIDIAN SILVER 1.4.23 — QUICK SWITCHER CONTRAST + SIGNATURE MOTION
+   Targets the supplied quickswitcher_a1DYes / hm_rAU DOM.
+   - Opaque obsidian panel, dark input and silver-readable result rows.
+   - Dedicated selected / hover states; rows never lift or scale.
+   - One-shot modal entrance and a restrained input focus glow.
+   ========================================================================= */
+
+#app-mount .quickswitcher_a1DYes {
+  color-scheme: dark !important;
+  color: #e8eef7 !important;
+  --text-normal: #e8eef7 !important;
+  --text-muted: #aab6c6 !important;
+  --header-primary: #f1f5fa !important;
+  --header-secondary: #b9c5d4 !important;
+  --interactive-normal: #dbe4f0 !important;
+  --interactive-hover: #f7f9fc !important;
+  --interactive-active: #ffffff !important;
+  background: linear-gradient(155deg, rgba(17, 25, 37, .995), rgba(7, 11, 18, .995)) !important;
+  color: #e8eef7 !important;
+  border: 1px solid rgba(202, 218, 239, .22) !important;
+  border-radius: 16px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.075), 0 20px 55px rgba(0,0,0,.52) !important;
+  isolation: isolate !important;
+  animation: osQuickSwitcherEnter 230ms cubic-bezier(.2,.72,.24,1) both !important;
+  transform-origin: top center !important;
+}
+
+/* Keep the search field dark, with a clear placeholder and caret. */
+#app-mount .quickswitcher_a1DYes .input_a1DYes {
+  color: #f0f4fa !important;
+  -webkit-text-fill-color: #f0f4fa !important;
+  caret-color: #e0eaf8 !important;
+  background: rgba(4, 8, 14, .72) !important;
+  border: 1px solid rgba(176, 196, 224, .24) !important;
+  border-radius: 10px !important;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.34) !important;
+  transition: border-color 180ms ease, box-shadow 200ms ease, background-color 180ms ease !important;
+}
+#app-mount .quickswitcher_a1DYes .input_a1DYes::placeholder {
+  color: #8897aa !important;
+  -webkit-text-fill-color: #8897aa !important;
+  opacity: 1 !important;
+}
+#app-mount .quickswitcher_a1DYes .input_a1DYes:focus {
+  border-color: rgba(205, 222, 246, .58) !important;
+  background: rgba(7, 12, 20, .92) !important;
+  box-shadow: 0 0 0 3px rgba(177, 201, 233, .10), 0 0 18px rgba(172, 198, 232, .10) !important;
+}
+
+/* The results viewport inherits the opaque panel; preserve native scrolling. */
+#app-mount .quickswitcher_a1DYes .resultsArea_a1DYes,
+#app-mount .quickswitcher_a1DYes .scroller_a1DYes,
+#app-mount .quickswitcher_a1DYes .content_tqapBM {
+  color: #e8eef7 !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Section headings and all normal result labels use readable light ink. */
+#app-mount .quickswitcher_a1DYes .header_hm_rAU {
+  color: #aebbd0 !important;
+  -webkit-text-fill-color: #aebbd0 !important;
+  text-transform: uppercase !important;
+  letter-spacing: .055em !important;
+  font-weight: 700 !important;
+  opacity: .96 !important;
+}
+#app-mount .quickswitcher_a1DYes .match_hm_rAU,
+#app-mount .quickswitcher_a1DYes .name_hm_rAU,
+#app-mount .quickswitcher_a1DYes .username_hm_rAU,
+#app-mount .quickswitcher_a1DYes .note_hm_rAU,
+#app-mount .quickswitcher_a1DYes .misc_hm_rAU,
+#app-mount .quickswitcher_a1DYes .miscContainer_a1DYes,
+#app-mount .quickswitcher_a1DYes .contentDefault_hm_rAU,
+#app-mount .quickswitcher_a1DYes .contentUnread_hm_rAU,
+#app-mount .quickswitcher_a1DYes .protip_a1DYes,
+#app-mount .quickswitcher_a1DYes .tip_xW8MJW,
+#app-mount .quickswitcher_a1DYes .message_12gY2- {
+  color: #e4ebf5 !important;
+  -webkit-text-fill-color: #e4ebf5 !important;
+  text-shadow: none !important;
+  opacity: 1 !important;
+}
+#app-mount .quickswitcher_a1DYes .note_hm_rAU,
+#app-mount .quickswitcher_a1DYes .username_hm_rAU,
+#app-mount .quickswitcher_a1DYes .miscContainer_a1DYes,
+#app-mount .quickswitcher_a1DYes .tip_xW8MJW {
+  color: #a9b6c8 !important;
+  -webkit-text-fill-color: #a9b6c8 !important;
+}
+
+/* Icons use the same silver foreground; avatar and presence art are untouched. */
+#app-mount .quickswitcher_a1DYes .icon_hm_rAU {
+  color: #cbd7e7 !important;
+  fill: currentColor !important;
+}
+#app-mount .quickswitcher_a1DYes .icon_hm_rAU path {
+  fill: currentColor !important;
+}
+
+/* Quick-switcher results opt out of the generic role=option lift / pop animation. */
+#app-mount .quickswitcher_a1DYes .result_hm_rAU[role="option"] {
+  color: #e8eef7 !important;
+  background-color: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 10px !important;
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+  animation: none !important;
+  transition: color 170ms ease, background-color 190ms ease, border-color 190ms ease, box-shadow 190ms ease !important;
+}
+#app-mount .quickswitcher_a1DYes .result_hm_rAU[role="option"]:hover,
+#app-mount .quickswitcher_a1DYes .result_hm_rAU[role="option"]:focus-visible {
+  color: #f6f8fc !important;
+  background: linear-gradient(105deg, rgba(171, 192, 222, .13), rgba(218, 231, 248, .075)) !important;
+  border-color: rgba(190, 210, 236, .14) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07) !important;
+  transform: none !important;
+  filter: none !important;
+  animation: none !important;
+}
+#app-mount .quickswitcher_a1DYes .result_hm_rAU[role="option"][aria-selected="true"] {
+  color: #ffffff !important;
+  background: linear-gradient(110deg, rgba(151, 177, 213, .24), rgba(207, 222, 242, .13)) !important;
+  border-color: rgba(199, 218, 244, .22) !important;
+  box-shadow: inset 2px 0 0 rgba(197, 216, 243, .72), inset 0 1px 0 rgba(255,255,255,.09) !important;
+  transform: none !important;
+  filter: none !important;
+  animation: none !important;
+}
+#app-mount .quickswitcher_a1DYes .result_hm_rAU[role="option"][aria-selected="true"] .match_hm_rAU,
+#app-mount .quickswitcher_a1DYes .result_hm_rAU[role="option"][aria-selected="true"] .name_hm_rAU {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* The badge remains crisp on the dark result card. */
+#app-mount .quickswitcher_a1DYes .badge_hm_rAU {
+  color: #eaf1fb !important;
+  background: rgba(144, 166, 197, .24) !important;
+  border: 1px solid rgba(187, 207, 234, .18) !important;
+  box-shadow: none !important;
+}
+
+/* Dedicated one-shot quick-switcher entrance; no row movement. */
+@keyframes osQuickSwitcherEnter {
+  from { opacity: .82; transform: translate3d(0, 7px, 0) scale(.99); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #app-mount .quickswitcher_a1DYes,
+  #app-mount .quickswitcher_a1DYes * {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

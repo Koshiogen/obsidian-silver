@@ -7,6 +7,6 @@ Production stylesheet: dist/obsidian-silver.css (compiled single CSS)
 Source modules: src/00 through src/04
 Build command: build.bat or py -3 build.py
 Server icons: center-out pop on hover with a rotating silver-and-obsidian rim around each icon only.
-Animation: 360ms icon entrance and 1.55s linear rim rotation; no server-row animation.
+Animation: 360ms centre-out icon pop and 1.55s linear silver-black rim rotation; no row-wide animation.
 The star hover remains unchanged. Server icon rim uses a clipped two-tone conic border; no JavaScript pointer tracking.
 GIF / emoji / sticker pickers: native controls remain excluded.

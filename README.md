@@ -72,3 +72,8 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 - Adds a restrained hover animation to clickable user avatar images: a small scale / tilt motion and a fine silver halo.
 - Targets Discord avatar images carrying both the `avatar_` and `clickable_` class fragments.
 - Server icons, status indicators, emoji and sticker art are not targeted; reduced-motion preferences are respected.
+
+## Version 1.4.8 — Two-phase user avatar motion
+- Replaces the old hover keyframe with two state-driven transitions: a short mouse-enter lift and a slower mouse-leave return.
+- Removes repeated keyframe playback to prevent avatar hover jitter.
+- Reduces the transform to a 5.5% scale and 1.5-degree tilt so the pointer stays within a stable hover target.

@@ -134,3 +134,9 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 - Adds dark text and icon ink for explicitly light surfaces, light panels and inline white surfaces; input text and placeholders receive their own contrast-safe colors.
 - Fixes voice-control buttons: pale silver buttons now use dark foregrounds, while the dark red hang-up control keeps its light foreground.
 - Avatars, emoji, presence colors and image content are excluded from the light-surface icon override.
+
+## Version 1.4.19 — Reward contrast and server menu motion
+- Fixes dark-text contrast for the supplied View Reward / Claim Reward button structure without changing unrelated buttons.
+- Scopes server-name menu colors to Discord's `guild-header-popout` item IDs; default actions use readable dark ink while brand and danger actions keep their semantic colors.
+- Adds a dedicated one-shot entrance animation to the server-name popout, silver hover plates, subtle icon response and a refined scrollbar.
+- Keeps menu rows anchored and preserves native scrolling; reduced-motion preferences disable the animations and transitions.

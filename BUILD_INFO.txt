@@ -1,5 +1,5 @@
 Obsidian Silver — ClearVision Edition
-Version: 1.4.12
+Version: 1.4.13
 Repository: https://github.com/Koshiogen/obsidian-silver
 GitHub Pages: https://koshiogen.github.io/obsidian-silver/
 Theme loader: Obsidian_Silver.theme.css
@@ -27,3 +27,6 @@ Avatar alignment: remove horizontal hover translations from privateChannels and 
 Version: 1.4.12
 User avatars: clearly visible silver outline plus a multi-layer, alpha-aware halo on hover; faster mouse-enter and slower mouse-leave transitions.
 Alignment: no avatar or containing-row transforms, translations, scaling, rotation, sizing or positioning changes. State transitions only; no repeating keyframes. Reduced-motion preferences respected.
+Version: 1.4.13
+User avatars: one-shot 760ms silver flare on mouse enter, halo blooms and settles; mouse leave fades it away. No repeating animation.
+Geometry: only filter and outline-offset animate; avatar and containing rows remain fixed. Reduced-motion preference disables the flare.

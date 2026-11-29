@@ -1714,3 +1714,156 @@
     outline-offset: 2px !important;
   }
 }
+
+/* =========================================================================
+   OBSIDIAN SILVER 1.4.15 — DM HEADER TOOLBAR MICRO-MOTION
+   - Individual one-shot motion for Voice, Video, Pins, Add DM and Profile.
+   - Search field gets a silver focus surface; search / clear glyphs react alone.
+   - Parent toolbar and button boxes never translate or scale.
+   ========================================================================= */
+
+@keyframes obsidian-toolbar-voice-1415 {
+  0%, 100% { transform: rotate(0deg); }
+  18% { transform: rotate(-12deg); }
+  36% { transform: rotate(9deg); }
+  54% { transform: rotate(-6deg); }
+  72% { transform: rotate(3deg); }
+}
+@keyframes obsidian-toolbar-video-1415 {
+  0%, 100% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-1px) scale(1.12); }
+  68% { transform: translateY(0) scale(.96); }
+}
+@keyframes obsidian-toolbar-pin-1415 {
+  0%, 100% { transform: rotate(0deg); }
+  28% { transform: rotate(-15deg); }
+  52% { transform: rotate(11deg); }
+  76% { transform: rotate(-4deg); }
+}
+@keyframes obsidian-toolbar-add-1415 {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  42% { transform: rotate(12deg) scale(1.13); }
+  72% { transform: rotate(-5deg) scale(.97); }
+}
+@keyframes obsidian-toolbar-profile-1415 {
+  0%, 100% { transform: scale(1); }
+  38% { transform: scale(1.14); }
+  70% { transform: scale(.96); }
+}
+@keyframes obsidian-toolbar-search-1415 {
+  0%, 100% { transform: rotate(0deg); }
+  45% { transform: rotate(-13deg); }
+  75% { transform: rotate(5deg); }
+}
+@keyframes obsidian-toolbar-clear-1415 {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  45% { transform: rotate(90deg) scale(1.08); }
+  78% { transform: rotate(80deg) scale(.96); }
+}
+
+/* Stable hit targets: only color, paint and shadow change on hover. */
+#app-mount .toolbar_ybUK7Z .iconWrapper_ybUK7Z.clickable_ybUK7Z {
+  border-radius: 10px !important;
+  transition:
+    color 180ms ease,
+    background-color 200ms ease,
+    box-shadow 220ms ease,
+    filter 200ms ease !important;
+}
+#app-mount .toolbar_ybUK7Z .iconWrapper_ybUK7Z.clickable_ybUK7Z:hover,
+#app-mount .toolbar_ybUK7Z .iconWrapper_ybUK7Z.clickable_ybUK7Z:focus-visible {
+  color: #f0f5fc !important;
+  background: linear-gradient(145deg, rgba(224, 237, 252, .16), rgba(104, 126, 155, .075)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.20),
+    0 0 9px rgba(178, 204, 238, .13) !important;
+}
+
+/* Individual toolbar icons: the SVG moves inside its unchanged button. */
+@media (hover: hover) {
+  #app-mount .toolbar_ybUK7Z .iconWrapper_ybUK7Z[aria-label="Start Voice Call"]:hover svg {
+    transform-origin: 50% 50%;
+    animation: obsidian-toolbar-voice-1415 520ms ease-in-out 1 both !important;
+    filter: drop-shadow(0 0 4px rgba(220,235,255,.42)) !important;
+  }
+  #app-mount .toolbar_ybUK7Z .iconWrapper_ybUK7Z[aria-label="Start Video Call"]:hover svg {
+    transform-origin: 50% 50%;
+    animation: obsidian-toolbar-video-1415 440ms cubic-bezier(.2,.8,.25,1) 1 both !important;
+    filter: drop-shadow(0 0 4px rgba(220,235,255,.38)) !important;
+  }
+  #app-mount .toolbar_ybUK7Z .iconWrapper_ybUK7Z[aria-label="Pinned Messages"]:hover svg {
+    transform-origin: 50% 12%;
+    animation: obsidian-toolbar-pin-1415 500ms ease-in-out 1 both !important;
+    filter: drop-shadow(0 0 4px rgba(220,235,255,.42)) !important;
+  }
+  #app-mount .toolbar_ybUK7Z .iconWrapper_ybUK7Z[aria-label="Add to DM"]:hover svg {
+    transform-origin: 50% 50%;
+    animation: obsidian-toolbar-add-1415 470ms cubic-bezier(.2,.8,.25,1) 1 both !important;
+    filter: drop-shadow(0 0 5px rgba(220,235,255,.46)) !important;
+  }
+  #app-mount .toolbar_ybUK7Z .iconWrapper_ybUK7Z[aria-label="Show User Profile"]:hover svg {
+    transform-origin: 50% 50%;
+    animation: obsidian-toolbar-profile-1415 430ms ease-out 1 both !important;
+    filter: drop-shadow(0 0 5px rgba(220,235,255,.46)) !important;
+  }
+}
+
+/* Active pins stay visibly selected without a perpetual animation. */
+#app-mount .toolbar_ybUK7Z .iconWrapper_ybUK7Z[aria-label="Pinned Messages"][aria-expanded="true"] {
+  color: #f0f5fc !important;
+  background: linear-gradient(145deg, rgba(224,237,252,.15), rgba(104,126,155,.07)) !important;
+  box-shadow: inset 0 -2px 0 rgba(220,235,252,.58) !important;
+}
+
+/* Search field: focus glow is painted on the search surface, not the editor. */
+#app-mount .toolbar_ybUK7Z .search_bWCaDq {
+  border-radius: 10px !important;
+  transition: background-color 220ms ease, box-shadow 240ms ease !important;
+}
+#app-mount .toolbar_ybUK7Z .search_bWCaDq:focus-within {
+  background: linear-gradient(120deg, rgba(215,229,247,.10), rgba(91,111,139,.055)) !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(207,224,246,.34),
+    0 0 0 2px rgba(183,207,238,.075),
+    0 0 12px rgba(158,188,229,.13) !important;
+}
+#app-mount .toolbar_ybUK7Z .searchBar_i16Ad0 {
+  transition: background-color 200ms ease, border-color 200ms ease, box-shadow 220ms ease !important;
+}
+#app-mount .toolbar_ybUK7Z .search_bWCaDq:focus-within .searchBar_i16Ad0 {
+  border-color: rgba(219,232,250,.36) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08) !important;
+}
+
+/* Search / clear icons animate independently; the text editor never moves. */
+@media (hover: hover) {
+  #app-mount .toolbar_ybUK7Z .icon_i16Ad0[role="button"]:hover svg[aria-label="Search"] {
+    transform-origin: 50% 50%;
+    animation: obsidian-toolbar-search-1415 420ms ease-out 1 both !important;
+    filter: drop-shadow(0 0 4px rgba(225,238,255,.50)) !important;
+  }
+  #app-mount .toolbar_ybUK7Z .icon_i16Ad0[role="button"]:hover svg[aria-label="Clear"] {
+    transform-origin: 50% 50%;
+    animation: obsidian-toolbar-clear-1415 420ms ease-out 1 both !important;
+    filter: drop-shadow(0 0 4px rgba(225,238,255,.50)) !important;
+  }
+}
+
+/* Keyboard focus receives the same silver feedback; no layout movement. */
+#app-mount .toolbar_ybUK7Z .iconWrapper_ybUK7Z.clickable_ybUK7Z:focus-visible {
+  outline: 1px solid rgba(222,236,253,.68) !important;
+  outline-offset: 2px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #app-mount .toolbar_ybUK7Z .iconWrapper_ybUK7Z svg,
+  #app-mount .toolbar_ybUK7Z .icon_i16Ad0 svg {
+    animation: none !important;
+    transition: none !important;
+  }
+  #app-mount .toolbar_ybUK7Z .iconWrapper_ybUK7Z.clickable_ybUK7Z,
+  #app-mount .toolbar_ybUK7Z .search_bWCaDq,
+  #app-mount .toolbar_ybUK7Z .searchBar_i16Ad0 {
+    transition: none !important;
+  }
+}

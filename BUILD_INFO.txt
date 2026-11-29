@@ -1,5 +1,5 @@
 Obsidian Silver — ClearVision Edition
-Version: 1.4.5
+Version: 1.4.12
 Repository: https://github.com/Koshiogen/obsidian-silver
 GitHub Pages: https://koshiogen.github.io/obsidian-silver/
 Theme loader: Obsidian_Silver.theme.css
@@ -24,3 +24,6 @@ Version: 1.4.10
 Member avatar alignment: disabled translateX hover movement on membersWrap member layout parents; clickable avatar silver glow retained. Sidebar channel hover movement unchanged.
 Version: 1.4.11
 Avatar alignment: remove horizontal hover translations from privateChannels and sidebar rows; preserve member-row anchoring. Any matching row containing img[class*="avatar_"][class*="clickable_"] is transform:none on hover. Avatar image has no transform/position/margin/size changes; only filter glow.
+Version: 1.4.12
+User avatars: clearly visible silver outline plus a multi-layer, alpha-aware halo on hover; faster mouse-enter and slower mouse-leave transitions.
+Alignment: no avatar or containing-row transforms, translations, scaling, rotation, sizing or positioning changes. State transitions only; no repeating keyframes. Reduced-motion preferences respected.

@@ -539,13 +539,48 @@
 }
 
 /* =========================================================================
-   OBSIDIAN SILVER 1.4.12 — VISIBLE, POSITION-LOCKED AVATAR HOVER
-   - Preserve each clickable avatar's native layout box and coordinates.
-   - Mouse enter reveals a crisp silver rim plus a clear multi-layer halo.
-   - Mouse leave smoothly fades the rim and halo; no repeating keyframes.
+   OBSIDIAN SILVER 1.4.13 — SILVER FLARE AVATAR HOVER
+   - Keep avatar and containing rows fixed in their native layout coordinates.
+   - On mouse enter, a one-shot silver flare blooms, then settles into a halo.
+   - On mouse leave, the outline and light fade away smoothly.
+   - No translate / scale / rotate and no repeating animation.
    ========================================================================= */
 
-/* Avatar image: no transform, sizing, margin, positioning or z-index changes. */
+@keyframes obsidian-avatar-silver-flare-1413 {
+  0% {
+    filter: brightness(1) saturate(1) drop-shadow(0 0 0 rgba(255,255,255,0)) !important;
+    outline-offset: 2px;
+  }
+  22% {
+    filter:
+      brightness(1.30)
+      saturate(1.18)
+      drop-shadow(0 0 3px rgba(255,255,255,.98))
+      drop-shadow(0 0 12px rgba(225,239,255,.96))
+      drop-shadow(0 0 23px rgba(157,190,235,.78)) !important;
+    outline-offset: 5px;
+  }
+  48% {
+    filter:
+      brightness(1.19)
+      saturate(1.12)
+      drop-shadow(0 0 2px rgba(255,255,255,.94))
+      drop-shadow(0 0 9px rgba(215,232,255,.78))
+      drop-shadow(0 0 17px rgba(155,188,232,.54)) !important;
+    outline-offset: 3px;
+  }
+  100% {
+    filter:
+      brightness(1.14)
+      saturate(1.08)
+      drop-shadow(0 0 2px rgba(250,253,255,.96))
+      drop-shadow(0 0 6px rgba(204,225,250,.76))
+      drop-shadow(0 0 13px rgba(150,184,228,.46)) !important;
+    outline-offset: 2px;
+  }
+}
+
+/* Avatar image: preserve native geometry; only paint effects are animated. */
 #app-mount img[class*="avatar_"][class*="clickable_"] {
   transform: none !important;
   outline: 1.5px solid rgba(232, 243, 255, 0) !important;
@@ -557,7 +592,7 @@
     outline-offset 360ms ease !important;
 }
 
-/* Keep every avatar-containing row anchored while its image is hovered. */
+/* Any row containing a clickable avatar stays at its original position. */
 #app-mount :is(
   [class*="membersWrap"] [class*="member"],
   [class*="privateChannels"] [class*="channel"],
@@ -567,32 +602,26 @@
   transform: none !important;
 }
 
-/* Mouse enter: visible silver edge and alpha-aware light around the avatar.
-   The image box itself never moves or scales. */
+/* Mouse enter: flare once, then hold a clear silver halo while hovered. */
 @media (hover: hover) {
   #app-mount img[class*="avatar_"][class*="clickable_"]:hover {
     outline-color: rgba(239, 247, 255, .96) !important;
-    outline-offset: 2px !important;
-    filter:
-      brightness(1.14)
-      saturate(1.08)
-      drop-shadow(0 0 2px rgba(250, 253, 255, .96))
-      drop-shadow(0 0 6px rgba(204, 225, 250, .76))
-      drop-shadow(0 0 13px rgba(150, 184, 228, .46)) !important;
+    animation: obsidian-avatar-silver-flare-1413 760ms cubic-bezier(.18, .82, .24, 1) 1 both !important;
     transition:
-      filter 180ms cubic-bezier(.18, .82, .24, 1),
+      filter 180ms ease-out,
       outline-color 180ms ease-out,
       outline-offset 180ms ease-out !important;
   }
 }
 
-/* Reduced motion keeps the visible silver hover state without transitions. */
+/* Reduced motion keeps a clear static silver hover state. */
 @media (prefers-reduced-motion: reduce) {
   #app-mount img[class*="avatar_"][class*="clickable_"] {
+    animation: none !important;
     transition: none !important;
   }
   #app-mount img[class*="avatar_"][class*="clickable_"]:hover {
-    filter: brightness(1.08) !important;
+    filter: brightness(1.10) drop-shadow(0 0 5px rgba(214,230,249,.52)) !important;
     outline-color: rgba(232, 243, 255, .9) !important;
     outline-offset: 2px !important;
   }

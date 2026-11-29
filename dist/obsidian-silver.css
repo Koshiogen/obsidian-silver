@@ -1839,12 +1839,12 @@
 }
 
 /* Search / Clear buttons are found by accessible labels, not hashed classes. */
-#app-mount [class*="toolbar_"] [role="button"]:hover > svg[aria-label="Search"] {
+#app-mount [class*="toolbar_"] [role="button"]:hover svg[aria-label="Search"] {
   transform-origin: 50% 50%;
   animation: obsidian-toolbar-search-1416 450ms ease-out 1 both !important;
   filter: drop-shadow(0 0 5px rgba(225,238,255,.68)) !important;
 }
-#app-mount [class*="toolbar_"] [role="button"]:hover > svg[aria-label="Clear"] {
+#app-mount [class*="toolbar_"] [role="button"]:hover svg[aria-label="Clear"] {
   transform-origin: 50% 50%;
   animation: obsidian-toolbar-clear-1416 450ms ease-out 1 both !important;
   filter: drop-shadow(0 0 5px rgba(225,238,255,.68)) !important;

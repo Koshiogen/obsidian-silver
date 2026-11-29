@@ -67,3 +67,8 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 - Gives each reaction and action in the message hover bar its own icon animation.
 - Adds a staggered entrance and distinct icon motion to the message More (…) menu.
 - Limits the effects to message-action labels and IDs; unrelated emoji, GIF and sticker pickers remain native.
+
+## Version 1.4.7 — User avatar hover motion
+- Adds a restrained hover animation to clickable user avatar images: a small scale / tilt motion and a fine silver halo.
+- Targets Discord avatar images carrying both the `avatar_` and `clickable_` class fragments.
+- Server icons, status indicators, emoji and sticker art are not targeted; reduced-motion preferences are respected.

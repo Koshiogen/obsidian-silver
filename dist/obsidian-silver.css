@@ -127,7 +127,9 @@
   --text-normal: #edf1f7;
   --text-muted: #b5bfcc;
   --text-link: #dce6f2;
-}\n\n/* ------------------------------------------------------------------------
+}
+
+/* ------------------------------------------------------------------------
    1. WALLPAPER SUPPORT FOR DISCORD VISUAL REFRESH
    ClearVision 7.0.1's original variables are retained. The visual-refresh
    background node is explicitly connected to those variables here.
@@ -509,7 +511,9 @@
    DM glass transparency, restored signature component motion, extra motion
    for interactive controls, the composer watermark (+), and dark ink on
    designated light surfaces. Appended after the ClearVision base layer.
-   ======================================================================== */\n\n/* 1. DIRECT MESSAGES — transparent glass, not an opaque sidebar slab. */
+   ======================================================================== */
+
+/* 1. DIRECT MESSAGES — transparent glass, not an opaque sidebar slab. */
 #app-mount [class*="sidebarList"] {
   background: linear-gradient(145deg, rgba(18, 25, 36, .28), rgba(5, 9, 15, .22)) !important;
   background-color: rgba(7, 11, 18, .24) !important;
@@ -850,7 +854,9 @@
    - Actually transparent DM rail/list wrappers (including sidebarList).
    This patch intentionally comes last to override ClearVision and earlier
    theme rules without broad styling of unrelated Discord panels.
-   ======================================================================== */\n\n
+   ======================================================================== */
+
+
 /* A. Mentions / pings: light silver chip, dark readable text. */
 :root {
   --mention-foreground: #151b24;
@@ -1073,7 +1079,9 @@
   border-color: rgba(255,255,255,.82) !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.76), 0 3px 9px rgba(0,0,0,.23) !important;
   transform: translateX(1px) !important;
-}\n\n/* =========================================================================
+}
+
+/* =========================================================================
    OBSIDIAN SILVER 1.3.4 — PURE STAR-SHAPED LIGHT
    - Shows a contained silver glow when a component is hovered.
    - One clean four-point star and a smaller companion glow and blink only on hover.
@@ -1350,4 +1358,4 @@
     animation: none !important;
     transform: none !important;
   }
-}\n
+}

@@ -73,3 +73,7 @@ Motion: dedicated one-shot quick-switcher entrance and input focus glow; reduced
 Version: 1.4.24
 Quick Switcher inner surface: explicitly removes the white background from contentDefault_hm_rAU / contentUnread_hm_rAU wrappers; parent result row owns dark base and silver states.
 Result text: primary labels bright silver, metadata muted silver at full opacity. Existing native layout, scroll behavior and dedicated Quick Switcher entrance preserved.
+Version: 1.4.25
+Reward CTA: restored dark text on the supplied View Reward / Claim Reward inner text structure; the existing light button face is preserved.
+DM context menu: scoped by user-context IDs; opaque obsidian background, silver readable text/icons, disabled state muted, destructive actions red.
+DM scrollbar: dedicated slim silver track/thumb with brighter hover gleam; one restrained menu entrance; native scrolling and row geometry preserved.

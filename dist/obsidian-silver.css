@@ -127,9 +127,7 @@
   --text-normal: #edf1f7;
   --text-muted: #b5bfcc;
   --text-link: #dce6f2;
-}
-
-/* ------------------------------------------------------------------------
+}\n\n/* ------------------------------------------------------------------------
    1. WALLPAPER SUPPORT FOR DISCORD VISUAL REFRESH
    ClearVision 7.0.1's original variables are retained. The visual-refresh
    background node is explicitly connected to those variables here.
@@ -511,9 +509,7 @@
    DM glass transparency, restored signature component motion, extra motion
    for interactive controls, the composer watermark (+), and dark ink on
    designated light surfaces. Appended after the ClearVision base layer.
-   ======================================================================== */
-
-/* 1. DIRECT MESSAGES — transparent glass, not an opaque sidebar slab. */
+   ======================================================================== */\n\n/* 1. DIRECT MESSAGES — transparent glass, not an opaque sidebar slab. */
 #app-mount [class*="sidebarList"] {
   background: linear-gradient(145deg, rgba(18, 25, 36, .28), rgba(5, 9, 15, .22)) !important;
   background-color: rgba(7, 11, 18, .24) !important;
@@ -854,9 +850,7 @@
    - Actually transparent DM rail/list wrappers (including sidebarList).
    This patch intentionally comes last to override ClearVision and earlier
    theme rules without broad styling of unrelated Discord panels.
-   ======================================================================== */
-
-
+   ======================================================================== */\n\n
 /* A. Mentions / pings: light silver chip, dark readable text. */
 :root {
   --mention-foreground: #151b24;
@@ -1079,9 +1073,7 @@
   border-color: rgba(255,255,255,.82) !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.76), 0 3px 9px rgba(0,0,0,.23) !important;
   transform: translateX(1px) !important;
-}
-
-/* =========================================================================
+}\n\n/* =========================================================================
    OBSIDIAN SILVER 1.3.4 — PURE STAR-SHAPED LIGHT
    - Shows a contained silver glow when a component is hovered.
    - One clean four-point star and a smaller companion glow and blink only on hover.
@@ -1261,34 +1253,44 @@
 }
 
 /* =========================================================================
-   OBSIDIAN SILVER 1.4.0 — SELECTED SERVER RIM + DIRECTIONAL POINTER MOTION
-   - The selected server's outer 48x48 SVG keeps its silver light moving.
-   - A companion BetterDiscord plugin supplies the pointer-entry side to the
-     actual 40x40 image via data-obsidian-entry-side.
-   - No hover animation, border or transform is applied to the 40x40 wrapper.
+   OBSIDIAN SILVER 1.4.1 — SYNCHRONIZED 48x48 + 40x40 SERVER MOTION
+   - The selected server's outer 48x48 SVG rim continues rotating.
+   - On hover, the outer SVG moves from the pointer-entry side.
+   - The nested 40x40 icon travels with the SVG as one unit; no double offset.
+   - The companion BetterDiscord plugin sets data-obsidian-* attributes.
    ========================================================================= */
 
-@property --obsidian-server-rim-angle-140 {
+@property --obsidian-server-rim-angle-141 {
   syntax: "<angle>";
   initial-value: 0deg;
   inherits: false;
 }
 
-@keyframes obsidian-server-rim-spin-140 {
-  from { --obsidian-server-rim-angle-140: 0deg; }
-  to   { --obsidian-server-rim-angle-140: 360deg; }
+@keyframes obsidian-server-rim-spin-141 {
+  from { --obsidian-server-rim-angle-141: 0deg; }
+  to   { --obsidian-server-rim-angle-141: 360deg; }
 }
 
-/* The 48x48 outer SVG is selected through the confirmed nested DOM chain.
-   Its border stays silver/obsidian and a bright highlight travels around it. */
-#app-mount svg[class*="shiftSVG_"]:has(
-  > foreignObject
-  > div[class*="wrapper_"][style*="width: 40px"][style*="height: 40px"]
-  > svg[class*="shiftSVG_"]
-  foreignObject
-  div[data-dnd-name]
-  > div[class*="wrapper_"][role="treeitem"][data-list-item-id^="guildsnav___"]
-) {
+@keyframes obsidian-server-enter-left-141 {
+  from { opacity: .60; transform: translateX(-8px) scale(.96); }
+  to   { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+@keyframes obsidian-server-enter-right-141 {
+  from { opacity: .60; transform: translateX(8px) scale(.96); }
+  to   { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+@keyframes obsidian-server-enter-top-141 {
+  from { opacity: .60; transform: translateY(-8px) scale(.96); }
+  to   { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+@keyframes obsidian-server-enter-bottom-141 {
+  from { opacity: .60; transform: translateY(8px) scale(.96); }
+  to   { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+
+/* This marker is applied by the plugin to the confirmed outer 48x48 SVG.
+   The nested 40x40 server artwork is inside it and therefore moves in sync. */
+#app-mount svg[data-obsidian-server-outer="true"] {
   position: relative !important;
   display: inline-block !important;
   box-sizing: border-box !important;
@@ -1300,7 +1302,7 @@
   background:
     linear-gradient(transparent, transparent) padding-box,
     conic-gradient(
-      from var(--obsidian-server-rim-angle-140),
+      from var(--obsidian-server-rim-angle-141),
       #10151e 0deg 202deg,
       #354256 216deg,
       #72839b 229deg,
@@ -1312,63 +1314,40 @@
       #252f40 296deg,
       #10151e 318deg 360deg
     ) border-box !important;
+  transform-origin: 50% 50% !important;
 }
 
-/* Keep spinning while the plugin marks the chosen server.
-   aria-selected / aria-current are fallbacks for Discord's own state. */
-#app-mount svg[data-obsidian-selected="true"],
-#app-mount svg[class*="shiftSVG_"]:has(
-  > foreignObject
-  > div[class*="wrapper_"][style*="width: 40px"][style*="height: 40px"]
-  > svg[class*="shiftSVG_"]
-  foreignObject
-  div[data-dnd-name]
-  > div[class*="wrapper_"][role="treeitem"][data-list-item-id^="guildsnav___"]:is([aria-selected="true"], [aria-current="page"], [data-selected="true"])
-) {
-  animation: obsidian-server-rim-spin-140 1.7s linear infinite !important;
+/* Selected server: rim keeps turning even when the pointer is elsewhere. */
+#app-mount svg[data-obsidian-server-outer="true"][data-obsidian-selected="true"] {
+  --obsidian-server-selected-animation: obsidian-server-rim-spin-141 1.7s linear infinite;
+  animation: obsidian-server-rim-spin-141 1.7s linear infinite !important;
   box-shadow:
     0 0 0 1px rgba(8, 12, 19, .88),
     0 0 8px rgba(191, 214, 241, .28) !important;
 }
 
-/* Directional entrance is driven by the companion pointer plugin.
-   Only the 40x40 image moves; the 48x48 rim is independent. */
-@keyframes obsidian-server-image-from-left-140 {
-  from { opacity: .18; transform: translateX(-11px) scale(.88); }
-  to   { opacity: 1; transform: translateX(0) scale(1); }
+/* Hovering: animate the whole 48x48 SVG. Its nested 40x40 image follows it
+   automatically, so the two layers never slide at different speeds. */
+#app-mount svg[data-obsidian-server-outer="true"][data-obsidian-entry-side="left"]:hover {
+  animation: var(--obsidian-server-selected-animation, none), obsidian-server-enter-left-141 260ms cubic-bezier(.18,.82,.25,1) both !important;
 }
-@keyframes obsidian-server-image-from-right-140 {
-  from { opacity: .18; transform: translateX(11px) scale(.88); }
-  to   { opacity: 1; transform: translateX(0) scale(1); }
+#app-mount svg[data-obsidian-server-outer="true"][data-obsidian-entry-side="right"]:hover {
+  animation: var(--obsidian-server-selected-animation, none), obsidian-server-enter-right-141 260ms cubic-bezier(.18,.82,.25,1) both !important;
 }
-@keyframes obsidian-server-image-from-top-140 {
-  from { opacity: .18; transform: translateY(-11px) scale(.88); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
+#app-mount svg[data-obsidian-server-outer="true"][data-obsidian-entry-side="top"]:hover {
+  animation: var(--obsidian-server-selected-animation, none), obsidian-server-enter-top-141 260ms cubic-bezier(.18,.82,.25,1) both !important;
 }
-@keyframes obsidian-server-image-from-bottom-140 {
-  from { opacity: .18; transform: translateY(11px) scale(.88); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-#app-mount div[class*="wrapper_"][role="treeitem"][data-list-item-id^="guildsnav___"][data-obsidian-entry-side="left"]:hover > img[class*="icon_"] {
-  animation: obsidian-server-image-from-left-140 250ms cubic-bezier(.18,.82,.25,1) both !important;
-}
-#app-mount div[class*="wrapper_"][role="treeitem"][data-list-item-id^="guildsnav___"][data-obsidian-entry-side="right"]:hover > img[class*="icon_"] {
-  animation: obsidian-server-image-from-right-140 250ms cubic-bezier(.18,.82,.25,1) both !important;
-}
-#app-mount div[class*="wrapper_"][role="treeitem"][data-list-item-id^="guildsnav___"][data-obsidian-entry-side="top"]:hover > img[class*="icon_"] {
-  animation: obsidian-server-image-from-top-140 250ms cubic-bezier(.18,.82,.25,1) both !important;
-}
-#app-mount div[class*="wrapper_"][role="treeitem"][data-list-item-id^="guildsnav___"][data-obsidian-entry-side="bottom"]:hover > img[class*="icon_"] {
-  animation: obsidian-server-image-from-bottom-140 250ms cubic-bezier(.18,.82,.25,1) both !important;
+#app-mount svg[data-obsidian-server-outer="true"][data-obsidian-entry-side="bottom"]:hover {
+  animation: var(--obsidian-server-selected-animation, none), obsidian-server-enter-bottom-141 260ms cubic-bezier(.18,.82,.25,1) both !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #app-mount svg[data-obsidian-selected="true"] {
+  #app-mount svg[data-obsidian-server-outer="true"][data-obsidian-selected="true"] {
     animation: none !important;
-    --obsidian-server-rim-angle-140: 250deg;
+    --obsidian-server-rim-angle-141: 250deg;
   }
-  #app-mount div[class*="wrapper_"][role="treeitem"][data-list-item-id^="guildsnav___"] > img[class*="icon_"] {
+  #app-mount svg[data-obsidian-server-outer="true"] {
     animation: none !important;
+    transform: none !important;
   }
-}
+}\n

@@ -187,3 +187,8 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 - Adds contained hover motion for profile actions, tabs, game covers and badges. Every base state uses `transform: none`; hover transitions return to that exact state on pointer leave.
 - Entrance keyframes finish at identity / `transform: none`, so no persistent translation, rotation or scale remains after the animation.
 - Keeps profile scroll containers, drag handles, widget ordering and hit-area geometry untouched; honors reduced-motion preferences.
+
+## Version 1.4.27 — Full Profile transform cascade fix
+- Removes important base transform locks from Full Profile entrance targets so their dedicated keyframes can actually animate rotation and movement.
+- Keeps every entrance keyframe's final transform at `none`; hover states also transition back to their untransformed base.
+- Retains important transform / animation locks only inside the reduced-motion media query.

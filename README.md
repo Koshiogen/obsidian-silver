@@ -180,3 +180,10 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 - Styles only the DM user-context popout identified by `user-context-` item IDs with an opaque obsidian surface and readable silver labels / icons.
 - Adds a dedicated slim silver scrollbar with a brighter hover gleam, subtle section dividers and a restrained popout entrance.
 - Keeps destructive actions red, disabled actions muted, native scrolling and menu row geometry intact; reduced-motion is respected.
+
+## Version 1.4.26 — Full Profile motion suite
+- Adds a dedicated entrance sequence for the supplied Full Profile DOM: shell, header, banner, rotating avatar settle, avatar decoration, status, action buttons, profile frame and effect layer.
+- Adds staggered reveals for profile sections, tabs, connection rows and game/widget cards.
+- Adds contained hover motion for profile actions, tabs, game covers and badges. Every base state uses `transform: none`; hover transitions return to that exact state on pointer leave.
+- Entrance keyframes finish at identity / `transform: none`, so no persistent translation, rotation or scale remains after the animation.
+- Keeps profile scroll containers, drag handles, widget ordering and hit-area geometry untouched; honors reduced-motion preferences.

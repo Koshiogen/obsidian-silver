@@ -1438,3 +1438,227 @@ span.lineClamp1_MMUIw6[data-text-variant="body-md/medium"],
     transform: none !important;
   }
 }
+
+/* =========================================================================
+   OBSIDIAN SILVER 1.4.26 — FULL PROFILE MOTION SUITE
+   Targets the supplied profileContentInner_s3DB6Y DOM.
+   Every entrance keyframe ends at transform:none / filter:none / opacity:1.
+   Hover transforms are transient and transition back to the exact base state.
+   Native scroll, widget drag geometry and all hit areas remain unchanged.
+   ========================================================================= */
+
+/* Full profile shell: a short, centered arrival that settles to its exact base. */
+#app-mount .inner_P1YEjQ.profileContentInner_s3DB6Y {
+  transform: none !important;
+  transform-origin: 50% 18% !important;
+  animation: osFullProfileShellEnter 620ms cubic-bezier(.19,.78,.23,1) both !important;
+  will-change: transform, opacity;
+}
+
+/* Header and banner arrive in a slightly staggered silver reveal. */
+#app-mount .profileContentInner_s3DB6Y .profileHeader_s3DB6Y {
+  animation: osFullProfileHeaderEnter 680ms cubic-bezier(.2,.76,.24,1) 70ms both !important;
+  transform-origin: 50% 0;
+}
+#app-mount .profileContentInner_s3DB6Y .profileHeaderBannerContainer_s3DB6Y {
+  animation: osFullProfileBannerEnter 760ms cubic-bezier(.2,.76,.24,1) 100ms both !important;
+  transform-origin: 50% 0;
+}
+#app-mount .profileContentInner_s3DB6Y .profileHeaderBannerContainer_s3DB6Y .banner_vNEdYY {
+  animation: osFullProfileBannerTone 920ms ease-out 160ms both !important;
+}
+
+/* Avatar is allowed a small, one-shot rotation; final transform is none. */
+#app-mount .profileContentInner_s3DB6Y .avatar_WRLIGC.clickable_WRLIGC {
+  transform: none !important;
+  transform-origin: 50% 52%;
+  animation: osFullProfileAvatarEnter 820ms cubic-bezier(.16,.86,.22,1) 110ms both !important;
+  will-change: transform, opacity;
+}
+#app-mount .profileContentInner_s3DB6Y .avatarDecorationContainer_XpIUHy {
+  transform: none !important;
+  transform-origin: 50% 50%;
+  animation: osFullProfileDecorationEnter 940ms cubic-bezier(.2,.78,.24,1) 180ms both !important;
+}
+
+/* Custom status and identity lines rise independently without shifting layout. */
+#app-mount .profileContentInner_s3DB6Y .referenceContainer_rmCN9_,
+#app-mount .profileContentInner_s3DB6Y .container_rmCN9_.editable_rmCN9_,
+#app-mount .profileContentInner_s3DB6Y .usernameAndPronounsRow_C2XpHA {
+  animation: osFullProfileIdentityEnter 540ms cubic-bezier(.2,.78,.24,1) 190ms both !important;
+}
+#app-mount .profileContentInner_s3DB6Y .profileButtons_s3DB6Y {
+  animation: osFullProfileActionsEnter 600ms cubic-bezier(.2,.78,.24,1) 260ms both !important;
+  transform-origin: 50% 50%;
+}
+
+/* Decorative collectibles glow briefly, then return to their untouched state. */
+#app-mount .profileContentInner_s3DB6Y .profileEffects_ZjcCyW {
+  animation: osFullProfileEffectGlow 1.35s ease-out 360ms both !important;
+}
+#app-mount .profileContentInner_s3DB6Y .profileFrameContainer_v8co33 {
+  animation: osFullProfileFrameReveal 760ms cubic-bezier(.2,.78,.24,1) 230ms both !important;
+}
+
+/* Sections use a soft, sequential reveal. Their final transform is none. */
+#app-mount .profileContentInner_s3DB6Y .profileBody_s3DB6Y section.section_NcvRRg {
+  transform: none !important;
+  transform-origin: 50% 0;
+  animation: osFullProfileSectionEnter 560ms cubic-bezier(.2,.78,.24,1) both !important;
+}
+#app-mount .profileContentInner_s3DB6Y .profileBody_s3DB6Y section.section_NcvRRg:nth-of-type(1) { animation-delay: 170ms !important; }
+#app-mount .profileContentInner_s3DB6Y .profileBody_s3DB6Y section.section_NcvRRg:nth-of-type(2) { animation-delay: 225ms !important; }
+#app-mount .profileContentInner_s3DB6Y .profileBody_s3DB6Y section.section_NcvRRg:nth-of-type(3) { animation-delay: 280ms !important; }
+#app-mount .profileContentInner_s3DB6Y .profileBody_s3DB6Y section.section_NcvRRg:nth-of-type(4) { animation-delay: 335ms !important; }
+#app-mount .profileContentInner_s3DB6Y .profileBody_s3DB6Y section.section_NcvRRg:nth-of-type(5) { animation-delay: 390ms !important; }
+#app-mount .profileContentInner_s3DB6Y .profileBody_s3DB6Y section.section_NcvRRg:nth-of-type(n+6) { animation-delay: 445ms !important; }
+
+/* Full Profile tabs reveal one by one; the tab rail itself does not move. */
+#app-mount .profileContentInner_s3DB6Y .tabListScroller_y4ZEM5 .tabBarItem_y4ZEM5 {
+  transform: none !important;
+  transform-origin: 50% 100%;
+  animation: osFullProfileTabEnter 500ms cubic-bezier(.2,.78,.24,1) both !important;
+}
+#app-mount .profileContentInner_s3DB6Y .tabListScroller_y4ZEM5 .tabBarItem_y4ZEM5:nth-child(1) { animation-delay: 190ms !important; }
+#app-mount .profileContentInner_s3DB6Y .tabListScroller_y4ZEM5 .tabBarItem_y4ZEM5:nth-child(2) { animation-delay: 250ms !important; }
+#app-mount .profileContentInner_s3DB6Y .tabListScroller_y4ZEM5 .tabBarItem_y4ZEM5:nth-child(3) { animation-delay: 310ms !important; }
+
+/* Game / widget cards enter subtly. Drag handles and list geometry are untouched. */
+#app-mount .profileContentInner_s3DB6Y .card_2y0Mhw,
+#app-mount .profileContentInner_s3DB6Y .container_I0Hvcn {
+  transform: none !important;
+  animation: osFullProfileWidgetEnter 580ms cubic-bezier(.2,.78,.24,1) 300ms both !important;
+}
+#app-mount .profileContentInner_s3DB6Y .container_O2KI4e .connection_O2KI4e {
+  animation: osFullProfileConnectionEnter 520ms cubic-bezier(.2,.78,.24,1) both !important;
+}
+#app-mount .profileContentInner_s3DB6Y .container_O2KI4e .connection_O2KI4e:nth-child(1) { animation-delay: 260ms !important; }
+#app-mount .profileContentInner_s3DB6Y .container_O2KI4e .connection_O2KI4e:nth-child(2) { animation-delay: 315ms !important; }
+#app-mount .profileContentInner_s3DB6Y .container_O2KI4e .connection_O2KI4e:nth-child(3) { animation-delay: 370ms !important; }
+#app-mount .profileContentInner_s3DB6Y .container_O2KI4e .connection_O2KI4e:nth-child(n+4) { animation-delay: 425ms !important; }
+
+/* Hover micro-interactions: allowed to move / rotate, then return to none. */
+#app-mount .profileContentInner_s3DB6Y .profileButtons_s3DB6Y button:not(:disabled),
+#app-mount .profileContentInner_s3DB6Y .editButton_Pi_vdk button,
+#app-mount .profileContentInner_s3DB6Y .editButton_2IR9L0 button {
+  transform: none;
+  transform-origin: 50% 50%;
+  transition: transform 240ms cubic-bezier(.2,.78,.24,1), filter 220ms ease, box-shadow 240ms ease !important;
+}
+#app-mount .profileContentInner_s3DB6Y .profileButtons_s3DB6Y button:not(:disabled):hover,
+#app-mount .profileContentInner_s3DB6Y .editButton_Pi_vdk button:hover,
+#app-mount .profileContentInner_s3DB6Y .editButton_2IR9L0 button:hover {
+  transform: translateY(-2px) rotateX(5deg) !important;
+  filter: brightness(1.12) drop-shadow(0 5px 9px rgba(0,0,0,.22)) !important;
+}
+#app-mount .profileContentInner_s3DB6Y .tabListScroller_y4ZEM5 .tabBarItem_y4ZEM5 {
+  transition: transform 230ms cubic-bezier(.2,.78,.24,1), color 180ms ease, background-color 180ms ease !important;
+}
+#app-mount .profileContentInner_s3DB6Y .tabListScroller_y4ZEM5 .tabBarItem_y4ZEM5:hover {
+  transform: translateY(-2px) rotateX(4deg) !important;
+}
+#app-mount .profileContentInner_s3DB6Y .coverContainer_R0hw0B {
+  transform: none;
+  transform-origin: 50% 55%;
+  transition: transform 280ms cubic-bezier(.2,.78,.24,1), filter 240ms ease !important;
+}
+#app-mount .profileContentInner_s3DB6Y .coverContainer_R0hw0B:hover {
+  transform: translateY(-3px) rotate(-1.2deg) scale(1.025) !important;
+  filter: brightness(1.08) drop-shadow(0 7px 12px rgba(0,0,0,.28)) !important;
+}
+#app-mount .profileContentInner_s3DB6Y .container_IqWmhA .badge_IqWmhA {
+  transform: none;
+  transform-origin: center;
+  transition: transform 230ms cubic-bezier(.2,.78,.24,1), filter 220ms ease !important;
+}
+#app-mount .profileContentInner_s3DB6Y .container_IqWmhA a:hover .badge_IqWmhA {
+  transform: rotate(7deg) scale(1.08) !important;
+  filter: drop-shadow(0 2px 5px rgba(190,210,238,.22)) !important;
+}
+
+/* All entrance animations end at the identity state: no residual displacement. */
+@keyframes osFullProfileShellEnter {
+  from { opacity: 0; transform: translate3d(0, 13px, 0) scale(.988) rotateX(1.1deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes osFullProfileHeaderEnter {
+  from { opacity: 0; transform: translate3d(0, -8px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes osFullProfileBannerEnter {
+  from { opacity: .55; transform: translate3d(0, -10px, 0) rotateX(-3deg) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes osFullProfileBannerTone {
+  from { filter: brightness(.78) saturate(.78); }
+  to { filter: none; }
+}
+@keyframes osFullProfileAvatarEnter {
+  0% { opacity: 0; transform: translate3d(0, 9px, 0) rotate(-12deg) scale(.80); }
+  72% { opacity: 1; transform: translate3d(0, -2px, 0) rotate(2deg) scale(1.035); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes osFullProfileDecorationEnter {
+  from { opacity: .55; transform: rotate(-13deg) scale(.90); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes osFullProfileIdentityEnter {
+  from { opacity: 0; transform: translate3d(0, 7px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes osFullProfileActionsEnter {
+  from { opacity: 0; transform: translate3d(0, 9px, 0) rotateX(-8deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes osFullProfileEffectGlow {
+  0% { filter: brightness(.88) drop-shadow(0 0 0 rgba(190,210,238,0)); }
+  55% { filter: brightness(1.12) drop-shadow(0 0 11px rgba(190,210,238,.28)); }
+  100% { filter: none; }
+}
+@keyframes osFullProfileFrameReveal {
+  from { opacity: .62; filter: brightness(.8) drop-shadow(0 0 0 rgba(190,210,238,0)); }
+  to { opacity: 1; filter: none; }
+}
+@keyframes osFullProfileSectionEnter {
+  from { opacity: 0; transform: translate3d(0, 10px, 0) rotateX(-2deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes osFullProfileTabEnter {
+  from { opacity: 0; transform: translate3d(0, 7px, 0) rotateX(12deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes osFullProfileWidgetEnter {
+  from { opacity: 0; transform: translate3d(0, 9px, 0) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes osFullProfileConnectionEnter {
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Reduced motion disables this suite without changing profile layout or scroll. */
+@media (prefers-reduced-motion: reduce) {
+  #app-mount .inner_P1YEjQ.profileContentInner_s3DB6Y,
+  #app-mount .profileContentInner_s3DB6Y .profileHeader_s3DB6Y,
+  #app-mount .profileContentInner_s3DB6Y .profileHeaderBannerContainer_s3DB6Y,
+  #app-mount .profileContentInner_s3DB6Y .profileHeaderBannerContainer_s3DB6Y .banner_vNEdYY,
+  #app-mount .profileContentInner_s3DB6Y .avatar_WRLIGC.clickable_WRLIGC,
+  #app-mount .profileContentInner_s3DB6Y .avatarDecorationContainer_XpIUHy,
+  #app-mount .profileContentInner_s3DB6Y .referenceContainer_rmCN9_,
+  #app-mount .profileContentInner_s3DB6Y .container_rmCN9_.editable_rmCN9_,
+  #app-mount .profileContentInner_s3DB6Y .usernameAndPronounsRow_C2XpHA,
+  #app-mount .profileContentInner_s3DB6Y .profileButtons_s3DB6Y,
+  #app-mount .profileContentInner_s3DB6Y .profileEffects_ZjcCyW,
+  #app-mount .profileContentInner_s3DB6Y .profileFrameContainer_v8co33,
+  #app-mount .profileContentInner_s3DB6Y .profileBody_s3DB6Y section.section_NcvRRg,
+  #app-mount .profileContentInner_s3DB6Y .tabListScroller_y4ZEM5 .tabBarItem_y4ZEM5,
+  #app-mount .profileContentInner_s3DB6Y .card_2y0Mhw,
+  #app-mount .profileContentInner_s3DB6Y .container_I0Hvcn,
+  #app-mount .profileContentInner_s3DB6Y .container_O2KI4e .connection_O2KI4e {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+  }
+}

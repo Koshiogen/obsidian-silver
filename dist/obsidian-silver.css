@@ -2735,10 +2735,9 @@ span.lineClamp1_MMUIw6[data-text-variant="body-md/medium"],
 
 /* Full profile shell: a short, centered arrival that settles to its exact base. */
 #app-mount .inner_P1YEjQ.profileContentInner_s3DB6Y {
-  transform: none !important;
+  transform: none;
   transform-origin: 50% 18% !important;
   animation: osFullProfileShellEnter 620ms cubic-bezier(.19,.78,.23,1) both !important;
-  will-change: transform, opacity;
 }
 
 /* Header and banner arrive in a slightly staggered silver reveal. */
@@ -2756,13 +2755,12 @@ span.lineClamp1_MMUIw6[data-text-variant="body-md/medium"],
 
 /* Avatar is allowed a small, one-shot rotation; final transform is none. */
 #app-mount .profileContentInner_s3DB6Y .avatar_WRLIGC.clickable_WRLIGC {
-  transform: none !important;
+  transform: none;
   transform-origin: 50% 52%;
   animation: osFullProfileAvatarEnter 820ms cubic-bezier(.16,.86,.22,1) 110ms both !important;
-  will-change: transform, opacity;
 }
 #app-mount .profileContentInner_s3DB6Y .avatarDecorationContainer_XpIUHy {
-  transform: none !important;
+  transform: none;
   transform-origin: 50% 50%;
   animation: osFullProfileDecorationEnter 940ms cubic-bezier(.2,.78,.24,1) 180ms both !important;
 }
@@ -2788,7 +2786,7 @@ span.lineClamp1_MMUIw6[data-text-variant="body-md/medium"],
 
 /* Sections use a soft, sequential reveal. Their final transform is none. */
 #app-mount .profileContentInner_s3DB6Y .profileBody_s3DB6Y section.section_NcvRRg {
-  transform: none !important;
+  transform: none;
   transform-origin: 50% 0;
   animation: osFullProfileSectionEnter 560ms cubic-bezier(.2,.78,.24,1) both !important;
 }
@@ -2801,7 +2799,7 @@ span.lineClamp1_MMUIw6[data-text-variant="body-md/medium"],
 
 /* Full Profile tabs reveal one by one; the tab rail itself does not move. */
 #app-mount .profileContentInner_s3DB6Y .tabListScroller_y4ZEM5 .tabBarItem_y4ZEM5 {
-  transform: none !important;
+  transform: none;
   transform-origin: 50% 100%;
   animation: osFullProfileTabEnter 500ms cubic-bezier(.2,.78,.24,1) both !important;
 }
@@ -2812,7 +2810,7 @@ span.lineClamp1_MMUIw6[data-text-variant="body-md/medium"],
 /* Game / widget cards enter subtly. Drag handles and list geometry are untouched. */
 #app-mount .profileContentInner_s3DB6Y .card_2y0Mhw,
 #app-mount .profileContentInner_s3DB6Y .container_I0Hvcn {
-  transform: none !important;
+  transform: none;
   animation: osFullProfileWidgetEnter 580ms cubic-bezier(.2,.78,.24,1) 300ms both !important;
 }
 #app-mount .profileContentInner_s3DB6Y .container_O2KI4e .connection_O2KI4e {
@@ -2948,3 +2946,9 @@ span.lineClamp1_MMUIw6[data-text-variant="body-md/medium"],
     opacity: 1 !important;
   }
 }
+
+/* =========================================================================
+   OBSIDIAN SILVER 1.4.27 — PROFILE KEYFRAME CASCADE FIX
+   The normal transform base must remain overridable by entrance keyframes.
+   Reduced-motion retains important transform locks.
+   ========================================================================= */

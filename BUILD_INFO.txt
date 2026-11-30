@@ -1,5 +1,5 @@
 Obsidian Silver — ClearVision Edition
-Version: 1.4.26
+Version: 1.4.27
 Repository: https://github.com/Koshiogen/obsidian-silver
 GitHub Pages: https://koshiogen.github.io/obsidian-silver/
 Theme loader: Obsidian_Silver.theme.css
@@ -81,3 +81,6 @@ Version: 1.4.26
 Full Profile motion suite: dedicated entrance and staggered section/tab/widget reveals based on profileContentInner_s3DB6Y DOM.
 Transform guarantee: all entrance keyframes terminate at transform:none; base hover states use transform:none and transition back on pointer leave. Rotations are transient only.
 Scope: profile shell/header/banner/avatar/decoration/status/actions/sections/tabs/connections/widgets/frame/effects; scroll containers and drag geometry are not transformed. Reduced-motion supported.
+Version: 1.4.27
+Full Profile animation cascade: removed important base transform locks from entrance targets so rotation / movement keyframes are not blocked; final keyframe remains transform:none.
+Reduced motion: important transform and animation locks remain active only inside prefers-reduced-motion.

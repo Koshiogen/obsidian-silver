@@ -1,5 +1,5 @@
 Obsidian Silver — ClearVision Edition
-Version: 1.4.25
+Version: 1.4.26
 Repository: https://github.com/Koshiogen/obsidian-silver
 GitHub Pages: https://koshiogen.github.io/obsidian-silver/
 Theme loader: Obsidian_Silver.theme.css
@@ -77,3 +77,7 @@ Version: 1.4.25
 Reward CTA: restored dark text on the supplied View Reward / Claim Reward inner text structure; the existing light button face is preserved.
 DM context menu: scoped by user-context IDs; opaque obsidian background, silver readable text/icons, disabled state muted, destructive actions red.
 DM scrollbar: dedicated slim silver track/thumb with brighter hover gleam; one restrained menu entrance; native scrolling and row geometry preserved.
+Version: 1.4.26
+Full Profile motion suite: dedicated entrance and staggered section/tab/widget reveals based on profileContentInner_s3DB6Y DOM.
+Transform guarantee: all entrance keyframes terminate at transform:none; base hover states use transform:none and transition back on pointer leave. Rotations are transient only.
+Scope: profile shell/header/banner/avatar/decoration/status/actions/sections/tabs/connections/widgets/frame/effects; scroll containers and drag geometry are not transformed. Reduced-motion supported.

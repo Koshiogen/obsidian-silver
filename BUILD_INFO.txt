@@ -1,5 +1,5 @@
 Obsidian Silver — ClearVision Edition
-Version: 1.4.28
+Version: 1.4.29
 Repository: https://github.com/Koshiogen/obsidian-silver
 GitHub Pages: https://koshiogen.github.io/obsidian-silver/
 Theme loader: Obsidian_Silver.theme.css
@@ -88,3 +88,7 @@ Version: 1.4.28
 Composer autocomplete: scoped to autocomplete_ / autocomplete__ DOM families used by @ mention and : emoji suggestions; opaque obsidian surface, silver labels and metadata.
 Suggestion rows: inner surfaces cleared, selected / hover states use dark silver contrast; native emoji art, avatars, composer input and emoji picker are not restyled.
 Motion: short dedicated popup entrance; reduced-motion supported.
+Version: 1.4.29
+Composer autocomplete: exact CAMiwx selectors for user mentions (.base_CAMiwx / autocompleteRowContent) and emoji options (.clickable_CAMiwx.autocompleteRowVertical_CAMiwx[role=option]).
+Surface contrast: dark obsidian row paint, silver primary / secondary text, transparent inner emoji-row base and a selected / hover silver-blue plate.
+Motion: short row arrival plus a gentle bounce / settle on hover and selection; all bounce keyframes end at transform:none. Native avatar / emoji artwork preserved; reduced-motion supported.

@@ -2952,3 +2952,197 @@ span.lineClamp1_MMUIw6[data-text-variant="body-md/medium"],
    The normal transform base must remain overridable by entrance keyframes.
    Reduced-motion retains important transform locks.
    ========================================================================= */
+
+/* =========================================================================
+   OBSIDIAN SILVER 1.4.28 — @ MENTION / : EMOJI AUTOCOMPLETE SURFACE
+   Targets Discord's composer autocomplete popout only.
+   - Opaque obsidian panel and silver-readable suggestion text.
+   - Dark selected / hovered rows to prevent white-on-white contrast failure.
+   - Native emoji artwork, avatar images and composer input remain untouched.
+   ========================================================================= */
+
+/* Popup root: Discord's autocomplete_ / autocomplete__ class family. */
+#app-mount [class^="autocomplete_"],
+#app-mount [class*=" autocomplete_"],
+#app-mount [class^="autocomplete__"],
+#app-mount [class*=" autocomplete__"] {
+  color: #e7edf6 !important;
+  --text-normal: #e7edf6 !important;
+  --text-muted: #aab7c8 !important;
+  --header-primary: #f1f5fa !important;
+  --header-secondary: #b9c5d4 !important;
+  --interactive-normal: #dce5f1 !important;
+  --interactive-hover: #ffffff !important;
+  --interactive-active: #ffffff !important;
+  background-color: rgba(9, 14, 22, .985) !important;
+  background-image: linear-gradient(155deg, rgba(19, 27, 39, .995), rgba(7, 11, 18, .995)) !important;
+  color-scheme: dark !important;
+  border-color: rgba(193, 211, 235, .18) !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.065), 0 14px 34px rgba(0,0,0,.46) !important;
+}
+
+/* Discord sometimes nests a separately painted white result surface. */
+#app-mount [class^="autocomplete_"] :is(
+  [class*="autocompleteInner"], [class*="autocompleteContent"],
+  [class*="autocompleteResults"], [class*="autocompleteList"],
+  [role="listbox"]
+),
+#app-mount [class*=" autocomplete_"] :is(
+  [class*="autocompleteInner"], [class*="autocompleteContent"],
+  [class*="autocompleteResults"], [class*="autocompleteList"],
+  [role="listbox"]
+),
+#app-mount [class^="autocomplete__"] :is(
+  [class*="autocompleteInner"], [class*="autocompleteContent"],
+  [class*="autocompleteResults"], [class*="autocompleteList"],
+  [role="listbox"]
+),
+#app-mount [class*=" autocomplete__"] :is(
+  [class*="autocompleteInner"], [class*="autocompleteContent"],
+  [class*="autocompleteResults"], [class*="autocompleteList"],
+  [role="listbox"]
+) {
+  color: #e7edf6 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* Suggestion rows: mention users, channels, roles and emoji results. */
+#app-mount [class^="autocomplete_"] [role="option"],
+#app-mount [class*=" autocomplete_"] [role="option"],
+#app-mount [class^="autocomplete__"] [role="option"],
+#app-mount [class*=" autocomplete__"] [role="option"],
+#app-mount [class^="autocomplete_"] [class*="autocompleteRow_"],
+#app-mount [class*=" autocomplete_"] [class*="autocompleteRow_"],
+#app-mount [class^="autocomplete__"] [class*="autocompleteRow__"],
+#app-mount [class*=" autocomplete__"] [class*="autocompleteRow__"] {
+  color: #e7edf6 !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+  animation: none !important;
+  transition: color 160ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 190ms ease !important;
+}
+
+/* Every visible label inside the popup receives a consistent silver foreground. */
+#app-mount [class^="autocomplete_"] :is(
+  span, strong, em, label, [data-text-variant],
+  [class*="text"], [class*="name"], [class*="username"],
+  [class*="subtext"], [class*="description"], [class*="label"]
+),
+#app-mount [class*=" autocomplete_"] :is(
+  span, strong, em, label, [data-text-variant],
+  [class*="text"], [class*="name"], [class*="username"],
+  [class*="subtext"], [class*="description"], [class*="label"]
+),
+#app-mount [class^="autocomplete__"] :is(
+  span, strong, em, label, [data-text-variant],
+  [class*="text"], [class*="name"], [class*="username"],
+  [class*="subtext"], [class*="description"], [class*="label"]
+),
+#app-mount [class*=" autocomplete__"] :is(
+  span, strong, em, label, [data-text-variant],
+  [class*="text"], [class*="name"], [class*="username"],
+  [class*="subtext"], [class*="description"], [class*="label"]
+) {
+  color: #e7edf6 !important;
+  -webkit-text-fill-color: #e7edf6 !important;
+  text-shadow: none !important;
+  opacity: 1 !important;
+}
+
+/* Muted hint / secondary metadata stays softer but readable. */
+#app-mount [class^="autocomplete_"] :is(
+  [class*="subtext"], [class*="description"], [class*="secondary"], [class*="hint"]
+),
+#app-mount [class*=" autocomplete_"] :is(
+  [class*="subtext"], [class*="description"], [class*="secondary"], [class*="hint"]
+),
+#app-mount [class^="autocomplete__"] :is(
+  [class*="subtext"], [class*="description"], [class*="secondary"], [class*="hint"]
+),
+#app-mount [class*=" autocomplete__"] :is(
+  [class*="subtext"], [class*="description"], [class*="secondary"], [class*="hint"]
+) {
+  color: #aab7c8 !important;
+  -webkit-text-fill-color: #aab7c8 !important;
+}
+
+/* Icons follow the silver palette; native emoji / avatar images are not filtered. */
+#app-mount [class^="autocomplete_"] svg,
+#app-mount [class*=" autocomplete_"] svg,
+#app-mount [class^="autocomplete__"] svg,
+#app-mount [class*=" autocomplete__"] svg {
+  color: #cbd7e7 !important;
+  fill: currentColor !important;
+}
+#app-mount [class^="autocomplete_"] svg path,
+#app-mount [class*=" autocomplete_"] svg path,
+#app-mount [class^="autocomplete__"] svg path,
+#app-mount [class*=" autocomplete__"] svg path {
+  fill: currentColor !important;
+}
+
+/* Selected suggestion and hover use an obsidian-silver highlight, never white. */
+#app-mount [class^="autocomplete_"] [role="option"]:hover,
+#app-mount [class*=" autocomplete_"] [role="option"]:hover,
+#app-mount [class^="autocomplete__"] [role="option"]:hover,
+#app-mount [class*=" autocomplete__"] [role="option"]:hover,
+#app-mount [class^="autocomplete_"] [class*="autocompleteRow_"]:hover,
+#app-mount [class*=" autocomplete_"] [class*="autocompleteRow_"]:hover,
+#app-mount [class^="autocomplete__"] [class*="autocompleteRow__"]:hover,
+#app-mount [class*=" autocomplete__"] [class*="autocompleteRow__"]:hover {
+  color: #ffffff !important;
+  background: linear-gradient(105deg, rgba(155, 179, 211, .17), rgba(213, 227, 246, .10)) !important;
+  border-color: rgba(197, 215, 239, .16) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07) !important;
+  transform: none !important;
+  filter: none !important;
+  animation: none !important;
+}
+#app-mount [class^="autocomplete_"] [role="option"][aria-selected="true"],
+#app-mount [class*=" autocomplete_"] [role="option"][aria-selected="true"],
+#app-mount [class^="autocomplete__"] [role="option"][aria-selected="true"],
+#app-mount [class*=" autocomplete__"] [role="option"][aria-selected="true"],
+#app-mount [class^="autocomplete_"] [class*="selected_"],
+#app-mount [class*=" autocomplete_"] [class*="selected_"],
+#app-mount [class^="autocomplete__"] [class*="selected__"],
+#app-mount [class*=" autocomplete__"] [class*="selected__"] {
+  color: #ffffff !important;
+  background: linear-gradient(110deg, rgba(143, 170, 207, .25), rgba(207, 223, 245, .14)) !important;
+  border-color: rgba(207, 223, 245, .22) !important;
+  box-shadow: inset 2px 0 0 rgba(201, 220, 246, .68), inset 0 1px 0 rgba(255,255,255,.08) !important;
+  transform: none !important;
+  filter: none !important;
+  animation: none !important;
+}
+
+/* A small, dedicated entrance; it does not move individual suggestion rows. */
+#app-mount [class^="autocomplete_"],
+#app-mount [class^="autocomplete__"] {
+  animation: osComposerAutocompleteEnter 180ms cubic-bezier(.2,.72,.24,1) both !important;
+  transform-origin: top center !important;
+}
+@keyframes osComposerAutocompleteEnter {
+  from { opacity: .72; transform: translate3d(0, 5px, 0) scale(.992); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #app-mount [class^="autocomplete_"],
+  #app-mount [class*=" autocomplete_"],
+  #app-mount [class^="autocomplete__"],
+  #app-mount [class*=" autocomplete__"],
+  #app-mount [class^="autocomplete_"] *,
+  #app-mount [class^="autocomplete__"] * {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

@@ -192,3 +192,9 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 - Removes important base transform locks from Full Profile entrance targets so their dedicated keyframes can actually animate rotation and movement.
 - Keeps every entrance keyframe's final transform at `none`; hover states also transition back to their untransformed base.
 - Retains important transform / animation locks only inside the reduced-motion media query.
+
+## Version 1.4.28 — Composer autocomplete contrast repair
+- Targets the composer autocomplete class families used by Discord when typing `@` (mentions) and `:` (emoji suggestions).
+- Gives the popup an opaque obsidian surface, readable silver text / metadata and matching icon contrast.
+- Clears separately painted inner white surfaces and applies dark silver hover / selected states to suggestion rows.
+- Preserves native emoji images, avatars, picker controls and composer input; adds a short popup entrance and respects reduced-motion.

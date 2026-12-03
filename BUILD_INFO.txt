@@ -84,3 +84,7 @@ Scope: profile shell/header/banner/avatar/decoration/status/actions/sections/tab
 Version: 1.4.27
 Full Profile animation cascade: removed important base transform locks from entrance targets so rotation / movement keyframes are not blocked; final keyframe remains transform:none.
 Reduced motion: important transform and animation locks remain active only inside prefers-reduced-motion.
+Version: 1.4.28
+Composer autocomplete: scoped to autocomplete_ / autocomplete__ DOM families used by @ mention and : emoji suggestions; opaque obsidian surface, silver labels and metadata.
+Suggestion rows: inner surfaces cleared, selected / hover states use dark silver contrast; native emoji art, avatars, composer input and emoji picker are not restyled.
+Motion: short dedicated popup entrance; reduced-motion supported.

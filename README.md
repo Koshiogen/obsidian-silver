@@ -205,3 +205,9 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 - Clears the emoji option's inner base surface so it cannot repaint a pale strip over the dark row.
 - Adds a short arrival and a gentle hover / selected bounce. Every motion keyframe ends at `transform: none`, so rows return to their original position after animation.
 - Preserves native avatar and emoji art; reduced-motion disables movement while keeping contrast fixes.
+
+## Version 1.4.30 — CAMiwx autocomplete cascade and bounce repair
+- Uses the exact supplied `CAMiwx` DOM for user mention rows and emoji `role=option` rows.
+- Excludes `.autocompleteRow_CAMiwx` options from the generic global role=option lift / selected-pop rules so the dedicated bounce animation controls motion.
+- Removes the important base transform lock from the emoji option; arrival and bounce keyframes can now animate and terminate at `transform: none`.
+- Keeps the obsidian background, silver text, selected / hover plate and native avatar / emoji imagery.

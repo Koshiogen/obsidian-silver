@@ -1922,3 +1922,127 @@ span.lineClamp1_MMUIw6[data-text-variant="body-md/medium"],
     transform: none !important;
   }
 }
+
+/* =========================================================================
+   OBSIDIAN SILVER 1.4.32 — INDIVIDUAL AUTOCOMPLETE CARD FRAME
+   - Each @ mention / : emoji suggestion is an inset card, not a full-width strip.
+   - The outer row owns the border, surface and shadow; inner content stays clear.
+   - Hover / keyboard-selected cards animate as one unit and settle at transform:none.
+   ========================================================================= */
+
+/* @ mention: the suggestion's parent row becomes its own framed card. */
+#app-mount .autocompleteRow_CAMiwx:has(.base_CAMiwx .autocompleteRowContent_CAMiwx) {
+  box-sizing: border-box !important;
+  width: auto !important;
+  margin: 6px 10px !important;
+  padding: 3px !important;
+  border: 1px solid rgba(190, 211, 239, .24) !important;
+  border-radius: 15px !important;
+  background:
+    linear-gradient(145deg, rgba(24, 35, 51, .98), rgba(9, 15, 24, .99)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.075),
+    inset 0 0 0 1px rgba(4,8,14,.48),
+    0 7px 18px rgba(0,0,0,.28) !important;
+  isolation: isolate !important;
+  transform: none;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 220ms ease !important;
+}
+
+/* The inner base is now only content; the outer row draws the separate frame. */
+#app-mount .autocompleteRow_CAMiwx:has(.base_CAMiwx .autocompleteRowContent_CAMiwx) .base_CAMiwx {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 7px 10px !important;
+  border: 0 !important;
+  border-radius: 11px !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  animation: none !important;
+  transform: none;
+}
+
+/* The emoji result is also an inset card, matching the @ mention frame. */
+#app-mount .clickable_CAMiwx.autocompleteRowVertical_CAMiwx.autocompleteRow_CAMiwx[role="option"],
+#app-mount .clickable_CAMiwx.autocompleteRowVerticalSmall_CAMiwx.autocompleteRow_CAMiwx[role="option"] {
+  box-sizing: border-box !important;
+  width: auto !important;
+  margin: 5px 10px !important;
+  padding: 3px !important;
+  border: 1px solid rgba(190, 211, 239, .22) !important;
+  border-radius: 15px !important;
+  background: linear-gradient(145deg, rgba(24, 35, 51, .98), rgba(9, 15, 24, .99)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.075),
+    inset 0 0 0 1px rgba(4,8,14,.48),
+    0 7px 18px rgba(0,0,0,.26) !important;
+  transform: none;
+}
+
+/* Give the card a clear silver rim and contained fill when hovered / selected. */
+#app-mount .autocompleteRow_CAMiwx:has(.base_CAMiwx .autocompleteRowContent_CAMiwx):hover,
+#app-mount .autocompleteRow_CAMiwx:has(.base_CAMiwx .autocompleteRowContent_CAMiwx)[aria-selected="true"],
+#app-mount .autocompleteRow_CAMiwx:has(.base_CAMiwx .autocompleteRowContent_CAMiwx):focus-visible,
+#app-mount .clickable_CAMiwx.autocompleteRowVertical_CAMiwx.autocompleteRow_CAMiwx[role="option"]:hover,
+#app-mount .clickable_CAMiwx.autocompleteRowVerticalSmall_CAMiwx.autocompleteRow_CAMiwx[role="option"]:hover,
+#app-mount .clickable_CAMiwx.autocompleteRowVertical_CAMiwx.autocompleteRow_CAMiwx[role="option"][aria-selected="true"],
+#app-mount .clickable_CAMiwx.autocompleteRowVerticalSmall_CAMiwx.autocompleteRow_CAMiwx[role="option"][aria-selected="true"] {
+  border-color: rgba(211, 228, 249, .48) !important;
+  background:
+    linear-gradient(145deg, rgba(54, 72, 96, .98), rgba(18, 28, 42, .99)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.13),
+    inset 0 0 0 1px rgba(198, 219, 245, .10),
+    0 8px 22px rgba(0,0,0,.34),
+    0 0 0 1px rgba(183, 207, 237, .08) !important;
+}
+
+/* The arrow-key-selected card moves as a whole; its inner content stays anchored. */
+#app-mount .autocompleteRow_CAMiwx:has(.base_CAMiwx .autocompleteRowContent_CAMiwx)[aria-selected="true"],
+#app-mount .autocompleteRow_CAMiwx:has(.base_CAMiwx .autocompleteRowContent_CAMiwx):focus-visible,
+#app-mount .clickable_CAMiwx.autocompleteRowVertical_CAMiwx.autocompleteRow_CAMiwx[role="option"][aria-selected="true"],
+#app-mount .clickable_CAMiwx.autocompleteRowVerticalSmall_CAMiwx.autocompleteRow_CAMiwx[role="option"][aria-selected="true"] {
+  animation: osAutocompleteCardKeyboard432 520ms cubic-bezier(.18,.82,.24,1) both !important;
+}
+
+/* Pointer hover gets a shorter, softer card response. */
+#app-mount .autocompleteRow_CAMiwx:has(.base_CAMiwx .autocompleteRowContent_CAMiwx):hover:not([aria-selected="true"]),
+#app-mount .clickable_CAMiwx.autocompleteRowVertical_CAMiwx.autocompleteRow_CAMiwx[role="option"]:hover:not([aria-selected="true"]),
+#app-mount .clickable_CAMiwx.autocompleteRowVerticalSmall_CAMiwx.autocompleteRow_CAMiwx[role="option"]:hover:not([aria-selected="true"]) {
+  animation: osAutocompleteCardHover432 360ms cubic-bezier(.2,.78,.24,1) both !important;
+}
+
+@keyframes osAutocompleteCardKeyboard432 {
+  0% { transform: none; }
+  24% { transform: translate3d(0, -4px, 0) rotate(-.28deg) scale(1.008); }
+  48% { transform: translate3d(0, 1.5px, 0) rotate(.16deg) scale(.998); }
+  72% { transform: translate3d(0, -1px, 0) rotate(-.08deg) scale(1.002); }
+  100% { transform: none; }
+}
+@keyframes osAutocompleteCardHover432 {
+  0% { transform: none; }
+  45% { transform: translate3d(0, -2px, 0) rotate(-.16deg) scale(1.004); }
+  78% { transform: translate3d(0, .5px, 0) rotate(.06deg) scale(.999); }
+  100% { transform: none; }
+}
+
+/* The card frame remains a stable hit area under reduced-motion settings. */
+@media (prefers-reduced-motion: reduce) {
+  #app-mount .autocompleteRow_CAMiwx:has(.base_CAMiwx .autocompleteRowContent_CAMiwx),
+  #app-mount .clickable_CAMiwx.autocompleteRowVertical_CAMiwx.autocompleteRow_CAMiwx[role="option"],
+  #app-mount .clickable_CAMiwx.autocompleteRowVerticalSmall_CAMiwx.autocompleteRow_CAMiwx[role="option"] {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+  #app-mount .autocompleteRow_CAMiwx:has(.base_CAMiwx .autocompleteRowContent_CAMiwx) .base_CAMiwx {
+    animation: none !important;
+    transform: none !important;
+  }
+}

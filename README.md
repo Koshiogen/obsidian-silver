@@ -198,3 +198,10 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 - Gives the popup an opaque obsidian surface, readable silver text / metadata and matching icon contrast.
 - Clears separately painted inner white surfaces and applies dark silver hover / selected states to suggestion rows.
 - Preserves native emoji images, avatars, picker controls and composer input; adds a short popup entrance and respects reduced-motion.
+
+## Version 1.4.29 — Exact composer @ / : suggestion surfaces
+- Replaces the guessed autocomplete class-family targeting with the exact `CAMiwx` DOM supplied for user mentions and emoji suggestions.
+- Gives `.base_CAMiwx` mention rows and `.clickable_CAMiwx.autocompleteRow...` emoji options opaque obsidian backgrounds and readable silver text.
+- Clears the emoji option's inner base surface so it cannot repaint a pale strip over the dark row.
+- Adds a short arrival and a gentle hover / selected bounce. Every motion keyframe ends at `transform: none`, so rows return to their original position after animation.
+- Preserves native avatar and emoji art; reduced-motion disables movement while keeping contrast fixes.

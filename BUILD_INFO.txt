@@ -1,5 +1,5 @@
 Obsidian Silver — ClearVision Edition
-Version: 1.4.27
+Version: 1.4.28
 Repository: https://github.com/Koshiogen/obsidian-silver
 GitHub Pages: https://koshiogen.github.io/obsidian-silver/
 Theme loader: Obsidian_Silver.theme.css

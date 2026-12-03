@@ -217,3 +217,9 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 - For user mentions, animates the outer `autocompleteRow_CAMiwx` selection's inner `.base_CAMiwx` surface; for emoji, animates the exact `clickable_CAMiwx` option.
 - Separates keyboard-selected bounce from pointer-hover motion. The selected row receives a stronger two-beat settle; hover keeps a gentler motion.
 - All motion ends at `transform: none`; the existing exclusion from generic global `role=option` transforms remains.
+
+## Version 1.4.32 — Individual framed autocomplete cards
+- Gives each user-mention suggestion its own inset card frame using the outer `autocompleteRow_CAMiwx` wrapper, rather than painting a full-width bar on the inner `.base_CAMiwx`.
+- Matches emoji suggestion options to the same individual-card treatment: side gutters, rounded silver rim, dark obsidian face and contained shadow.
+- The outer card owns hover / selected styling and the keyboard bounce; its inner mention content stays clear and anchored.
+- Card motion keyframes settle at `transform: none`, preserving original positions after the animation; reduced-motion remains supported.

@@ -1,5 +1,5 @@
 Obsidian Silver — ClearVision Edition
-Version: 1.4.31
+Version: 1.4.32
 Repository: https://github.com/Koshiogen/obsidian-silver
 GitHub Pages: https://koshiogen.github.io/obsidian-silver/
 Theme loader: Obsidian_Silver.theme.css
@@ -99,3 +99,7 @@ Exact surfaces: base_CAMiwx mention content and clickable_CAMiwx autocompleteRow
 Version: 1.4.31
 Composer autocomplete keyboard motion: arrow-key selection triggers a stronger bounce via aria-selected=true / focus-visible on the outer autocompleteRow_CAMiwx. Mention rows animate their base_CAMiwx inner surface; emoji rows animate the exact clickable_CAMiwx role=option.
 Motion separation: selected keyboard bounce is distinct from pointer hover motion; all keyframes finish at transform:none. Generic role=option movement remains excluded for autocomplete rows.
+Version: 1.4.32
+Composer suggestion layout: each @ mention uses an inset outer autocompleteRow_CAMiwx card frame; inner base_CAMiwx is transparent content only. Emoji options use matching individual inset cards.
+Frame treatment: separated margins, rounded silver rim, obsidian face, subtle outer shadow and contained selected / hover states.
+Motion: keyboard-selected and pointer-hover animations run on the outer card, with every keyframe ending at transform:none; reduced-motion supported.

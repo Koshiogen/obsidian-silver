@@ -211,3 +211,9 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 - Excludes `.autocompleteRow_CAMiwx` options from the generic global role=option lift / selected-pop rules so the dedicated bounce animation controls motion.
 - Removes the important base transform lock from the emoji option; arrival and bounce keyframes can now animate and terminate at `transform: none`.
 - Keeps the obsidian background, silver text, selected / hover plate and native avatar / emoji imagery.
+
+## Version 1.4.31 — Keyboard navigation bounce for composer autocomplete
+- Adds a dedicated bounce trigger to the actual selected autocomplete row (`aria-selected="true"`) and focus-visible state, so Arrow Up / Arrow Down selection changes animate without requiring pointer hover.
+- For user mentions, animates the outer `autocompleteRow_CAMiwx` selection's inner `.base_CAMiwx` surface; for emoji, animates the exact `clickable_CAMiwx` option.
+- Separates keyboard-selected bounce from pointer-hover motion. The selected row receives a stronger two-beat settle; hover keeps a gentler motion.
+- All motion ends at `transform: none`; the existing exclusion from generic global `role=option` transforms remains.

@@ -1862,131 +1862,59 @@ span.lineClamp1_MMUIw6[data-text-variant="body-md/medium"],
 }
 
 /* =========================================================================
-   OBSIDIAN SILVER 1.4.30 — EXACT @ MENTION / : EMOJI SUGGESTION MOTION
-   Exact DOM supplied by the user: CAMiwx row components.
-   - Opaque obsidian surfaces; bright silver primary / muted secondary labels.
-   - Generic role=option lift / pop is excluded in source 02 for this row.
-   - Hover and selected bounce is custom; each keyframe settles to transform:none.
-   - Native emoji and avatar artwork remains untouched.
+   OBSIDIAN SILVER 1.4.31 — KEYBOARD NAVIGATION BOUNCE
+   - Trigger bounce on the actual selected autocomplete row after Arrow Up/Down.
+   - For @ mentions, animate the outer row and its base_CAMiwx visual surface.
+   - For : emoji, animate the focused / aria-selected option row itself.
+   - Keep hover motion separate; every animation settles at transform:none.
    ========================================================================= */
 
-/* @ user suggestion: its visible surface is the supplied base_CAMiwx node. */
-#app-mount .base_CAMiwx:has(.autocompleteRowContent_CAMiwx) {
-  color: #e7edf6 !important;
-  background: linear-gradient(112deg, rgba(18, 27, 40, .99), rgba(8, 13, 21, .99)) !important;
-  background-color: #0b111b !important;
-  border: 1px solid rgba(192, 211, 237, .16) !important;
-  border-radius: 9px !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.055), 0 3px 10px rgba(0,0,0,.20) !important;
-  transform: none;
-  transition: background-color 180ms ease, border-color 180ms ease, box-shadow 200ms ease !important;
-  animation: osComposerSuggestionArrive430 360ms cubic-bezier(.2,.76,.24,1) both !important;
+/* @ mention: the selected state lives on the outer autocomplete row. */
+#app-mount .autocompleteRow_CAMiwx[aria-selected="true"] .base_CAMiwx,
+#app-mount .autocompleteRow_CAMiwx:focus .base_CAMiwx,
+#app-mount .autocompleteRow_CAMiwx:focus-visible .base_CAMiwx,
+#app-mount [role="option"].autocompleteRow_CAMiwx[aria-selected="true"] .base_CAMiwx {
+  animation: osComposerKeyboardStep431 460ms cubic-bezier(.18,.82,.24,1) both !important;
 }
 
-/* User display name and username from the supplied mention row. */
-#app-mount .base_CAMiwx .autocompleteRowContent_CAMiwx,
-#app-mount .base_CAMiwx .autocompleteRowContentPrimary_CAMiwx,
-#app-mount .base_CAMiwx .autocompleteRowContentSecondary_CAMiwx {
-  color: #e7edf6 !important;
-  background: transparent !important;
-  background-color: transparent !important;
-}
-#app-mount .base_CAMiwx .autocompleteRowHeading_CAMiwx {
-  color: #f0f4fa !important;
-  -webkit-text-fill-color: #f0f4fa !important;
-  text-shadow: none !important;
-  font-weight: 600 !important;
-}
-#app-mount .base_CAMiwx .autocompleteRowContentSecondary_CAMiwx {
-  color: #aebbd0 !important;
-  -webkit-text-fill-color: #aebbd0 !important;
-  text-shadow: none !important;
-}
-
-/* Emoji suggestion: exact clickable option structure from the supplied DOM. */
-#app-mount .clickable_CAMiwx.autocompleteRowVertical_CAMiwx.autocompleteRow_CAMiwx[role="option"],
-#app-mount .clickable_CAMiwx.autocompleteRowVerticalSmall_CAMiwx.autocompleteRow_CAMiwx[role="option"] {
-  color: #e7edf6 !important;
-  background: linear-gradient(112deg, rgba(18, 27, 40, .99), rgba(8, 13, 21, .99)) !important;
-  background-color: #0b111b !important;
-  border: 1px solid rgba(192, 211, 237, .16) !important;
-  border-radius: 9px !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.055), 0 3px 10px rgba(0,0,0,.20) !important;
-  opacity: 1 !important;
-  transform: none;
+/* : emoji: arrow-key navigation changes aria-selected on this exact option. */
+#app-mount .clickable_CAMiwx.autocompleteRowVertical_CAMiwx.autocompleteRow_CAMiwx[role="option"][aria-selected="true"],
+#app-mount .clickable_CAMiwx.autocompleteRowVerticalSmall_CAMiwx.autocompleteRow_CAMiwx[role="option"][aria-selected="true"],
+#app-mount .clickable_CAMiwx.autocompleteRowVertical_CAMiwx.autocompleteRow_CAMiwx[role="option"]:focus-visible,
+#app-mount .clickable_CAMiwx.autocompleteRowVerticalSmall_CAMiwx.autocompleteRow_CAMiwx[role="option"]:focus-visible {
+  animation: osComposerKeyboardStep431 460ms cubic-bezier(.18,.82,.24,1) both !important;
   filter: none !important;
-  animation: osComposerSuggestionArrive430 360ms cubic-bezier(.2,.76,.24,1) both !important;
-  transition: background-color 180ms ease, border-color 180ms ease, box-shadow 200ms ease !important;
 }
 
-/* Do not let the inner emoji row repaint a pale surface over the dark option. */
-#app-mount .clickable_CAMiwx.autocompleteRowVertical_CAMiwx.autocompleteRow_CAMiwx[role="option"] .base_CAMiwx,
-#app-mount .clickable_CAMiwx.autocompleteRowVerticalSmall_CAMiwx.autocompleteRow_CAMiwx[role="option"] .base_CAMiwx {
-  color: #e7edf6 !important;
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: none !important;
-  box-shadow: none !important;
-}
-
-/* Emoji shortcode / visible result label. */
-#app-mount .clickable_CAMiwx.autocompleteRowVertical_CAMiwx.autocompleteRow_CAMiwx[role="option"] .autocompleteRowHeading_CAMiwx,
-#app-mount .clickable_CAMiwx.autocompleteRowVerticalSmall_CAMiwx.autocompleteRow_CAMiwx[role="option"] .autocompleteRowHeading_CAMiwx {
-  color: #f0f4fa !important;
-  -webkit-text-fill-color: #f0f4fa !important;
-  text-shadow: none !important;
-}
-
-/* Silver-blue selected and hover plate, with no generic global transform. */
+/* Hover keeps its own gentler motion; keyboard-selected state above wins when both apply. */
 #app-mount .base_CAMiwx:has(.autocompleteRowContent_CAMiwx):hover,
-#app-mount .clickable_CAMiwx.autocompleteRowVertical_CAMiwx.autocompleteRow_CAMiwx[role="option"]:hover,
-#app-mount .clickable_CAMiwx.autocompleteRowVerticalSmall_CAMiwx.autocompleteRow_CAMiwx[role="option"]:hover,
-#app-mount .clickable_CAMiwx.autocompleteRowVertical_CAMiwx.autocompleteRow_CAMiwx[role="option"][aria-selected="true"],
-#app-mount .clickable_CAMiwx.autocompleteRowVerticalSmall_CAMiwx.autocompleteRow_CAMiwx[role="option"][aria-selected="true"] {
-  color: #ffffff !important;
-  background: linear-gradient(110deg, rgba(133, 161, 199, .27), rgba(205, 221, 242, .16)) !important;
-  background-color: rgba(43, 58, 78, .96) !important;
-  border-color: rgba(205, 222, 246, .28) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.10), inset 0 0 0 1px rgba(190, 211, 239, .08), 0 4px 12px rgba(0,0,0,.22) !important;
-}
-#app-mount .base_CAMiwx:has(.autocompleteRowContent_CAMiwx):hover .autocompleteRowContent_CAMiwx {
-  background: transparent !important;
+#app-mount .clickable_CAMiwx.autocompleteRowVertical_CAMiwx.autocompleteRow_CAMiwx[role="option"]:hover:not([aria-selected="true"]),
+#app-mount .clickable_CAMiwx.autocompleteRowVerticalSmall_CAMiwx.autocompleteRow_CAMiwx[role="option"]:hover:not([aria-selected="true"]) {
+  animation: osComposerSuggestionHover431 360ms cubic-bezier(.2,.78,.24,1) both !important;
 }
 
-/* A compact bounce / settle on hover and when an emoji result is selected. */
-#app-mount .base_CAMiwx:has(.autocompleteRowContent_CAMiwx):hover,
-#app-mount .clickable_CAMiwx.autocompleteRowVertical_CAMiwx.autocompleteRow_CAMiwx[role="option"]:hover,
-#app-mount .clickable_CAMiwx.autocompleteRowVerticalSmall_CAMiwx.autocompleteRow_CAMiwx[role="option"]:hover {
-  animation: osComposerSuggestionBounce430 520ms cubic-bezier(.2,.78,.24,1) both !important;
+/* Distinct, visible two-beat bounce. Final frame is exactly the base position. */
+@keyframes osComposerKeyboardStep431 {
+  0%   { transform: none; }
+  22%  { transform: translate3d(0, -5px, 0) rotate(-.55deg) scale(1.018); }
+  44%  { transform: translate3d(0, 2px, 0) rotate(.32deg) scale(.995); }
+  68%  { transform: translate3d(0, -2px, 0) rotate(-.18deg) scale(1.008); }
+  84%  { transform: translate3d(0, 1px, 0) rotate(.08deg) scale(.999); }
+  100% { transform: none; }
 }
-#app-mount .clickable_CAMiwx.autocompleteRowVertical_CAMiwx.autocompleteRow_CAMiwx[role="option"][aria-selected="true"],
-#app-mount .clickable_CAMiwx.autocompleteRowVerticalSmall_CAMiwx.autocompleteRow_CAMiwx[role="option"][aria-selected="true"] {
-  animation: osComposerSuggestionBounce430 560ms cubic-bezier(.2,.78,.24,1) both !important;
-}
-
-@keyframes osComposerSuggestionArrive430 {
-  0% { opacity: 0; transform: translate3d(0, 6px, 0) scale(.985); }
-  72% { opacity: 1; transform: translate3d(0, -1px, 0) scale(1.004); }
-  100% { opacity: 1; transform: none; }
-}
-@keyframes osComposerSuggestionBounce430 {
-  0% { transform: none; }
-  24% { transform: translate3d(0, -3px, 0) rotate(-.35deg) scale(1.012); }
-  48% { transform: translate3d(0, 1px, 0) rotate(.2deg) scale(.997); }
-  72% { transform: translate3d(0, -1px, 0) rotate(-.1deg) scale(1.003); }
+@keyframes osComposerSuggestionHover431 {
+  0%   { transform: none; }
+  42%  { transform: translate3d(0, -2px, 0) rotate(-.22deg) scale(1.006); }
+  76%  { transform: translate3d(0, 1px, 0) rotate(.10deg) scale(.998); }
   100% { transform: none; }
 }
 
-/* Keep native emoji and avatar artwork unfiltered and at their original size. */
-#app-mount .base_CAMiwx .autocompleteRowIcon_CAMiwx img,
-#app-mount .clickable_CAMiwx.autocompleteRowVertical_CAMiwx.autocompleteRow_CAMiwx[role="option"] .emojiImage_CAMiwx {
-  filter: none !important;
-  transform: none !important;
-}
-
-/* Preserve contrast but stop motion when requested by the OS. */
+/* Preserve reduced-motion access settings. */
 @media (prefers-reduced-motion: reduce) {
-  #app-mount .base_CAMiwx:has(.autocompleteRowContent_CAMiwx),
+  #app-mount .autocompleteRow_CAMiwx[aria-selected="true"] .base_CAMiwx,
+  #app-mount .autocompleteRow_CAMiwx:focus .base_CAMiwx,
+  #app-mount .autocompleteRow_CAMiwx:focus-visible .base_CAMiwx,
+  #app-mount [role="option"].autocompleteRow_CAMiwx[aria-selected="true"],
   #app-mount .clickable_CAMiwx.autocompleteRowVertical_CAMiwx.autocompleteRow_CAMiwx[role="option"],
   #app-mount .clickable_CAMiwx.autocompleteRowVerticalSmall_CAMiwx.autocompleteRow_CAMiwx[role="option"] {
     animation: none !important;

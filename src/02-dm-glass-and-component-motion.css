@@ -91,7 +91,7 @@
       menu items, pills, checkboxes/radios and focusable inputs. */
 #app-mount [role="tab"],
 #app-mount [role="menuitem"]:not([id^="guild-header-popout-"]),
-#app-mount [role="option"],
+#app-mount [role="option"]:not(.autocompleteRow_CAMiwx),
 #app-mount [role="combobox"],
 #app-mount [role="checkbox"],
 #app-mount [role="radio"],
@@ -107,7 +107,7 @@
 
 #app-mount [role="tab"]:hover,
 #app-mount [role="menuitem"]:not([id^="guild-header-popout-"]):hover,
-#app-mount [role="option"]:hover,
+#app-mount [role="option"]:not(.autocompleteRow_CAMiwx):hover,
 #app-mount [role="combobox"]:hover,
 #app-mount [role="checkbox"]:hover,
 #app-mount [role="radio"]:hover,
@@ -121,7 +121,7 @@
 }
 
 #app-mount [role="tab"][aria-selected="true"],
-#app-mount [role="option"][aria-selected="true"],
+#app-mount [role="option"]:not(.autocompleteRow_CAMiwx)[aria-selected="true"],
 #app-mount [role="checkbox"][aria-checked="true"],
 #app-mount [role="radio"][aria-checked="true"],
 #app-mount [role="switch"][aria-checked="true"],
@@ -316,7 +316,7 @@
 }
 
 #app-mount [role="tab"][aria-selected="true"],
-#app-mount [role="option"][aria-selected="true"] {
+#app-mount [role="option"]:not(.autocompleteRow_CAMiwx)[aria-selected="true"] {
   background-image: linear-gradient(135deg, rgba(237,244,252,.11), rgba(237,244,252,.04)) !important;
   background-size: 100% 100% !important;
   background-position: 50% 50% !important;

@@ -1862,15 +1862,15 @@ span.lineClamp1_MMUIw6[data-text-variant="body-md/medium"],
 }
 
 /* =========================================================================
-   OBSIDIAN SILVER 1.4.29 — EXACT @ MENTION / : EMOJI SUGGESTION FIX
+   OBSIDIAN SILVER 1.4.30 — EXACT @ MENTION / : EMOJI SUGGESTION MOTION
    Exact DOM supplied by the user: CAMiwx row components.
-   - Opaque obsidian row surfaces; silver readable labels / secondary text.
-   - Selected and hovered rows get a contained silver highlight.
-   - A small bounce / settle motion ends at transform:none every time.
-   - Emoji artwork and avatar artwork stay native and unfiltered.
+   - Opaque obsidian surfaces; bright silver primary / muted secondary labels.
+   - Generic role=option lift / pop is excluded in source 02 for this row.
+   - Hover and selected bounce is custom; each keyframe settles to transform:none.
+   - Native emoji and avatar artwork remains untouched.
    ========================================================================= */
 
-/* The shared inner surface used by @ user mention suggestions. */
+/* @ user suggestion: its visible surface is the supplied base_CAMiwx node. */
 #app-mount .base_CAMiwx:has(.autocompleteRowContent_CAMiwx) {
   color: #e7edf6 !important;
   background: linear-gradient(112deg, rgba(18, 27, 40, .99), rgba(8, 13, 21, .99)) !important;
@@ -1878,15 +1878,18 @@ span.lineClamp1_MMUIw6[data-text-variant="body-md/medium"],
   border: 1px solid rgba(192, 211, 237, .16) !important;
   border-radius: 9px !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.055), 0 3px 10px rgba(0,0,0,.20) !important;
+  transform: none;
   transition: background-color 180ms ease, border-color 180ms ease, box-shadow 200ms ease !important;
-  animation: osComposerSuggestionArrive429 360ms cubic-bezier(.2,.76,.24,1) both !important;
+  animation: osComposerSuggestionArrive430 360ms cubic-bezier(.2,.76,.24,1) both !important;
 }
 
-/* User / channel mention labels. Inline Discord color tokens are overridden. */
+/* User display name and username from the supplied mention row. */
 #app-mount .base_CAMiwx .autocompleteRowContent_CAMiwx,
 #app-mount .base_CAMiwx .autocompleteRowContentPrimary_CAMiwx,
 #app-mount .base_CAMiwx .autocompleteRowContentSecondary_CAMiwx {
   color: #e7edf6 !important;
+  background: transparent !important;
+  background-color: transparent !important;
 }
 #app-mount .base_CAMiwx .autocompleteRowHeading_CAMiwx {
   color: #f0f4fa !important;
@@ -1900,7 +1903,7 @@ span.lineClamp1_MMUIw6[data-text-variant="body-md/medium"],
   text-shadow: none !important;
 }
 
-/* Emoji suggestion rows: exact outer role=option from the supplied DOM. */
+/* Emoji suggestion: exact clickable option structure from the supplied DOM. */
 #app-mount .clickable_CAMiwx.autocompleteRowVertical_CAMiwx.autocompleteRow_CAMiwx[role="option"],
 #app-mount .clickable_CAMiwx.autocompleteRowVerticalSmall_CAMiwx.autocompleteRow_CAMiwx[role="option"] {
   color: #e7edf6 !important;
@@ -1910,13 +1913,13 @@ span.lineClamp1_MMUIw6[data-text-variant="body-md/medium"],
   border-radius: 9px !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.055), 0 3px 10px rgba(0,0,0,.20) !important;
   opacity: 1 !important;
-  transform: none !important;
+  transform: none;
   filter: none !important;
-  animation: osComposerSuggestionArrive429 360ms cubic-bezier(.2,.76,.24,1) both !important;
+  animation: osComposerSuggestionArrive430 360ms cubic-bezier(.2,.76,.24,1) both !important;
   transition: background-color 180ms ease, border-color 180ms ease, box-shadow 200ms ease !important;
 }
 
-/* The base child must not repaint a pale plate over the dark emoji row. */
+/* Do not let the inner emoji row repaint a pale surface over the dark option. */
 #app-mount .clickable_CAMiwx.autocompleteRowVertical_CAMiwx.autocompleteRow_CAMiwx[role="option"] .base_CAMiwx,
 #app-mount .clickable_CAMiwx.autocompleteRowVerticalSmall_CAMiwx.autocompleteRow_CAMiwx[role="option"] .base_CAMiwx {
   color: #e7edf6 !important;
@@ -1926,7 +1929,7 @@ span.lineClamp1_MMUIw6[data-text-variant="body-md/medium"],
   box-shadow: none !important;
 }
 
-/* Emoji name and other visible suggestion text. */
+/* Emoji shortcode / visible result label. */
 #app-mount .clickable_CAMiwx.autocompleteRowVertical_CAMiwx.autocompleteRow_CAMiwx[role="option"] .autocompleteRowHeading_CAMiwx,
 #app-mount .clickable_CAMiwx.autocompleteRowVerticalSmall_CAMiwx.autocompleteRow_CAMiwx[role="option"] .autocompleteRowHeading_CAMiwx {
   color: #f0f4fa !important;
@@ -1934,7 +1937,7 @@ span.lineClamp1_MMUIw6[data-text-variant="body-md/medium"],
   text-shadow: none !important;
 }
 
-/* Selected and hovered suggestions get a silver plate without row displacement. */
+/* Silver-blue selected and hover plate, with no generic global transform. */
 #app-mount .base_CAMiwx:has(.autocompleteRowContent_CAMiwx):hover,
 #app-mount .clickable_CAMiwx.autocompleteRowVertical_CAMiwx.autocompleteRow_CAMiwx[role="option"]:hover,
 #app-mount .clickable_CAMiwx.autocompleteRowVerticalSmall_CAMiwx.autocompleteRow_CAMiwx[role="option"]:hover,
@@ -1946,29 +1949,27 @@ span.lineClamp1_MMUIw6[data-text-variant="body-md/medium"],
   border-color: rgba(205, 222, 246, .28) !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.10), inset 0 0 0 1px rgba(190, 211, 239, .08), 0 4px 12px rgba(0,0,0,.22) !important;
 }
-
-/* The @ mention child content stays transparent during hover too. */
 #app-mount .base_CAMiwx:has(.autocompleteRowContent_CAMiwx):hover .autocompleteRowContent_CAMiwx {
   background: transparent !important;
 }
 
-/* Short, elastic bob: the motion is temporary and always settles at transform:none. */
+/* A compact bounce / settle on hover and when an emoji result is selected. */
 #app-mount .base_CAMiwx:has(.autocompleteRowContent_CAMiwx):hover,
 #app-mount .clickable_CAMiwx.autocompleteRowVertical_CAMiwx.autocompleteRow_CAMiwx[role="option"]:hover,
 #app-mount .clickable_CAMiwx.autocompleteRowVerticalSmall_CAMiwx.autocompleteRow_CAMiwx[role="option"]:hover {
-  animation: osComposerSuggestionBounce429 520ms cubic-bezier(.2,.78,.24,1) both !important;
+  animation: osComposerSuggestionBounce430 520ms cubic-bezier(.2,.78,.24,1) both !important;
 }
 #app-mount .clickable_CAMiwx.autocompleteRowVertical_CAMiwx.autocompleteRow_CAMiwx[role="option"][aria-selected="true"],
 #app-mount .clickable_CAMiwx.autocompleteRowVerticalSmall_CAMiwx.autocompleteRow_CAMiwx[role="option"][aria-selected="true"] {
-  animation: osComposerSuggestionBounce429 560ms cubic-bezier(.2,.78,.24,1) both !important;
+  animation: osComposerSuggestionBounce430 560ms cubic-bezier(.2,.78,.24,1) both !important;
 }
 
-@keyframes osComposerSuggestionArrive429 {
+@keyframes osComposerSuggestionArrive430 {
   0% { opacity: 0; transform: translate3d(0, 6px, 0) scale(.985); }
   72% { opacity: 1; transform: translate3d(0, -1px, 0) scale(1.004); }
   100% { opacity: 1; transform: none; }
 }
-@keyframes osComposerSuggestionBounce429 {
+@keyframes osComposerSuggestionBounce430 {
   0% { transform: none; }
   24% { transform: translate3d(0, -3px, 0) rotate(-.35deg) scale(1.012); }
   48% { transform: translate3d(0, 1px, 0) rotate(.2deg) scale(.997); }
@@ -1976,14 +1977,14 @@ span.lineClamp1_MMUIw6[data-text-variant="body-md/medium"],
   100% { transform: none; }
 }
 
-/* Keep emoji art and user avatar artwork at their native colors and geometry. */
+/* Keep native emoji and avatar artwork unfiltered and at their original size. */
 #app-mount .base_CAMiwx .autocompleteRowIcon_CAMiwx img,
 #app-mount .clickable_CAMiwx.autocompleteRowVertical_CAMiwx.autocompleteRow_CAMiwx[role="option"] .emojiImage_CAMiwx {
   filter: none !important;
   transform: none !important;
 }
 
-/* Motion preference: retain the dark contrast but stop all motion. */
+/* Preserve contrast but stop motion when requested by the OS. */
 @media (prefers-reduced-motion: reduce) {
   #app-mount .base_CAMiwx:has(.autocompleteRowContent_CAMiwx),
   #app-mount .clickable_CAMiwx.autocompleteRowVertical_CAMiwx.autocompleteRow_CAMiwx[role="option"],

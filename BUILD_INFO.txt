@@ -1,5 +1,5 @@
 Obsidian Silver — ClearVision Edition
-Version: 1.4.33
+Version: 1.4.34
 Repository: https://github.com/Koshiogen/obsidian-silver
 GitHub Pages: https://koshiogen.github.io/obsidian-silver/
 Theme loader: Obsidian_Silver.theme.css
@@ -107,3 +107,6 @@ Version: 1.4.33
 Other-user profile popout: --user-popout-image no longer inherits --background-image; --user-popout-filter disabled for popouts.
 Profile surface: supplied inner_P1YEjQ with header_NOlkhE / body_NOlkhE / footer_NOlkhE gets its own obsidian gradient and separate graphite body / footer.
 Banner preservation: header remains transparent and the user's banner_vNEdYY image / color, avatar, status and decoration are preserved. App wallpaper and full-profile modal settings remain unchanged.
+Version: 1.4.34
+Other-user profile popout: restored imported Discord / ClearVision defaults; removed all custom .inner_P1YEjQ / header_NOlkhE / body_NOlkhE / footer_NOlkhE background and border overrides.
+User popout background variables: removed Obsidian Silver overrides for --user-popout-image / position / size / attachment / filter. App wallpaper and all unrelated theme styles remain unchanged.

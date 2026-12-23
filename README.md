@@ -242,3 +242,4 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 - Removes Obsidian Silver's extra frame, shadow, translucent body, footer and tab styling from `.user-profile-modal-v2`.
 - Removes generic profile-modal entrance and backdrop-filter overrides. Discord / ClearVision controls the profile surfaces and their layout again.
 - The previously requested dedicated Full Profile content animation suite remains; unrelated theme features are unchanged.
+- Removes the remaining profile position / size / attachment / filter mappings from Obsidian Silver settings; only the two image opt-outs remain.

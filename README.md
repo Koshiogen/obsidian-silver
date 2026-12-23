@@ -229,3 +229,8 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 - Applies a dedicated obsidian gradient to the supplied `.inner_P1YEjQ` profile card, with separate graphite body and footer surfaces.
 - Keeps the `.header_NOlkhE` transparent and preserves the profile owner's actual `.banner_vNEdYY` image / color, avatar, status and decoration.
 - Scopes the correction to the compact other-user profile popout, leaving the app wallpaper and full profile modal background settings unchanged.
+
+## Version 1.4.34 — Restore Discord / ClearVision default user popout
+- Removes the custom other-user profile popout background, header, body, footer, border and pseudo-element overrides added in 1.4.33.
+- Removes Obsidian Silver's explicit user-popout wallpaper variables so the imported ClearVision / Discord defaults control that surface again.
+- Leaves the app wallpaper, Full Profile animation suite, other theme surfaces and the user's own profile assets unchanged.

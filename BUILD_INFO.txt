@@ -1,5 +1,5 @@
 Obsidian Silver — ClearVision Edition
-Version: 1.4.35
+Version: 1.4.36
 Repository: https://github.com/Koshiogen/obsidian-silver
 GitHub Pages: https://koshiogen.github.io/obsidian-silver/
 Theme loader: Obsidian_Silver.theme.css
@@ -118,3 +118,6 @@ Profile surfaces: removed the extra user-profile-modal-v2 frame / shadow / body 
 Preserved: dedicated Full Profile content animation suite requested earlier, app wallpaper and unrelated theme features.
 Profile variable cleanup: removed the app-wallpaper position / size / attachment / filter mappings for user-modal; only --user-popout-image:none!important and --user-modal-image:none!important remain as explicit opt-outs.
 Full Profile animation scope: animation selectors now require the own-profile Edit avatar and decoration control; other users' full profile cards are left to Discord / ClearVision.
+Version: 1.4.36
+Profile surface correction: user popout / user modal outer_P1YEjQ uses only background-color:var(--bg-surface-overlay,var(--background-base-lower,#232428)) to prevent wallpaper bleed-through while using Discord's native floating-surface token.
+Profile scope: no custom border, radius, shadow, gradient, image, filter, animation, transform, padding or layout declarations added. Existing user-profile wallpaper opt-outs remain.

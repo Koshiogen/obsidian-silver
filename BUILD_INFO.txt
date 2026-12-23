@@ -1,5 +1,5 @@
 Obsidian Silver — ClearVision Edition
-Version: 1.4.32
+Version: 1.4.33
 Repository: https://github.com/Koshiogen/obsidian-silver
 GitHub Pages: https://koshiogen.github.io/obsidian-silver/
 Theme loader: Obsidian_Silver.theme.css
@@ -103,3 +103,7 @@ Version: 1.4.32
 Composer suggestion layout: each @ mention uses an inset outer autocompleteRow_CAMiwx card frame; inner base_CAMiwx is transparent content only. Emoji options use matching individual inset cards.
 Frame treatment: separated margins, rounded silver rim, obsidian face, subtle outer shadow and contained selected / hover states.
 Motion: keyboard-selected and pointer-hover animations run on the outer card, with every keyframe ending at transform:none; reduced-motion supported.
+Version: 1.4.33
+Other-user profile popout: --user-popout-image no longer inherits --background-image; --user-popout-filter disabled for popouts.
+Profile surface: supplied inner_P1YEjQ with header_NOlkhE / body_NOlkhE / footer_NOlkhE gets its own obsidian gradient and separate graphite body / footer.
+Banner preservation: header remains transparent and the user's banner_vNEdYY image / color, avatar, status and decoration are preserved. App wallpaper and full-profile modal settings remain unchanged.

@@ -234,3 +234,4 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 - Removes the custom other-user profile popout background, header, body, footer, border and pseudo-element overrides added in 1.4.33.
 - Removes Obsidian Silver's explicit user-popout wallpaper variables so the imported ClearVision / Discord defaults control that surface again.
 - Leaves the app wallpaper, Full Profile animation suite, other theme surfaces and the user's own profile assets unchanged.
+- Also removes the generic `[class*="userPopout"]` border / radius / shadow rule, so the compact other-user popout is no longer directly styled by the theme.

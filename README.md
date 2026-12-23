@@ -244,3 +244,8 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 - The previously requested dedicated Full Profile content animation suite remains; unrelated theme features are unchanged.
 - Removes the remaining profile position / size / attachment / filter mappings from Obsidian Silver settings; only the two image opt-outs remain.
 - Scopes the separately requested Full Profile animation suite to the account's own editable profile (identified by the `Edit avatar and decoration` control); other users' profiles are not animated by Obsidian Silver.
+
+## Version 1.4.36 — Opaque native Discord profile surface
+- Keeps the app wallpaper image disabled inside non-Nitro user popouts and modals.
+- Adds only one property to the non-custom profile outer shell: `background-color: var(--bg-surface-overlay, var(--background-base-lower, #232428))`. This uses Discord's floating surface token, with an opaque native dark fallback.
+- No custom border, radius, shadow, gradient, filter, animation, transform, padding or layout rule is added. Profile contents and banner remain owned by Discord / ClearVision.

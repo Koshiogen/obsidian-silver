@@ -111,3 +111,4 @@ Version: 1.4.34
 Other-user profile popout: restored imported Discord / ClearVision defaults; removed all custom .inner_P1YEjQ / header_NOlkhE / body_NOlkhE / footer_NOlkhE background and border overrides.
 User popout background variables: removed Obsidian Silver overrides for --user-popout-image / position / size / attachment / filter. App wallpaper and all unrelated theme styles remain unchanged.
 Compact user popout isolation: removed the broad [class*="userPopout"] border / radius / shadow rule; compact user profile popout is left to Discord / ClearVision defaults.
+Complete popout isolation: removed generic userPopout entrance animations, backdrop-filter overrides and popout attachment/filter token overrides. No theme-authored selectors now target compact userPopout components.

@@ -78,7 +78,6 @@
 
 /* Dialogs and popouts use the original floating-panel entrance. */
 #app-mount [class*="modal"],
-#app-mount [class*="userPopout"],
 #app-mount [class*="userProfileModal"],
 #app-mount [class*="contextMenu"],
 #app-mount [class*="menuPopout"],
@@ -306,7 +305,6 @@
 }
 
 #app-mount [class*="modal"],
-#app-mount [class*="userPopout"],
 #app-mount [class*="userProfileModal"],
 #app-mount [class*="contextMenu"],
 #app-mount [class*="menuPopout"],

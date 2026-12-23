@@ -117,3 +117,4 @@ Other-user profile wallpaper: --user-popout-image:none!important and --user-moda
 Profile surfaces: removed the extra user-profile-modal-v2 frame / shadow / body / tab rules, generic userProfileModal entrance animations and profile backdrop-filter overrides. Discord / ClearVision controls profile surfaces and layout.
 Preserved: dedicated Full Profile content animation suite requested earlier, app wallpaper and unrelated theme features.
 Profile variable cleanup: removed the app-wallpaper position / size / attachment / filter mappings for user-modal; only --user-popout-image:none!important and --user-modal-image:none!important remain as explicit opt-outs.
+Full Profile animation scope: animation selectors now require the own-profile Edit avatar and decoration control; other users' full profile cards are left to Discord / ClearVision.

@@ -24,10 +24,6 @@
   /* USER MODAL BACKGROUND */
   --user-modal-image: none !important; /* Do not reuse the app wallpaper in non-Nitro profile modals. */
   --user-popout-image: none !important; /* ClearVision otherwise inherits --background-image for compact profile popouts. */
-  --user-modal-position: var(--background-position);
-  --user-modal-size: var(--background-size);
-  --user-modal-attachment: var(--background-attachment);
-  --user-modal-filter: var(--background-filter);
   /* HOME ICON */
   --home-icon: url("https://i.pinimg.com/736x/c2/95/0c/c2950c98c99d0b76533642072911748e.jpg");
   --home-size: cover;

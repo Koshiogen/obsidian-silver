@@ -223,3 +223,9 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 - Matches emoji suggestion options to the same individual-card treatment: side gutters, rounded silver rim, dark obsidian face and contained shadow.
 - The outer card owns hover / selected styling and the keyboard bounce; its inner mention content stays clear and anchored.
 - Card motion keyframes settle at `transform: none`, preserving original positions after the animation; reduced-motion remains supported.
+
+## Version 1.4.33 — Other-user profile popout background separation
+- Separates `--user-popout-image` from the global `--background-image`; the app wallpaper remains on the app canvas but is no longer reused for compact user profile popouts.
+- Applies a dedicated obsidian gradient to the supplied `.inner_P1YEjQ` profile card, with separate graphite body and footer surfaces.
+- Keeps the `.header_NOlkhE` transparent and preserves the profile owner's actual `.banner_vNEdYY` image / color, avatar, status and decoration.
+- Scopes the correction to the compact other-user profile popout, leaving the app wallpaper and full profile modal background settings unchanged.

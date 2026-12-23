@@ -21,12 +21,6 @@
   --background-size: cover;
   --background-attachment: fixed;
   --background-filter: saturate(calc(var(--saturation-factor, 1) * .92)) brightness(.82) contrast(1.06);
-  /* USER POPOUT BACKGROUND */
-  --user-popout-image: none; /* Keep other users' profile cards independent from the app wallpaper. */
-  --user-popout-position: var(--background-position);
-  --user-popout-size: var(--background-size);
-  --user-popout-attachment: var(--background-attachment);
-  --user-popout-filter: none;
   /* USER MODAL BACKGROUND */
   --user-modal-image: var(--background-image);
   --user-modal-position: var(--background-position);

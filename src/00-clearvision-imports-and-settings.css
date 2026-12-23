@@ -22,7 +22,8 @@
   --background-attachment: fixed;
   --background-filter: saturate(calc(var(--saturation-factor, 1) * .92)) brightness(.82) contrast(1.06);
   /* USER MODAL BACKGROUND */
-  --user-modal-image: var(--background-image);
+  --user-modal-image: none !important; /* Do not reuse the app wallpaper in non-Nitro profile modals. */
+  --user-popout-image: none !important; /* ClearVision otherwise inherits --background-image for compact profile popouts. */
   --user-modal-position: var(--background-position);
   --user-modal-size: var(--background-size);
   --user-modal-attachment: var(--background-attachment);

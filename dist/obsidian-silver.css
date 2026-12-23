@@ -22,7 +22,8 @@
   --background-attachment: fixed;
   --background-filter: saturate(calc(var(--saturation-factor, 1) * .92)) brightness(.82) contrast(1.06);
   /* USER MODAL BACKGROUND */
-  --user-modal-image: var(--background-image);
+  --user-modal-image: none !important; /* Do not reuse the app wallpaper in non-Nitro profile modals. */
+  --user-popout-image: none !important; /* ClearVision otherwise inherits --background-image for compact profile popouts. */
   --user-modal-position: var(--background-position);
   --user-modal-size: var(--background-size);
   --user-modal-attachment: var(--background-attachment);
@@ -451,39 +452,7 @@
   border-color: rgba(206,160,170,.45) !important;
 }
 
-/* ------------------------------------------------------------------------
-   9. PROFILE / USER MODALS — shallow styling; preserve Discord's inner layout
-   ------------------------------------------------------------------------ */
-#app-mount .user-profile-modal-v2,
-#app-mount [class*="userProfileModal"] {
-  border: 1px solid rgba(218,229,243,.28) !important;
-  border-radius: 18px !important;
-  box-shadow: 0 18px 48px rgba(0,0,0,.43), inset 0 1px 0 rgba(255,255,255,.10) !important;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-
-#app-mount .user-profile-modal-v2 .inner_c0bea0,
-#app-mount .user-profile-modal-v2 .profileHeader__9c3be,
-#app-mount .user-profile-modal-v2 .profile__9c3be {
-  background-color: rgba(9, 14, 22, .22) !important;
-}
-
-#app-mount .user-profile-modal-v2 .profileBody__9c3be {
-  background: rgba(7, 11, 18, .60) !important;
-  border-radius: 0 0 17px 17px !important;
-}
-
-#app-mount .user-profile-modal-v2 [role="tablist"] {
-  background: rgba(8, 13, 21, .48) !important;
-  border: 1px solid rgba(204,218,236,.15) !important;
-  border-radius: 12px !important;
-}
-
-#app-mount .user-profile-modal-v2 [role="tab"] {
-  border-radius: 9px !important;
-  transition: background .18s ease, color .18s ease !important;
-}
+/* Profile / user modal frame styling removed: let Discord / ClearVision own it. */
 
 /* Profile editor: limit rules to known card/input regions, not all descendants. */
 #app-mount [class*="profileCustomizationSection"],
@@ -616,7 +585,6 @@
 
 /* Dialogs and popouts use the original floating-panel entrance. */
 #app-mount [class*="modal"],
-#app-mount [class*="userProfileModal"],
 #app-mount [class*="contextMenu"],
 #app-mount [class*="menuPopout"],
 #app-mount [role="listbox"] {
@@ -843,7 +811,6 @@
 }
 
 #app-mount [class*="modal"],
-#app-mount [class*="userProfileModal"],
 #app-mount [class*="contextMenu"],
 #app-mount [class*="menuPopout"],
 #app-mount [role="listbox"] {
@@ -1286,9 +1253,7 @@
 /* Wallpaper: keep the selected image without fixed repainting or filters. */
 :root {
   --background-attachment: scroll !important;
-  --user-modal-attachment: scroll !important;
   --background-filter: none !important;
-  --user-modal-filter: none !important;
 }
 
 /* No live backdrop blur on Discord panes, dialogs or floating pickers. */
@@ -1312,7 +1277,6 @@
 #app-mount [class*="callContainer"],
 #app-mount [class*="voiceCallWrapper"],
 #app-mount [class*="voiceCallContainer"],
-#app-mount [class*="userProfileModal"],
 #app-mount [class*="modal"],
 #app-mount [class*="contextMenu"],
 #app-mount [class*="menuPopout"],
@@ -1331,7 +1295,6 @@
   to   { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 #app-mount [class*="modal"],
-#app-mount [class*="userProfileModal"],
 #app-mount [class*="contextMenu"],
 #app-mount [class*="menuPopout"],
 #app-mount [role="listbox"] {

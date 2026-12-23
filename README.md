@@ -236,3 +236,9 @@ GitHub Pages should be configured as **Deploy from a branch**, branch `main`, fo
 - Leaves the app wallpaper, Full Profile animation suite, other theme surfaces and the user's own profile assets unchanged.
 - Also removes the generic `[class*="userPopout"]` border / radius / shadow rule, so the compact other-user popout is no longer directly styled by the theme.
 - Removes the broad user-popout entrance animation and no-backdrop-filter overrides as well, leaving compact profile popouts entirely to Discord / ClearVision.
+
+## Version 1.4.35 — Return other-user profiles to Discord / ClearVision styling
+- ClearVision V7 maps both `--user-popout-image` and `--user-modal-image` to the global `--background-image`. Obsidian Silver now disables only those two inherited wallpaper images so the app wallpaper stays on the app canvas, not inside another user's profile.
+- Removes Obsidian Silver's extra frame, shadow, translucent body, footer and tab styling from `.user-profile-modal-v2`.
+- Removes generic profile-modal entrance and backdrop-filter overrides. Discord / ClearVision controls the profile surfaces and their layout again.
+- The previously requested dedicated Full Profile content animation suite remains; unrelated theme features are unchanged.

@@ -3278,3 +3278,17 @@ span.lineClamp1_MMUIw6[data-text-variant="body-md/medium"],
     transform: none !important;
   }
 }
+
+/* =========================================================================
+   OBSIDIAN SILVER 1.4.36 — OPAQUE DISCORD-NATIVE PROFILE SURFACE
+   Keep the app wallpaper disabled for other-user profiles, but give the
+   ClearVision outer profile shell Discord's own floating-surface color.
+   No border, radius, shadow, gradient, filter, animation or layout changes.
+   ========================================================================= */
+
+#app-mount .user-profile-popout.outer_P1YEjQ:not(.custom-user-profile-theme),
+#app-mount .user-profile-popout .outer_P1YEjQ:not(.custom-user-profile-theme),
+#app-mount .user-profile-modal.outer_P1YEjQ:not(.custom-user-profile-theme),
+#app-mount .user-profile-modal .outer_P1YEjQ:not(.custom-user-profile-theme) {
+  background-color: var(--bg-surface-overlay, var(--background-base-lower, #232428)) !important;
+}

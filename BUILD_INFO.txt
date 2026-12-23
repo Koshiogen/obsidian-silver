@@ -1,5 +1,5 @@
 Obsidian Silver — ClearVision Edition
-Version: 1.4.34
+Version: 1.4.35
 Repository: https://github.com/Koshiogen/obsidian-silver
 GitHub Pages: https://koshiogen.github.io/obsidian-silver/
 Theme loader: Obsidian_Silver.theme.css
@@ -112,3 +112,7 @@ Other-user profile popout: restored imported Discord / ClearVision defaults; rem
 User popout background variables: removed Obsidian Silver overrides for --user-popout-image / position / size / attachment / filter. App wallpaper and all unrelated theme styles remain unchanged.
 Compact user popout isolation: removed the broad [class*="userPopout"] border / radius / shadow rule; compact user profile popout is left to Discord / ClearVision defaults.
 Complete popout isolation: removed generic userPopout entrance animations, backdrop-filter overrides and popout attachment/filter token overrides. No theme-authored selectors now target compact userPopout components.
+Version: 1.4.35
+Other-user profile wallpaper: --user-popout-image:none!important and --user-modal-image:none!important opt out of ClearVision's default mapping of these surfaces to --background-image.
+Profile surfaces: removed the extra user-profile-modal-v2 frame / shadow / body / tab rules, generic userProfileModal entrance animations and profile backdrop-filter overrides. Discord / ClearVision controls profile surfaces and layout.
+Preserved: dedicated Full Profile content animation suite requested earlier, app wallpaper and unrelated theme features.

@@ -9,9 +9,7 @@
 /* Wallpaper: keep the selected image without fixed repainting or filters. */
 :root {
   --background-attachment: scroll !important;
-  --user-modal-attachment: scroll !important;
   --background-filter: none !important;
-  --user-modal-filter: none !important;
 }
 
 /* No live backdrop blur on Discord panes, dialogs or floating pickers. */
@@ -35,7 +33,6 @@
 #app-mount [class*="callContainer"],
 #app-mount [class*="voiceCallWrapper"],
 #app-mount [class*="voiceCallContainer"],
-#app-mount [class*="userProfileModal"],
 #app-mount [class*="modal"],
 #app-mount [class*="contextMenu"],
 #app-mount [class*="menuPopout"],
@@ -54,7 +51,6 @@
   to   { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 #app-mount [class*="modal"],
-#app-mount [class*="userProfileModal"],
 #app-mount [class*="contextMenu"],
 #app-mount [class*="menuPopout"],
 #app-mount [role="listbox"] {
